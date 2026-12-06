@@ -10,6 +10,59 @@
 <style>
 body{margin:0}
 a{color:#a83c08}a:hover{color:#3f3f3c}
+.cal-date{display:inline-flex;align-items:center;gap:2px}
+.nx{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 20px;align-items:start;padding:22px 24px;border:2px solid var(--border-strong);border-radius:var(--radius-lg);background:var(--surface-card-alt);box-shadow:var(--shadow-hard-lg)}
+.nx-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.nx-when{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.nx-time{font-family:var(--font-mono);font-size:14px;font-weight:500}
+.nx-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.nx-name b{font-family:var(--font-display);font-weight:800;font-size:38px;letter-spacing:-1px;line-height:1}
+.nx-name span{font-size:15px;color:var(--text-muted)}
+.nx-why{margin:2px 0 0;font-size:16px;line-height:1.5}
+.nx-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.nx-tags .chip{min-height:34px;padding:0 13px;font-size:13px}
+.chip.nx-alert{background:var(--coral-100);border-color:var(--coral-100);color:var(--coral-700);font-weight:600}
+.chip.nx-alert .ms{color:var(--coral-700)}
+.nx-act{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.nx-then{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;padding-top:12px;border-top:1.5px solid var(--border-soft)}
+.ev{gap:12px}
+.ev.next{background:var(--yellow-300);box-shadow:inset 0 0 0 2px var(--border-strong);border:0}
+.ev .ev-room{margin-left:auto;flex:none;font-size:12.5px;color:var(--text-muted)}
+.ev.tall{flex-direction:row;align-items:flex-start;padding-top:9px}
+.ev.blk{background:var(--surface-sunken);box-shadow:none}
+.ev.blk b{font-weight:500;color:var(--text-muted)}
+.ev.surg.done,.ev.urgent.done{background:var(--state-done-bg)}
+.wk-panel{padding:20px 18px 24px 8px}
+.wk{display:grid;grid-template-columns:52px repeat(6,minmax(0,1fr));column-gap:0}
+.wk-hd{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:118px;padding:0 10px 14px;border:0;background:transparent;font:inherit;color:inherit;text-align:left}
+button.wk-hd{cursor:pointer;border-radius:var(--radius-md)}
+button.wk-hd:hover{background:var(--yellow-100)}
+button.wk-hd:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.wk-hd.past{color:var(--text-muted)}
+.wk-d{display:flex;flex-direction:column}
+.wk-d b{font-size:16px;line-height:1.25}
+.wk-hd.today .wk-d b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.wk-d span{font-size:12.5px;color:var(--text-muted)}
+.wk-load{display:block;width:100%;height:8px;border-radius:4px;background:var(--surface-sunken);overflow:hidden}
+.wk-load i{display:block;height:100%;border-radius:4px;background:var(--ink-900)}
+.wk-load.full i{background:var(--coral-600)}
+.wk-pct{font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)}
+.wk-hd .pv-badge{padding:3px 9px;font-size:11.5px}
+.wk-hours{position:relative;height:480px}
+.wk-h{position:absolute;right:10px;transform:translateY(-50%);font-family:var(--font-mono);font-size:11px;color:var(--text-faint);white-space:nowrap}
+.wk-cell{position:relative;height:480px;border-left:1.5px solid var(--border-soft)}
+.wk-line{position:absolute;left:0;right:0;border-top:1px solid var(--border-soft)}
+.wk-b{position:absolute;left:4px;right:4px;overflow:hidden;padding:2px 6px;border-radius:6px;background:var(--surface-card-alt);box-shadow:inset 0 0 0 1.5px var(--ink-200);font-size:11px;font-weight:500;line-height:1.3;white-space:nowrap;text-overflow:ellipsis}
+.wk-b.done{background:var(--state-done-bg);box-shadow:inset 0 0 0 1px var(--border-soft);color:var(--text-muted)}
+.wk-b.surg{background:var(--yellow-500);box-shadow:inset 0 0 0 1.5px var(--border-strong);color:var(--text-primary)}
+.wk-b.urgent{background:var(--coral-100);box-shadow:inset 0 0 0 1.5px var(--coral-600)}
+.wk-b.blk{background:var(--surface-sunken);box-shadow:none;color:var(--text-muted)}
+.wk-off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(63,63,60,.06) 6px 12px)}
+.wk-col{position:absolute;inset:0}
+.wk-col.off{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(63,63,60,.06) 6px 12px)}
+.wk-offtxt{position:absolute;top:12px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--text-muted)}
+.wk-col.today{background:rgba(249,238,192,.35)}
+.wk-now{position:absolute;left:0;right:0;border-top:2px solid var(--coral-600)}
 /* parts:start */
 .nav-ask{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 6px;padding:0 16px 0 7px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:14.5px;font-weight:600;color:var(--text-primary);text-align:left;cursor:pointer}
 .nav-ask .ms{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-card-alt);font-size:18px}
@@ -108,14 +161,29 @@ a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink
 <div class="top">
 <h1 class="title">Calendar</h1>
 <div class="toolbar">
-<span class="chip"><span class="ms">calendar_today</span>Tue, Dec 8</span>
-<div class="pv-seg"><a class="pv-seg__item" href="Main.html" style="text-decoration: none">List</a><span class="pv-seg__item is-active">Hour by hour</span><a class="pv-seg__item" href="Rooms.html" style="text-decoration: none">Rooms</a></div>
+<div class="cal-date"><button class="pv-btn pv-btn--sm pv-btn--ghost" aria-label="Previous"><span class="ms">chevron_left</span></button><span class="chip"><span class="ms">calendar_today</span>{{ dateLabel }}</span><button class="pv-btn pv-btn--sm pv-btn--ghost" aria-label="Next"><span class="ms">chevron_right</span></button></div>
+<div class="pv-seg"><button class="{{ dayCls }}" onClick="{{ showDay }}">Day</button><button class="{{ weekCls }}" onClick="{{ showWeek }}">Week</button></div>
 <div class="pv-seg"><span class="pv-seg__item is-active">Mine</span><span class="pv-seg__item">Whole team</span></div>
 <span class="tb-gap"></span>
-<button class="pv-btn pv-btn--sm"><span class="ms">block</span><span>Block time</span></button>
 <button class="pv-btn pv-btn--sm"><span class="ms">add</span><span>Add walk-in</span></button>
 </div>
 </div>
+
+<sc-if value="{{ day }}" hint-placeholder-val="{{ true }}">
+<section class="nx" aria-label="Next patient">
+<span class="pv-avatar pv-avatar--lg">B</span>
+<div class="nx-main">
+<div class="nx-when"><span class="nx-time">9:40 AM</span><span class="pv-badge pv-badge--open">Next, in 2 min</span></div>
+<div class="nx-name"><b>Bella</b><span>Labrador retriever, 7 years</span></div>
+<p class="nx-why">Pawing at her mouth and dropping kibble. Rabies is due.</p>
+<div class="nx-tags"><span class="chip"><span class="ms">meeting_room</span>Room 2 is ready</span><span class="chip"><span class="ms">how_to_reg</span>Jordan checked in 9:31 AM</span><span class="chip nx-alert"><span class="ms">warning</span>Stressed by nail trims</span></div>
+</div>
+<div class="nx-act">
+<a class="pv-btn pv-btn--primary" href="VetVisit.html"><span class="ms">play_arrow</span><span>Start visit</span></a>
+<a class="pv-btn pv-btn--sm" href="PatientBella.html"><span class="ms">folder_shared</span><span>Open record</span></a>
+</div>
+<div class="nx-then"><span class="small muted">After Bella</span><span class="small"><b>Pepper</b> 10:20, in the waiting room</span><span class="small"><b>Oscar</b> 10:40, vomiting since Sunday</span></div>
+</section>
 
 <div class="cols">
 <section class="c-main">
@@ -146,37 +214,24 @@ a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink
 <div class="cal-line" style="top: 960px"></div>
 <div class="cal-line" style="top: 1080px"></div>
 <div class="cal-line" style="top: 1200px"></div>
-<div class="cal-half" style="top: 60px"></div>
-<div class="cal-half" style="top: 180px"></div>
-<div class="cal-half" style="top: 300px"></div>
-<div class="cal-half" style="top: 420px"></div>
-<div class="cal-half" style="top: 540px"></div>
-<div class="cal-half" style="top: 660px"></div>
-<div class="cal-half" style="top: 780px"></div>
-<div class="cal-half" style="top: 900px"></div>
-<div class="cal-half" style="top: 1020px"></div>
-<div class="cal-half" style="top: 1140px"></div>
-<div class="ev done" style="top: 2px; height: 56px"><span class="t">8:00</span><b>Cooper</b><span>Admit for surgery, Ward</span></div>
-<div class="ev done" style="top: 62px; height: 36px"><span class="t">8:30</span><b>Milo</b><span>Vaccines, Room 1</span></div>
-<div class="ev done" style="top: 122px; height: 36px"><span class="t">9:00</span><b>Luna</b><span>Ear recheck, Room 2</span></div>
-<div class="ev done" style="top: 162px; height: 36px"><span class="t">9:20</span><b>Daisy</b><span>Limping, left hind, Room 1</span><span class="pv-badge">Note to sign</span></div>
-<a class="ev next tall" href="VetVisit.html" style="top: 202px; height: 56px"><div class="row" style="gap: 10px; width: 100%"><span class="t">9:40–10:10</span><b>Bella</b><span style="margin-left: auto"><span class="pv-badge pv-badge--ai"><span class="ms">auto_awesome</span>Brief ready</span></span></div><span>Pawing at her mouth, rabies due, Room 2</span></a>
-<div class="ev" style="top: 282px; height: 36px"><span class="t">10:20</span><b>Pepper</b><span>Weight check, Room 1</span><span class="pv-badge">Here early</span></div>
-<div class="ev urgent" style="top: 322px; height: 36px"><span class="t">10:40</span><b>Oscar</b><span>Vomiting for 2 days, Room 2</span><span class="pv-badge pv-badge--coral">Urgent</span></div>
-<div class="ev surg tall" style="top: 362px; height: 176px"><div class="row" style="gap: 10px; width: 100%"><span class="t">11:00–12:30</span><b>Surgery: Cooper</b></div><span>Mass removal, left flank, with Tasha, OR</span></div>
-<div class="ev block" style="top: 542px; height: 56px"><span class="t">12:30</span><b>Lunch</b><span></span></div>
-<div class="ev" style="top: 602px; height: 36px"><span class="t">1:00</span><b>Rosie</b><span>Puppy shots, second round, Room 1</span></div>
-<div class="ev" style="top: 662px; height: 36px"><span class="t">1:30</span><b>Teddy</b><span>Itchy skin, Room 2</span></div>
-<div class="ev tall" style="top: 722px; height: 56px"><div class="row" style="gap: 10px; width: 100%"><span class="t">2:00–2:30</span><b>Ziggy</b></div><span>Senior check, cat, 14 yr, Room 1</span></div>
-<div class="ev tall" style="top: 802px; height: 56px"><div class="row" style="gap: 10px; width: 100%"><span class="t">2:40–3:10</span><b>Max</b><span style="margin-left: auto"><span class="pv-badge">Balance $1,120</span></span></div><span>Diabetes follow-up, Room 2</span></div>
-<div class="ev" style="top: 882px; height: 36px"><span class="t">3:20</span><b>Nala</b><span>Spay consult, Room 1</span></div>
-<div class="ev block tall" style="top: 932px; height: 56px"><div class="row" style="gap: 10px; width: 100%"><span class="t">3:45–4:15</span><b>Callbacks</b></div><span>4 owners, 2 lab results</span></div>
-<div class="ev" style="top: 1002px; height: 36px"><span class="t">4:20</span><b>Coco</b><span>Lab results, Room 2</span></div>
-<div class="ev" style="top: 1042px; height: 36px"><span class="t">4:40</span><b>Biscuit</b><span>Nail trim and weight, Room 1</span></div>
-<div class="ev" style="top: 1082px; height: 36px"><span class="t">5:00</span><b>Shadow</b><span>Cough for 3 days, Room 2</span></div>
-<span class="gapnote" style="top: 790px">10 min open</span>
-<span class="gapnote" style="top: 870px">10 min open</span>
-<div class="ev block" style="top: 1122px; height: 16px; background: transparent; box-shadow: inset 0 0 0 1.5px #d9d2c1"><span class="t">5:20</span><span>Sign-off and home by 5:30</span></div>
+<div class="ev done blk" style="top: 2px; height: 56px"><span class="t">8:00</span><b>Cooper</b><span>Admit for surgery</span><span class="ev-room">Ward</span></div>
+<div class="ev done" style="top: 62px; height: 36px"><span class="t">8:30</span><b>Milo</b><span>Weight recheck</span><span class="ev-room">Room 1</span></div>
+<div class="ev done" style="top: 122px; height: 36px"><span class="t">9:00</span><b>Luna</b><span>Annual vaccines</span><span class="ev-room">Room 2</span></div>
+<div class="ev" style="top: 162px; height: 36px"><span class="t">9:20</span><b>Daisy</b><span>Senior wellness</span><span class="ev-room">Room 1</span></div>
+<a class="ev next" href="VetVisit.html" style="top: 202px; height: 56px"><span class="t">9:40</span><b>Bella</b><span>Pawing at mouth, rabies due</span><span class="ev-room">Room 2</span></a>
+<div class="ev" style="top: 282px; height: 36px"><span class="t">10:20</span><b>Pepper</b><span>Puppy vaccines</span><span class="ev-room">Room 1</span></div>
+<div class="ev urgent" style="top: 322px; height: 36px"><span class="t">10:40</span><b>Oscar</b><span>Vomiting since Sunday</span><span class="ev-room">Room 2</span></div>
+<div class="ev surg tall" style="top: 362px; height: 176px"><span class="t">11:00</span><b>Cooper</b><span>Surgery, mass removal</span><span class="ev-room">OR</span></div>
+<div class="ev blk" style="top: 542px; height: 56px"><span class="t">12:30</span><b>Lunch</b></div>
+<div class="ev" style="top: 602px; height: 36px"><span class="t">1:00</span><b>Rosie</b><span>Ear recheck</span><span class="ev-room">Room 1</span></div>
+<div class="ev" style="top: 662px; height: 36px"><span class="t">1:30</span><b>Teddy</b><span>Dental recheck</span><span class="ev-room">Room 2</span></div>
+<div class="ev" style="top: 722px; height: 56px"><span class="t">2:00</span><b>Ziggy</b><span>Thyroid check</span><span class="ev-room">Room 1</span></div>
+<div class="ev" style="top: 802px; height: 56px"><span class="t">2:40</span><b>Max</b><span>Diabetes follow-up</span><span class="ev-room">Room 2</span></div>
+<div class="ev" style="top: 882px; height: 36px"><span class="t">3:20</span><b>Nala</b><span>Spay consult</span><span class="ev-room">Room 1</span></div>
+<div class="ev blk" style="top: 932px; height: 56px"><span class="t">3:45</span><b>Callbacks</b></div>
+<div class="ev" style="top: 1002px; height: 36px"><span class="t">4:20</span><b>Coco</b><span>Recheck</span><span class="ev-room">Room 2</span></div>
+<div class="ev" style="top: 1042px; height: 36px"><span class="t">4:40</span><b>Biscuit</b><span>Nail trim and weight</span><span class="ev-room">Room 1</span></div>
+<div class="ev" style="top: 1082px; height: 36px"><span class="t">5:00</span><b>Shadow</b><span>Cough for 3 days</span><span class="ev-room">Room 2</span></div>
 <div class="cal-now" style="top: 196px"><span>9:38</span></div>
 </div>
 </div>
@@ -185,40 +240,226 @@ a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink
 
 <aside class="c-side">
 <div class="panel">
-<div class="panel-h"><h2>Right now</h2><a class="small" href="Rooms.html">Rooms and beds</a></div>
-<div class="ruled">
-<div class="q"><span class="pv-rowitem__icon"><span class="ms">meeting_room</span></span><span class="grow"><span class="q-title" style="display: block">Room 2 is ready for Bella</span><span class="q-meta" style="display: block">Jordan checked in at 9:31 AM</span></span></div>
-<div class="q"><span class="pv-rowitem__icon"><span class="ms">cleaning_services</span></span><span class="grow"><span class="q-title" style="display: block">Room 1 is being cleaned</span><span class="q-meta" style="display: block">Ready 9:42 AM, after Daisy</span></span></div>
-<div class="q"><span class="pv-rowitem__icon"><span class="ms">chair</span></span><span class="grow"><span class="q-title" style="display: block">Pepper is here 40 min early</span><span class="q-meta" style="display: block">In the waiting room for 4 min</span></span></div>
-</div>
-</div>
-
-<div class="panel">
 <div class="panel-h"><h2>Your day</h2></div>
 <dl class="pv-facts">
+<div class="pv-facts__row"><dt>Visits</dt><dd>14, 3 done</dd></div>
+<div class="pv-facts__row"><dt>Surgery</dt><dd>11:00 AM, 1 h 30 min</dd></div>
 <div class="pv-facts__row"><dt>Booked</dt><dd>92%</dd></div>
-<div class="pv-facts__row"><dt>Visits</dt><dd>14</dd></div>
-<div class="pv-facts__row"><dt>Surgery</dt><dd>1 h 30 min</dd></div>
-<div class="pv-facts__row"><dt>Open</dt><dd>2 × 10 min</dd></div>
 <div class="pv-facts__row"><dt>Last visit ends</dt><dd>5:20 PM</dd></div>
 </dl>
-<div class="row" style="gap: 10px; margin-top: 14px"><span class="ms" style="color: #625d51">lightbulb</span><p class="small sec p0">Ziggy and Max both run 30 min. Moving Max to 2:30 joins the two open gaps into 20 min, enough for a recheck.</p></div>
-<div class="row wrap" style="gap: 8px; margin-top: 12px"><button class="pv-btn pv-btn--sm">Text Max’s owner</button></div>
 </div>
-
 <div class="panel">
-<div class="panel-h"><h2>Your week</h2><span class="meta">Visits per day</span></div>
-<div class="vb" style="height: 130px">
-<div class="vb-c"><span class="vb-v">13</span><div class="vb-b" style="height: 81%"></div><span class="vb-l">Mon</span></div>
-<div class="vb-c"><span class="vb-v">14</span><div class="vb-b" style="height: 87%; background: #f4704f"></div><span class="vb-l" style="font-weight: 600; color: #3f3f3c">Tue</span></div>
-<div class="vb-c"><span class="vb-v">16</span><div class="vb-b" style="height: 100%"></div><span class="vb-l">Wed</span></div>
-<div class="vb-c"><span class="vb-v">12</span><div class="vb-b" style="height: 75%"></div><span class="vb-l">Thu</span></div>
-<div class="vb-c"><span class="vb-v">9</span><div class="vb-b" style="height: 56%"></div><span class="vb-l">Fri</span></div>
-<div class="vb-c"><span class="vb-v">Off</span><div class="vb-b" style="height: 2%; background: #f3ead6; border-style: dashed"></div><span class="vb-l">Sat</span></div>
+<div class="panel-h"><h2>Waiting room</h2><span class="meta">2 here</span></div>
+<div class="ruled">
+<div class="q"><span class="pv-rowitem__icon"><span class="ms">chair</span></span><span class="grow"><span class="q-title" style="display: block">Bella, for you at 9:40</span><span class="q-meta" style="display: block">Waiting 7 min</span></span></div>
+<div class="q"><span class="pv-rowitem__icon"><span class="ms">chair</span></span><span class="grow"><span class="q-title" style="display: block">Pepper, for you at 10:20</span><span class="q-meta" style="display: block">40 min early, waiting 4 min</span></span></div>
 </div>
 </div>
 </aside>
 </div>
+</sc-if>
+
+<sc-if value="{{ week }}" hint-placeholder-val="{{ false }}">
+<div class="cols">
+<section class="c-main">
+<div class="panel wk-panel">
+<div class="wk">
+<span></span>
+<div class="wk-hd past"><span class="wk-d"><b>Mon 7</b><span>13 visits</span></span><span class="wk-load"><i style="width: 88%"></i></span><span class="wk-pct">88% booked</span></div>
+<button class="wk-hd today" onClick="{{ showDay }}" title="Open today"><span class="wk-d"><b>Tue 8</b><span>14 visits</span></span><span class="wk-load"><i style="width: 92%"></i></span><span class="wk-pct">92% booked</span><span class="pv-badge pv-badge--open">Today</span></button>
+<div class="wk-hd"><span class="wk-d"><b>Wed 9</b><span>16 visits</span></span><span class="wk-load full"><i style="width: 100%"></i></span><span class="wk-pct">100% booked</span><span class="pv-badge pv-badge--coral">Full</span></div>
+<div class="wk-hd"><span class="wk-d"><b>Thu 10</b><span>16 visits</span></span><span class="wk-load full"><i style="width: 96%"></i></span><span class="wk-pct">96% booked</span><span class="pv-badge pv-badge--coral">One tech short</span></div>
+<div class="wk-hd"><span class="wk-d"><b>Fri 11</b><span>9 visits</span></span><span class="wk-load"><i style="width: 60%"></i></span><span class="wk-pct">60% booked</span><span class="pv-badge ">Room to book</span></div>
+<div class="wk-hd"><span class="wk-d"><b>Sat 12</b><span>Off</span></span><span class="wk-load"><i style="width: 0%"></i></span><span class="wk-pct"></span></div>
+<div class="wk-hours">
+<span class="wk-h" style="top: 0px">8 AM</span>
+<span class="wk-h" style="top: 48px">9 AM</span>
+<span class="wk-h" style="top: 96px">10 AM</span>
+<span class="wk-h" style="top: 144px">11 AM</span>
+<span class="wk-h" style="top: 192px">12 PM</span>
+<span class="wk-h" style="top: 240px">1 PM</span>
+<span class="wk-h" style="top: 288px">2 PM</span>
+<span class="wk-h" style="top: 336px">3 PM</span>
+<span class="wk-h" style="top: 384px">4 PM</span>
+<span class="wk-h" style="top: 432px">5 PM</span>
+<span class="wk-h" style="top: 480px">6 PM</span>
+</div>
+<div class="wk-cell"><span class="wk-line" style="top: 0px"></span>
+<span class="wk-line" style="top: 48px"></span>
+<span class="wk-line" style="top: 96px"></span>
+<span class="wk-line" style="top: 144px"></span>
+<span class="wk-line" style="top: 192px"></span>
+<span class="wk-line" style="top: 240px"></span>
+<span class="wk-line" style="top: 288px"></span>
+<span class="wk-line" style="top: 336px"></span>
+<span class="wk-line" style="top: 384px"></span>
+<span class="wk-line" style="top: 432px"></span>
+<span class="wk-line" style="top: 480px"></span>
+<div class="wk-col"><span class="wk-off" style="top: 432px; height: 48px"></span>
+<span class="wk-b done" style="top: 1.0px; height: 14.0px" title="Archie, 8:00"></span>
+<span class="wk-b done" style="top: 17.0px; height: 14.0px" title="Willow, 8:20"></span>
+<span class="wk-b done" style="top: 33.0px; height: 22.0px" title="Bear, 8:40">Bear</span>
+<span class="wk-b done" style="top: 57.0px; height: 14.0px" title="Lucy, 9:10"></span>
+<span class="wk-b done" style="top: 81.0px; height: 14.0px" title="Toby, 9:40"></span>
+<span class="wk-b done" style="top: 97.0px; height: 22.0px" title="Penny, 10:00">Penny</span>
+<span class="wk-b done" style="top: 121.0px; height: 14.0px" title="Duke, 10:30"></span>
+<span class="wk-b done" style="top: 145.0px; height: 14.0px" title="Molly, 11:00"></span>
+<span class="wk-b done" style="top: 161.0px; height: 22.0px" title="Leo, 11:20">Leo</span>
+<span class="wk-b blk done" style="top: 193.0px; height: 22.0px" title="Lunch, 12:00">Lunch</span>
+<span class="wk-b done" style="top: 241.0px; height: 14.0px" title="Sadie, 1:00"></span>
+<span class="wk-b done" style="top: 257.0px; height: 22.0px" title="Jack, 1:20">Jack</span>
+<span class="wk-b done" style="top: 289.0px; height: 14.0px" title="Zoe, 2:00"></span>
+<span class="wk-b done" style="top: 321.0px; height: 22.0px" title="Murphy, 2:40">Murphy</span>
+<span class="wk-b blk done" style="top: 361.0px; height: 22.0px" title="Callbacks, 3:30">Callbacks</span></div></div>
+<div class="wk-cell"><span class="wk-line" style="top: 0px"></span>
+<span class="wk-line" style="top: 48px"></span>
+<span class="wk-line" style="top: 96px"></span>
+<span class="wk-line" style="top: 144px"></span>
+<span class="wk-line" style="top: 192px"></span>
+<span class="wk-line" style="top: 240px"></span>
+<span class="wk-line" style="top: 288px"></span>
+<span class="wk-line" style="top: 336px"></span>
+<span class="wk-line" style="top: 384px"></span>
+<span class="wk-line" style="top: 432px"></span>
+<span class="wk-line" style="top: 480px"></span>
+<div class="wk-col today"><span class="wk-off" style="top: 456px; height: 24px"></span>
+<span class="wk-b blk done" style="top: 1.0px; height: 22.0px" title="Cooper, 8:00">Cooper</span>
+<span class="wk-b done" style="top: 25.0px; height: 14.0px" title="Milo, 8:30"></span>
+<span class="wk-b done" style="top: 49.0px; height: 14.0px" title="Luna, 9:00"></span>
+<span class="wk-b" style="top: 65.0px; height: 14.0px" title="Daisy, 9:20"></span>
+<span class="wk-b" style="top: 81.0px; height: 22.0px" title="Bella, 9:40">Bella</span>
+<span class="wk-b" style="top: 113.0px; height: 14.0px" title="Pepper, 10:20"></span>
+<span class="wk-b urgent" style="top: 129.0px; height: 14.0px" title="Oscar, 10:40"></span>
+<span class="wk-b surg" style="top: 145.0px; height: 70.0px" title="Surgery, 11:00">Surgery</span>
+<span class="wk-b blk" style="top: 217.0px; height: 22.0px" title="Lunch, 12:30">Lunch</span>
+<span class="wk-b" style="top: 241.0px; height: 14.0px" title="Rosie, 1:00"></span>
+<span class="wk-b" style="top: 265.0px; height: 14.0px" title="Teddy, 1:30"></span>
+<span class="wk-b" style="top: 289.0px; height: 22.0px" title="Ziggy, 2:00">Ziggy</span>
+<span class="wk-b" style="top: 321.0px; height: 22.0px" title="Max, 2:40">Max</span>
+<span class="wk-b" style="top: 353.0px; height: 14.0px" title="Nala, 3:20"></span>
+<span class="wk-b blk" style="top: 373.0px; height: 22.0px" title="Callbacks, 3:45">Callbacks</span>
+<span class="wk-b" style="top: 401.0px; height: 14.0px" title="Coco, 4:20"></span>
+<span class="wk-b" style="top: 417.0px; height: 14.0px" title="Biscuit, 4:40"></span>
+<span class="wk-b" style="top: 433.0px; height: 14.0px" title="Shadow, 5:00"></span>
+<span class="wk-now" style="top: 78.4px"></span></div></div>
+<div class="wk-cell"><span class="wk-line" style="top: 0px"></span>
+<span class="wk-line" style="top: 48px"></span>
+<span class="wk-line" style="top: 96px"></span>
+<span class="wk-line" style="top: 144px"></span>
+<span class="wk-line" style="top: 192px"></span>
+<span class="wk-line" style="top: 240px"></span>
+<span class="wk-line" style="top: 288px"></span>
+<span class="wk-line" style="top: 336px"></span>
+<span class="wk-line" style="top: 384px"></span>
+<span class="wk-line" style="top: 432px"></span>
+<span class="wk-line" style="top: 480px"></span>
+<div class="wk-col"><span class="wk-off" style="top: 432px; height: 48px"></span>
+<span class="wk-b" style="top: 1.0px; height: 22.0px" title="Ruby, 8:00">Ruby</span>
+<span class="wk-b" style="top: 25.0px; height: 22.0px" title="Bailey, 8:30">Bailey</span>
+<span class="wk-b" style="top: 49.0px; height: 22.0px" title="Roxy, 9:00">Roxy</span>
+<span class="wk-b" style="top: 73.0px; height: 14.0px" title="Gizmo, 9:30"></span>
+<span class="wk-b" style="top: 89.0px; height: 22.0px" title="Chester, 9:50">Chester</span>
+<span class="wk-b" style="top: 113.0px; height: 22.0px" title="Maggie, 10:20">Maggie</span>
+<span class="wk-b" style="top: 137.0px; height: 22.0px" title="Louie, 10:50">Louie</span>
+<span class="wk-b" style="top: 161.0px; height: 22.0px" title="Stella, 11:20">Stella</span>
+<span class="wk-b" style="top: 185.0px; height: 22.0px" title="Buddy, 11:50">Buddy</span>
+<span class="wk-b blk" style="top: 217.0px; height: 22.0px" title="Lunch, 12:30">Lunch</span>
+<span class="wk-b" style="top: 241.0px; height: 22.0px" title="Ellie, 1:00">Ellie</span>
+<span class="wk-b" style="top: 265.0px; height: 22.0px" title="Oliver, 1:30">Oliver</span>
+<span class="wk-b" style="top: 289.0px; height: 22.0px" title="Kona, 2:00">Kona</span>
+<span class="wk-b" style="top: 313.0px; height: 22.0px" title="Winston, 2:30">Winston</span>
+<span class="wk-b" style="top: 337.0px; height: 22.0px" title="Hank, 3:00">Hank</span>
+<span class="wk-b" style="top: 361.0px; height: 22.0px" title="Minnie, 3:30">Minnie</span>
+<span class="wk-b" style="top: 385.0px; height: 22.0px" title="Otis, 4:00">Otis</span>
+<span class="wk-b blk" style="top: 409.0px; height: 22.0px" title="Callbacks, 4:30">Callbacks</span></div></div>
+<div class="wk-cell"><span class="wk-line" style="top: 0px"></span>
+<span class="wk-line" style="top: 48px"></span>
+<span class="wk-line" style="top: 96px"></span>
+<span class="wk-line" style="top: 144px"></span>
+<span class="wk-line" style="top: 192px"></span>
+<span class="wk-line" style="top: 240px"></span>
+<span class="wk-line" style="top: 288px"></span>
+<span class="wk-line" style="top: 336px"></span>
+<span class="wk-line" style="top: 384px"></span>
+<span class="wk-line" style="top: 432px"></span>
+<span class="wk-line" style="top: 480px"></span>
+<div class="wk-col"><span class="wk-off" style="top: 432px; height: 48px"></span>
+<span class="wk-b" style="top: 1.0px; height: 14.0px" title="Benny, 8:00"></span>
+<span class="wk-b" style="top: 17.0px; height: 22.0px" title="Lola, 8:20">Lola</span>
+<span class="wk-b" style="top: 41.0px; height: 14.0px" title="Jasper, 8:50"></span>
+<span class="wk-b" style="top: 57.0px; height: 22.0px" title="Honey, 9:10">Honey</span>
+<span class="wk-b" style="top: 81.0px; height: 14.0px" title="Diesel, 9:40"></span>
+<span class="wk-b" style="top: 97.0px; height: 22.0px" title="Nova, 10:00">Nova</span>
+<span class="wk-b" style="top: 121.0px; height: 14.0px" title="Rusty, 10:30"></span>
+<span class="wk-b" style="top: 137.0px; height: 22.0px" title="Sasha, 10:50">Sasha</span>
+<span class="wk-b" style="top: 161.0px; height: 14.0px" title="Tucker, 11:20"></span>
+<span class="wk-b" style="top: 177.0px; height: 22.0px" title="Mia, 11:40">Mia</span>
+<span class="wk-b blk" style="top: 217.0px; height: 22.0px" title="Lunch, 12:30">Lunch</span>
+<span class="wk-b" style="top: 241.0px; height: 22.0px" title="Cleo, 1:00">Cleo</span>
+<span class="wk-b" style="top: 265.0px; height: 14.0px" title="Frankie, 1:30"></span>
+<span class="wk-b" style="top: 289.0px; height: 22.0px" title="Gus, 2:00">Gus</span>
+<span class="wk-b" style="top: 313.0px; height: 14.0px" title="Pickles, 2:30"></span>
+<span class="wk-b" style="top: 337.0px; height: 22.0px" title="Juniper, 3:00">Juniper</span>
+<span class="wk-b blk" style="top: 369.0px; height: 22.0px" title="Callbacks, 3:40">Callbacks</span>
+<span class="wk-b" style="top: 393.0px; height: 22.0px" title="Ivy, 4:10">Ivy</span></div></div>
+<div class="wk-cell"><span class="wk-line" style="top: 0px"></span>
+<span class="wk-line" style="top: 48px"></span>
+<span class="wk-line" style="top: 96px"></span>
+<span class="wk-line" style="top: 144px"></span>
+<span class="wk-line" style="top: 192px"></span>
+<span class="wk-line" style="top: 240px"></span>
+<span class="wk-line" style="top: 288px"></span>
+<span class="wk-line" style="top: 336px"></span>
+<span class="wk-line" style="top: 384px"></span>
+<span class="wk-line" style="top: 432px"></span>
+<span class="wk-line" style="top: 480px"></span>
+<div class="wk-col"><span class="wk-off" style="top: 360px; height: 120px"></span>
+<span class="wk-b" style="top: 1.0px; height: 22.0px" title="Bodhi, 8:00">Bodhi</span>
+<span class="wk-b" style="top: 33.0px; height: 14.0px" title="Cookie, 8:40"></span>
+<span class="wk-b" style="top: 65.0px; height: 22.0px" title="Ace, 9:20">Ace</span>
+<span class="wk-b" style="top: 113.0px; height: 14.0px" title="Peanut, 10:20"></span>
+<span class="wk-b" style="top: 145.0px; height: 22.0px" title="Ozzy, 11:00">Ozzy</span>
+<span class="wk-b blk" style="top: 193.0px; height: 22.0px" title="Lunch, 12:00">Lunch</span>
+<span class="wk-b" style="top: 225.0px; height: 14.0px" title="Ginger, 12:40"></span>
+<span class="wk-b" style="top: 273.0px; height: 14.0px" title="Marley, 1:40"></span>
+<span class="wk-b" style="top: 305.0px; height: 14.0px" title="Rio, 2:20"></span>
+<span class="wk-b" style="top: 337.0px; height: 14.0px" title="Banjo, 3:00"></span></div></div>
+<div class="wk-cell"><span class="wk-line" style="top: 0px"></span>
+<span class="wk-line" style="top: 48px"></span>
+<span class="wk-line" style="top: 96px"></span>
+<span class="wk-line" style="top: 144px"></span>
+<span class="wk-line" style="top: 192px"></span>
+<span class="wk-line" style="top: 240px"></span>
+<span class="wk-line" style="top: 288px"></span>
+<span class="wk-line" style="top: 336px"></span>
+<span class="wk-line" style="top: 384px"></span>
+<span class="wk-line" style="top: 432px"></span>
+<span class="wk-line" style="top: 480px"></span>
+<div class="wk-col off"><span class="wk-offtxt">Off</span></div></div>
+</div>
+</div>
+</section>
+
+<aside class="c-side">
+<div class="panel">
+<div class="panel-h"><h2>This week</h2></div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Visits</dt><dd>68</dd></div>
+<div class="pv-facts__row"><dt>Booked</dt><dd>87%</dd></div>
+<div class="pv-facts__row"><dt>Full days</dt><dd>Wed, Thu</dd></div>
+<div class="pv-facts__row"><dt>Open time</dt><dd>Fri, about 2 h</dd></div>
+</dl>
+</div>
+<div class="panel hard">
+<div class="panel-h"><h2>Worth a look</h2><span class="pv-badge pv-badge--coral">2</span></div>
+<div class="ruled">
+<div class="q"><span class="pv-rowitem__icon" style="background: #fde7df; color: #a83c08"><span class="ms">groups</span></span><span class="grow"><span class="q-title" style="display: block">Thursday is one tech short</span><span class="q-meta" style="display: block">Jess is off and Dr. Reyes has two surgeries. Tasha could swap her Friday.</span><a class="pv-btn pv-btn--sm" href="ClinicTeam.html" style="margin-top: 10px"><span class="ms">edit_calendar</span><span>Open the rota</span></a></span></div>
+<div class="q"><span class="pv-rowitem__icon"><span class="ms">event_busy</span></span><span class="grow"><span class="q-title" style="display: block">Wednesday is full</span><span class="q-meta" style="display: block">3 owners are on the waiting list. Friday has room after 1 PM.</span><button class="pv-btn pv-btn--sm" style="margin-top: 10px"><span class="ms">sms</span><span>Offer Friday times</span></button></span></div>
+</div>
+</div>
+</aside>
+</div>
+</sc-if>
 <!-- ask:start -->
 <button class="ask-fab" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
 <sc-if value="{{ ask }}" hint-placeholder-val="{{ false }}">
@@ -259,19 +500,26 @@ a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink
 </template>
 <script src="assets/dc-lite.js"></script>
 <script>
-/*ask:class*/
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { ask: false, askI: 0 };
+this.state = { ask: false, askI: 0, view: 'day' };
 }
 renderVals() {
+const w = this.state.view === 'week';
 return {
-ask: !!this.state.ask,
+/*ask:start*/ask: !!this.state.ask,
 openAsk: () => this.setState({ ask: true }),
 closeAsk: () => this.setState({ ask: false }),
 askA0: (this.state.askI || 0) === 0, askP0: () => this.setState({ askI: 0 }), askC0: 'ask-sug' + ((this.state.askI || 0) === 0 ? ' on' : ''),
-askA1: (this.state.askI || 0) === 1, askP1: () => this.setState({ askI: 1 }), askC1: 'ask-sug' + ((this.state.askI || 0) === 1 ? ' on' : ''),
+askA1: (this.state.askI || 0) === 1, askP1: () => this.setState({ askI: 1 }), askC1: 'ask-sug' + ((this.state.askI || 0) === 1 ? ' on' : ''),/*ask:end*/
+day: !w,
+week: w,
+dayCls: 'pv-seg__item' + (w ? '' : ' is-active'),
+weekCls: 'pv-seg__item' + (w ? ' is-active' : ''),
+showDay: () => this.setState({ view: 'day' }),
+showWeek: () => this.setState({ view: 'week' }),
+dateLabel: w ? 'Dec 7 to 12' : 'Tue, Dec 8'
 };
 }
 }
