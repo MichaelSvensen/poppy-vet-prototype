@@ -10,6 +10,73 @@
 <style>
 body{margin:0}
 a{color:#a83c08}a:hover{color:#3f3f3c}
+/* parts:start */
+.nav-ask{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 6px;padding:0 16px 0 7px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:14.5px;font-weight:600;color:var(--text-primary);text-align:left;cursor:pointer}
+.nav-ask .ms{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-card-alt);font-size:18px}
+.nav-ask small{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--text-secondary)}
+.nav-ask:hover{background:var(--yellow-300)}
+.nav-pt{display:flex;align-items:center;gap:10px}
+.nav-pt .pv-avatar{width:26px;height:26px;font-size:11px;border:1.5px solid var(--border-strong)}
+.nav-live{width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--coral-600)}
+.nav-ask:focus-visible,.ask-fab:focus-visible,.ask-sug:focus-visible,.ptb a:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.ask-fab{position:fixed;right:28px;bottom:28px;z-index:15;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 16px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:15px;font-weight:600;color:var(--text-primary);cursor:pointer}
+.ask-fab .ms{font-size:22px}
+.ask-fab:hover{background:var(--yellow-300)}
+.ask-wrap{position:fixed;inset:0;z-index:30;display:flex;justify-content:flex-end}
+.ask-scrim{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(63,63,60,.34);cursor:pointer}
+.ask{position:relative;width:470px;max-width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:22px 24px 24px;background:var(--surface-page);border-left:2px solid var(--border-strong)}
+.ask-h{display:flex;align-items:center;gap:12px}
+.ask-ic{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--yellow-500);border:2px solid var(--border-strong)}
+.ask-h b{display:block;font-size:18px;line-height:1.2}
+.ask-h small{display:block;font-size:12.5px;color:var(--text-muted)}
+.ask-sugs{display:flex;flex-wrap:wrap;gap:8px}
+.ask-sug{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1.5px solid var(--border-soft);border-radius:var(--radius-pill);background:var(--surface-card-alt);font:inherit;font-size:13px;font-weight:500;line-height:1.3;color:var(--text-secondary);text-align:left;cursor:pointer}
+.ask-sug:hover{background:var(--yellow-100)}
+.ask-sug.on{border-color:var(--border-strong);background:var(--yellow-500);color:var(--text-primary);font-weight:600}
+.ask-me{align-self:flex-end;max-width:85%;padding:10px 15px;border-radius:18px 18px 4px 18px;background:var(--cream-300);font-size:14.5px;line-height:1.5}
+.ask-a{padding:16px 18px;border:1.5px solid var(--border-soft);border-radius:var(--radius-lg);background:var(--state-ai-bg)}
+.ask-a p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--text-secondary)}
+.ask-a ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--text-secondary)}
+.ask-a li+li{margin-top:4px}
+.ask-srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ask-srcs .src{margin-left:0}
+.ask-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ask-note{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:12.5px;color:var(--text-muted)}
+.ask-note .ms{font-size:17px}
+.ptb{display:flex;flex-direction:column;gap:16px;padding:18px 22px;border-radius:var(--radius-lg);background:var(--ink-900);color:var(--cream-100)}
+.ptb-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.ptb .pv-avatar{border:2px solid var(--cream-100)}
+.ptb-who{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ptb-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ptb-name b{font-family:var(--font-display);font-weight:800;font-size:32px;letter-spacing:-.8px;line-height:1}
+.ptb-name span{font-size:14px;color:var(--cream-300)}
+.ptb-tags{display:flex;flex-wrap:wrap;gap:8px}
+.ptb-tag{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:var(--radius-pill);background:rgba(253,246,234,.12);font-size:13px;font-weight:500;color:var(--cream-100);white-space:nowrap}
+.ptb-tag .ms{font-size:16px}
+.ptb-tag.alert{background:var(--coral-100);color:var(--coral-700);font-weight:600}
+.ptb-tag.mono{font-family:var(--font-mono);font-size:12px}
+.ptb-act{display:flex;flex-wrap:wrap;gap:8px}
+a.ptb-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid var(--cream-400);border-radius:var(--radius-pill);font-size:13.5px;font-weight:600;color:var(--cream-100);text-decoration:none;white-space:nowrap}
+a.ptb-btn:hover{background:rgba(253,246,234,.14);color:var(--cream-100)}
+a.ptb-btn.pri{background:var(--cream-100);border-color:var(--cream-100);color:var(--ink-900)}
+a.ptb-btn.pri:hover{background:var(--yellow-300);color:var(--ink-900)}
+.ptb-btn .ms{font-size:18px}
+.ptb-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:14px;border-top:1.5px solid rgba(253,246,234,.2)}
+.ptb-lbl{margin-right:8px;font-size:13px;color:var(--cream-400)}
+a.ptb-step{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px 0 7px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
+.ptb-step i{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border:1.5px solid currentColor;border-radius:50%;font-style:normal;font-size:12px;font-weight:600}
+.ptb-step i .ms{font-size:15px}
+a.ptb-step:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
+a.ptb-step.done{color:var(--cream-100)}
+.ptb-step.done i{background:var(--cream-100);border-color:var(--cream-100);color:var(--ink-900)}
+a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
+.ptb-step.now i{border-color:var(--ink-900)}
+.ptb-sep{width:16px;height:1.5px;background:rgba(253,246,234,.3)}
+a.ptb-tab{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
+a.ptb-tab:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
+a.ptb-tab.on,a.ptb-tab.on:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
+.ptb-tab small{font-size:12px;opacity:.75}
+/* parts:end */
 </style>
 </head>
 <body>
@@ -18,13 +85,17 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 <div class="app">
 <nav class="pv-sidenav" aria-label="Main">
 <div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<button class="nav-ask" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
+<div class="pv-sidenav__section">Open patient</div>
+<a class="pv-sidenav__item nav-pt" href="VetVisit.html"><span class="pv-avatar">B</span><span>Bella, Room 2</span><span class="nav-live" title="Visit in progress"></span></a>
+<div class="pv-sidenav__section">Care</div>
 <a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="Patients.html"><span class="ms">pets</span><span>Patients</span></a>
 <a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
 <a class="pv-sidenav__item is-active" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
 <a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
 <a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
 <a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
-<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
 <a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
 <div class="pv-sidenav__section">Clinic</div>
 <a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
@@ -155,6 +226,41 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 </div>
 </aside>
 </div>
+<!-- ask:start -->
+<button class="ask-fab" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
+<sc-if value="{{ ask }}" hint-placeholder-val="{{ false }}">
+<div class="ask-wrap">
+<button class="ask-scrim" onClick="{{ closeAsk }}" aria-label="Close Poppy"></button>
+<aside class="ask" role="dialog" aria-label="Ask Poppy">
+<div class="ask-h"><span class="ask-ic"><span class="ms">auto_awesome</span></span><div class="grow"><b>Poppy</b><small>Looking at: Rooms and beds</small></div><button class="pv-btn pv-btn--sm pv-btn--ghost" onClick="{{ closeAsk }}"><span class="ms">close</span><span>Close</span></button></div>
+<div class="ask-sugs">
+<button class="{{ askC0 }}" onClick="{{ askP0 }}">Why is Dr. Reyes behind?</button>
+<button class="{{ askC1 }}" onClick="{{ askP1 }}">Which beds free up today?</button>
+</div>
+<sc-if value="{{ askA0 }}" hint-placeholder-val="{{ true }}">
+<div class="ask-me">Why is Dr. Reyes behind?</div>
+<div class="ask-a">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label">Poppy</span><span class="pv-badge pv-badge--ai">AI draft</span></div>
+<p>Kiwi took 30 minutes and Rex 28, both booked for 20. <span class="hl">His sick visits run 27 minutes on average in 20-minute slots.</span> A text to Hazel’s owner now saves a 10-minute wait.</p>
+<div class="ask-srcs"><span class="src"><span class="ms">link</span>Rooms log</span><span class="src"><span class="ms">link</span>Capacity</span></div>
+<div class="ask-foot"><button class="pv-btn pv-btn--primary pv-btn--sm" onClick="{{ closeAsk }}"><span class="ms">sms</span><span>Text Hazel’s owner</span></button><button class="pv-btn pv-btn--sm" onClick="{{ closeAsk }}">Not now</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ askA1 }}" hint-placeholder-val="{{ false }}">
+<div class="ask-me">Which beds free up today?</div>
+<div class="ask-a">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label">Poppy</span><span class="pv-badge pv-badge--ai">AI draft</span></div>
+<p>K6 at 10 AM when Maple goes home, then K2 and C2 at 4 PM. <span class="hl">By 4 PM, 11 of 15 beds are free.</span> Bruno, Pumpkin and Ranger stay tonight.</p>
+<div class="ask-srcs"><span class="src"><span class="ms">link</span>Ward</span></div>
+<div class="ask-foot"><button class="pv-btn pv-btn--primary pv-btn--sm" onClick="{{ closeAsk }}"><span class="ms">bed</span><span>Open the ward plan</span></button><button class="pv-btn pv-btn--sm" onClick="{{ closeAsk }}">Not now</button></div>
+</div>
+</sc-if>
+<p class="ask-note"><span class="ms">verified_user</span>Nothing is sent or changed until you approve it.</p>
+<label class="pv-input"><span class="ms">auto_awesome</span><input id="ask-input" placeholder="Ask about this page, a patient or the clinic" aria-label="Ask Poppy"></label>
+</aside>
+</div>
+</sc-if>
+<!-- ask:end -->
 </main>
 </div>
 </template>
@@ -163,7 +269,7 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { sel: null };
+this.state = { ask: false, askI: 0, sel: null };
 }
 renderVals() {
 const ROOMS = [{"id": "e1", "name": "Exam 1", "who": "Dr. Okafor", "live": {"cls": "clean", "icon": "cleaning_services", "status": "Being cleaned", "meta": "Ready 9:42, Pepper next"}, "blocks": [{"a": 30, "b": 50, "cls": "", "label": "Milo"}, {"a": 80, "b": 96, "cls": "", "label": "Daisy"}, {"a": 140, "b": 160, "cls": "", "label": "Pepper"}, {"a": 300, "b": 320, "cls": "", "label": "Rosie"}, {"a": 360, "b": 390, "cls": "", "label": "Ziggy"}, {"a": 440, "b": 460, "cls": "", "label": "Nala"}, {"a": 520, "b": 540, "cls": "", "label": "Biscuit"}, {"a": 96, "b": 102, "cls": "tech", "label": "Clean"}, {"a": 190, "b": 210, "cls": "tech", "label": "Nails"}, {"a": 220, "b": 240, "cls": "tech", "label": "Weigh-in"}, {"a": 470, "b": 490, "cls": "tech", "label": "Suture out"}]}, {"id": "e2", "name": "Exam 2", "who": "Dr. Okafor", "live": {"cls": "", "icon": "check_circle", "status": "Ready for Bella", "meta": "Dr. Okafor, 9:40"}, "blocks": [{"a": 60, "b": 80, "cls": "", "label": "Luna"}, {"a": 100, "b": 130, "cls": "", "label": "Bella"}, {"a": 160, "b": 180, "cls": "", "label": "Oscar"}, {"a": 330, "b": 350, "cls": "", "label": "Teddy"}, {"a": 400, "b": 430, "cls": "", "label": "Max"}, {"a": 500, "b": 520, "cls": "", "label": "Coco"}, {"a": 540, "b": 560, "cls": "", "label": "Shadow"}, {"a": 200, "b": 220, "cls": "tech", "label": "Vaccine"}]}, {"id": "e3", "name": "Exam 3", "who": "Dr. Reyes", "live": {"cls": "late", "icon": "timer", "status": "Rex, 18 min", "meta": "Dr. Reyes, 10 min behind"}, "blocks": [{"a": 0, "b": 20, "cls": "lr", "label": "Gus"}, {"a": 30, "b": 50, "cls": "lr", "label": "Lola"}, {"a": 50, "b": 80, "cls": "lr", "label": "Kiwi"}, {"a": 80, "b": 108, "cls": "lr", "label": "Rex"}, {"a": 108, "b": 128, "cls": "lr", "label": "Bandit"}, {"a": 130, "b": 150, "cls": "lr", "label": "Hazel"}, {"a": 150, "b": 170, "cls": "lr", "label": "Finn"}, {"a": 180, "b": 200, "cls": "lr", "label": "Juno"}, {"a": 210, "b": 230, "cls": "lr", "label": "Bear"}, {"a": 360, "b": 380, "cls": "lr", "label": "Tilly"}, {"a": 390, "b": 410, "cls": "lr", "label": "Moose"}, {"a": 420, "b": 440, "cls": "lr", "label": "Pip"}, {"a": 450, "b": 470, "cls": "lr", "label": "Ollie"}, {"a": 480, "b": 500, "cls": "lr", "label": "Remy"}, {"a": 510, "b": 530, "cls": "lr", "label": "Dot"}, {"a": 540, "b": 560, "cls": "lr", "label": "Scout"}, {"a": 570, "b": 590, "cls": "lr", "label": "Mabel"}]}, {"id": "e4", "name": "Exam 4", "who": "Dr. Shah", "live": {"cls": "use", "icon": "stethoscope", "status": "Mochi, 8 min", "meta": "Dr. Shah"}, "blocks": [{"a": 0, "b": 20, "cls": "ps", "label": "Lulu"}, {"a": 40, "b": 60, "cls": "ps", "label": "Chip"}, {"a": 90, "b": 110, "cls": "ps", "label": "Mochi"}, {"a": 110, "b": 130, "cls": "ps", "label": "Sunny"}, {"a": 280, "b": 300, "cls": "ps", "label": "Hugo"}, {"a": 340, "b": 360, "cls": "ps", "label": "Penny"}, {"a": 420, "b": 440, "cls": "ps", "label": "Zeus"}, {"a": 450, "b": 470, "cls": "ps", "label": "Bean"}, {"a": 510, "b": 530, "cls": "ps", "label": "Nori"}, {"a": 320, "b": 340, "cls": "tech", "label": "Nails"}, {"a": 380, "b": 400, "cls": "tech", "label": "Anal glands"}, {"a": 480, "b": 500, "cls": "tech", "label": "Vaccine"}]}, {"id": "or", "name": "Surgery", "who": "OR", "live": {"cls": "", "icon": "surgical", "status": "Free", "meta": "Prep for Cooper at 10:30"}, "blocks": [{"a": 150, "b": 180, "cls": "tech", "label": "Prep"}, {"a": 180, "b": 270, "cls": "surg", "label": "Cooper, mass removal"}, {"a": 270, "b": 290, "cls": "tech", "label": "Clean"}, {"a": 300, "b": 360, "cls": "lr", "label": "Archie, neuter"}]}, {"id": "dn", "name": "Dental", "who": "Suite", "live": {"cls": "use", "icon": "dentistry", "status": "Pippa in prep", "meta": "Tasha, Dr. Shah at 10:15"}, "blocks": [{"a": 90, "b": 135, "cls": "tech", "label": "Prep, Pippa"}, {"a": 135, "b": 225, "cls": "ps", "label": "Pippa, cleaning"}, {"a": 225, "b": 240, "cls": "tech", "label": "Clean"}]}, {"id": "xr", "name": "X-ray", "who": "Shared", "live": {"cls": "", "icon": "radiology", "status": "Free", "meta": "Next at 3:10"}, "blocks": [{"a": 50, "b": 65, "cls": "lr", "label": "Lola"}, {"a": 165, "b": 180, "cls": "tech", "label": "Cooper, chest"}, {"a": 430, "b": 450, "cls": "lr", "label": "Moose"}]}];
@@ -212,6 +318,11 @@ t = Math.max(t, b.b);
 if (t + 20 <= 600) nextFree = hm(t);
 }
 return {
+/*ask:start*/ask: !!this.state.ask,
+openAsk: () => this.setState({ ask: true }),
+closeAsk: () => this.setState({ ask: false }),
+askA0: (this.state.askI || 0) === 0, askP0: () => this.setState({ askI: 0 }), askC0: 'ask-sug' + ((this.state.askI || 0) === 0 ? ' on' : ''),
+askA1: (this.state.askI || 0) === 1, askP1: () => this.setState({ askI: 1 }), askC1: 'ask-sug' + ((this.state.askI || 0) === 1 ? ' on' : ''),/*ask:end*/
 live: live,
 all: !cur,
 one: !!cur,

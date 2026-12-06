@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patients · Riverbend · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+.pt-search{min-height:58px;padding:0 20px;border-width:2px;border-color:var(--border-strong)}
+.pt-search input{font-size:17px}
+.pt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.flt{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 15px;border:1.5px solid var(--border-soft);border-radius:var(--radius-pill);background:var(--surface-card-alt);font:inherit;font-size:13.5px;font-weight:500;color:var(--text-secondary);cursor:pointer}
+.flt small{font-size:12px;color:var(--text-muted)}
+.flt:hover{background:var(--yellow-100)}
+.flt.on{border-color:var(--border-strong);background:var(--yellow-500);color:var(--text-primary);font-weight:600}
+.flt.on small{color:var(--text-primary)}
+.flt.ai{background:var(--state-ai-bg)}
+.flt.ai.on{background:var(--yellow-500)}
+.flt:focus-visible,.ptl-r.link:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.pt-ask{display:inline-flex;align-items:center;gap:6px;margin-right:4px;font-size:13.5px;font-weight:600}
+.pt-ask .ms{font-size:18px}
+.ptl{border:1.5px solid var(--border-soft);border-radius:var(--radius-lg);background:var(--surface-card-alt);overflow:hidden}
+.ptl-h,.ptl-r{display:grid;grid-template-columns:minmax(210px,2.1fr) minmax(150px,1.4fr) minmax(110px,1fr) minmax(130px,1.1fr) minmax(170px,1.6fr);gap:14px;align-items:center;padding:11px 18px}
+.ptl-h{background:var(--surface-sunken);border-bottom:1.5px solid var(--border-soft);font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.ptl-r{border-bottom:1.5px solid var(--border-soft);font-size:13.5px;color:var(--text-primary);text-decoration:none}
+.ptl-r:last-child{border-bottom:0}
+.ptl-r:hover{background:var(--yellow-100);color:var(--text-primary)}
+.ptl-r.link{background:var(--yellow-100)}
+.ptl-r.link .ptl-n{text-decoration:underline;text-underline-offset:3px}
+.ptl-p{display:flex;align-items:center;gap:12px;min-width:0}
+.ptl-p .pv-avatar.cat{background:var(--cream-300)}
+.ptl-who,.ptl-o{display:flex;flex-direction:column;min-width:0}
+.ptl-n{font-size:15px;font-weight:600;line-height:1.3}
+.ptl-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pt-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 22px;text-align:center}
+.pt-empty > .ms{font-size:34px;color:var(--text-muted)}
+.pt-empty h2{margin:0;font-size:18px}
+/* parts:start */
+.nav-ask{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 6px;padding:0 16px 0 7px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:14.5px;font-weight:600;color:var(--text-primary);text-align:left;cursor:pointer}
+.nav-ask .ms{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-card-alt);font-size:18px}
+.nav-ask small{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--text-secondary)}
+.nav-ask:hover{background:var(--yellow-300)}
+.nav-pt{display:flex;align-items:center;gap:10px}
+.nav-pt .pv-avatar{width:26px;height:26px;font-size:11px;border:1.5px solid var(--border-strong)}
+.nav-live{width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--coral-600)}
+.nav-ask:focus-visible,.ask-fab:focus-visible,.ask-sug:focus-visible,.ptb a:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.ask-fab{position:fixed;right:28px;bottom:28px;z-index:15;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 16px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:15px;font-weight:600;color:var(--text-primary);cursor:pointer}
+.ask-fab .ms{font-size:22px}
+.ask-fab:hover{background:var(--yellow-300)}
+.ask-wrap{position:fixed;inset:0;z-index:30;display:flex;justify-content:flex-end}
+.ask-scrim{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(63,63,60,.34);cursor:pointer}
+.ask{position:relative;width:470px;max-width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:22px 24px 24px;background:var(--surface-page);border-left:2px solid var(--border-strong)}
+.ask-h{display:flex;align-items:center;gap:12px}
+.ask-ic{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--yellow-500);border:2px solid var(--border-strong)}
+.ask-h b{display:block;font-size:18px;line-height:1.2}
+.ask-h small{display:block;font-size:12.5px;color:var(--text-muted)}
+.ask-sugs{display:flex;flex-wrap:wrap;gap:8px}
+.ask-sug{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1.5px solid var(--border-soft);border-radius:var(--radius-pill);background:var(--surface-card-alt);font:inherit;font-size:13px;font-weight:500;line-height:1.3;color:var(--text-secondary);text-align:left;cursor:pointer}
+.ask-sug:hover{background:var(--yellow-100)}
+.ask-sug.on{border-color:var(--border-strong);background:var(--yellow-500);color:var(--text-primary);font-weight:600}
+.ask-me{align-self:flex-end;max-width:85%;padding:10px 15px;border-radius:18px 18px 4px 18px;background:var(--cream-300);font-size:14.5px;line-height:1.5}
+.ask-a{padding:16px 18px;border:1.5px solid var(--border-soft);border-radius:var(--radius-lg);background:var(--state-ai-bg)}
+.ask-a p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--text-secondary)}
+.ask-a ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--text-secondary)}
+.ask-a li+li{margin-top:4px}
+.ask-srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ask-srcs .src{margin-left:0}
+.ask-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ask-note{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:12.5px;color:var(--text-muted)}
+.ask-note .ms{font-size:17px}
+.ptb{display:flex;flex-direction:column;gap:16px;padding:18px 22px;border-radius:var(--radius-lg);background:var(--ink-900);color:var(--cream-100)}
+.ptb-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.ptb .pv-avatar{border:2px solid var(--cream-100)}
+.ptb-who{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ptb-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ptb-name b{font-family:var(--font-display);font-weight:800;font-size:32px;letter-spacing:-.8px;line-height:1}
+.ptb-name span{font-size:14px;color:var(--cream-300)}
+.ptb-tags{display:flex;flex-wrap:wrap;gap:8px}
+.ptb-tag{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:var(--radius-pill);background:rgba(253,246,234,.12);font-size:13px;font-weight:500;color:var(--cream-100);white-space:nowrap}
+.ptb-tag .ms{font-size:16px}
+.ptb-tag.alert{background:var(--coral-100);color:var(--coral-700);font-weight:600}
+.ptb-tag.mono{font-family:var(--font-mono);font-size:12px}
+.ptb-act{display:flex;flex-wrap:wrap;gap:8px}
+a.ptb-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid var(--cream-400);border-radius:var(--radius-pill);font-size:13.5px;font-weight:600;color:var(--cream-100);text-decoration:none;white-space:nowrap}
+a.ptb-btn:hover{background:rgba(253,246,234,.14);color:var(--cream-100)}
+a.ptb-btn.pri{background:var(--cream-100);border-color:var(--cream-100);color:var(--ink-900)}
+a.ptb-btn.pri:hover{background:var(--yellow-300);color:var(--ink-900)}
+.ptb-btn .ms{font-size:18px}
+.ptb-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:14px;border-top:1.5px solid rgba(253,246,234,.2)}
+.ptb-lbl{margin-right:8px;font-size:13px;color:var(--cream-400)}
+a.ptb-step{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px 0 7px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
+.ptb-step i{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border:1.5px solid currentColor;border-radius:50%;font-style:normal;font-size:12px;font-weight:600}
+.ptb-step i .ms{font-size:15px}
+a.ptb-step:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
+a.ptb-step.done{color:var(--cream-100)}
+.ptb-step.done i{background:var(--cream-100);border-color:var(--cream-100);color:var(--ink-900)}
+a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
+.ptb-step.now i{border-color:var(--ink-900)}
+.ptb-sep{width:16px;height:1.5px;background:rgba(253,246,234,.3)}
+a.ptb-tab{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
+a.ptb-tab:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
+a.ptb-tab.on,a.ptb-tab.on:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
+.ptb-tab small{font-size:12px;opacity:.75}
+/* parts:end */
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<button class="nav-ask" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
+<div class="pv-sidenav__section">Open patient</div>
+<a class="pv-sidenav__item nav-pt" href="VetVisit.html"><span class="pv-avatar">B</span><span>Bella, Room 2</span><span class="nav-live" title="Visit in progress"></span></a>
+<div class="pv-sidenav__section">Care</div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item is-active" href="Patients.html"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<h1 class="title">Patients</h1>
+<div class="toolbar">
+<span class="chip"><span class="ms">pets</span>4,210 active</span>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm"><span class="ms">merge</span><span>Duplicates</span><span class="pv-sidenav__count">3</span></button>
+<button class="pv-btn pv-btn--sm"><span class="ms">add</span><span>New patient</span></button>
+</div>
+</div>
+
+<div class="panel">
+<label class="pv-input pt-search"><span class="ms">search</span><input id="pt-search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Search by pet, owner, breed or PT number" aria-label="Search patients" autocomplete="off"></label>
+<div class="pt-row">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" onClick="{{ f.pick }}">{{ f.label }} <small>{{ f.n }}</small></button></sc-for>
+</div>
+<div class="pt-row">
+<span class="pt-ask"><span class="ms">auto_awesome</span>Or ask Poppy</span>
+<sc-for list="{{ sugs }}" as="s" hint-placeholder-count="3"><button class="{{ s.cls }}" onClick="{{ s.pick }}">{{ s.label }}</button></sc-for>
+</div>
+</div>
+
+<sc-if value="{{ aiOn }}" hint-placeholder-val="{{ false }}">
+<div class="panel ai pt-read">
+<div class="panel-h"><span class="ms">auto_awesome</span><h2>Poppy reads this as</h2><span class="pv-badge pv-badge--ai">AI</span><button class="pv-btn pv-btn--sm pv-btn--ghost" onClick="{{ clearAi }}"><span class="ms">close</span><span>Clear</span></button></div>
+<div class="row wrap" style="gap: 8px"><sc-for list="{{ aiChips }}" as="c" hint-placeholder-count="3"><span class="chip">{{ c }}</span></sc-for></div>
+<div class="row wrap" style="gap: 12px 18px; margin-top: 16px"><span class="num" style="font-size: 34px">{{ aiCount }}</span><span class="small sec grow">{{ aiShown }}</span>
+<sc-if value="{{ aiHref }}" hint-placeholder-val="{{ true }}"><a class="pv-btn pv-btn--primary pv-btn--sm" href="{{ aiHref }}"><span class="ms">{{ aiIcon }}</span><span>{{ aiAct }}</span></a></sc-if>
+<sc-if value="{{ aiNoHref }}" hint-placeholder-val="{{ false }}"><button class="pv-btn pv-btn--primary pv-btn--sm"><span class="ms">{{ aiIcon }}</span><span>{{ aiAct }}</span></button></sc-if>
+</div>
+<p class="tiny muted" style="margin: 12px 0 0">Wrong reading? Change the chips or type the search yourself.</p>
+</div>
+</sc-if>
+
+<div class="row"><span class="small sec">{{ countText }}</span><span class="grow"></span><span class="small muted">In clinic today first</span></div>
+
+<sc-if value="{{ any }}" hint-placeholder-val="{{ true }}">
+<div class="ptl" role="table" aria-label="Patients">
+<div class="ptl-h" role="row"><span>Patient</span><span>Owner</span><span>Last visit</span><span>Next</span><span>Status</span></div>
+<sc-for list="{{ rows }}" as="p" hint-placeholder-count="12">
+<sc-if value="{{ p.link }}" hint-placeholder-val="{{ false }}"><a class="ptl-r link" role="row" href="PatientBella.html">
+<span class="ptl-p"><span class="pv-avatar pv-avatar--sm {{ p.av }}">{{ p.i }}</span><span class="ptl-who"><span class="ptl-n">{{ p.n }}</span><span class="tiny muted">{{ p.desc }}</span></span></span>
+<span class="ptl-o"><span>{{ p.owner }}</span><span class="tiny muted mono">{{ p.pid }}</span></span>
+<span class="small">{{ p.last }}</span>
+<span class="small">{{ p.next }}</span>
+<span class="ptl-tags"><sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="2"><span class="{{ t.cls }}">{{ t.t }}</span></sc-for></span>
+</a></sc-if>
+<sc-if value="{{ p.nolink }}" hint-placeholder-val="{{ true }}"><div class="ptl-r" role="row">
+<span class="ptl-p"><span class="pv-avatar pv-avatar--sm {{ p.av }}">{{ p.i }}</span><span class="ptl-who"><span class="ptl-n">{{ p.n }}</span><span class="tiny muted">{{ p.desc }}</span></span></span>
+<span class="ptl-o"><span>{{ p.owner }}</span><span class="tiny muted mono">{{ p.pid }}</span></span>
+<span class="small">{{ p.last }}</span>
+<span class="small">{{ p.next }}</span>
+<span class="ptl-tags"><sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="2"><span class="{{ t.cls }}">{{ t.t }}</span></sc-for></span>
+</div></sc-if>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div class="panel pt-empty">
+<span class="ms">search_off</span>
+<h2>No patient matches “{{ q }}”</h2>
+<p class="small sec p0">Check the spelling, or search by the owner’s last name or the PT number.</p>
+<div class="row wrap" style="gap: 8px; justify-content: center; margin-top: 14px"><button class="pv-btn pv-btn--sm" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy instead</span></button><button class="pv-btn pv-btn--sm"><span class="ms">add</span><span>New patient</span></button></div>
+</div>
+</sc-if>
+<!-- ask:start -->
+<button class="ask-fab" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
+<sc-if value="{{ ask }}" hint-placeholder-val="{{ false }}">
+<div class="ask-wrap">
+<button class="ask-scrim" onClick="{{ closeAsk }}" aria-label="Close Poppy"></button>
+<aside class="ask" role="dialog" aria-label="Ask Poppy">
+<div class="ask-h"><span class="ask-ic"><span class="ms">auto_awesome</span></span><div class="grow"><b>Poppy</b><small>Looking at: Patients</small></div><button class="pv-btn pv-btn--sm pv-btn--ghost" onClick="{{ closeAsk }}"><span class="ms">close</span><span>Close</span></button></div>
+<div class="ask-sugs">
+<button class="{{ askC0 }}" onClick="{{ askP0 }}">Which seniors need bloodwork?</button>
+<button class="{{ askC1 }}" onClick="{{ askP1 }}">Who is in the clinic right now?</button>
+</div>
+<sc-if value="{{ askA0 }}" hint-placeholder-val="{{ true }}">
+<div class="ask-me">Which seniors need bloodwork?</div>
+<div class="ask-a">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label">Poppy</span><span class="pv-badge pv-badge--ai">AI draft</span></div>
+<p><span class="hl">31 patients are seniors with no lab panel in the last 12 months.</span> 19 of their owners use the app, so a reminder there is the quickest way.</p>
+<div class="ask-srcs"><span class="src"><span class="ms">link</span>Patient records</span><span class="src"><span class="ms">link</span>Lab results</span></div>
+<div class="ask-foot"><button class="pv-btn pv-btn--primary pv-btn--sm" onClick="{{ closeAsk }}"><span class="ms">edit_note</span><span>Draft the reminders</span></button><button class="pv-btn pv-btn--sm" onClick="{{ closeAsk }}">Not now</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ askA1 }}" hint-placeholder-val="{{ false }}">
+<div class="ask-me">Who is in the clinic right now?</div>
+<div class="ask-a">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label">Poppy</span><span class="pv-badge pv-badge--ai">AI draft</span></div>
+<p>13 patients have visits today and 5 are in the ward. <span class="hl">Bandit has waited 11 minutes for Dr. Reyes.</span></p>
+<div class="ask-srcs"><span class="src"><span class="ms">link</span>Calendar</span><span class="src"><span class="ms">link</span>Ward</span></div>
+<div class="ask-foot"><a class="pv-btn pv-btn--primary pv-btn--sm" href="Rooms.html"><span class="ms">meeting_room</span><span>Open rooms and beds</span></a><button class="pv-btn pv-btn--sm" onClick="{{ closeAsk }}">Not now</button></div>
+</div>
+</sc-if>
+<p class="ask-note"><span class="ms">verified_user</span>Nothing is sent or changed until you approve it.</p>
+<label class="pv-input"><span class="ms">auto_awesome</span><input id="ask-input" placeholder="Ask about this page, a patient or the clinic" aria-label="Ask Poppy"></label>
+</aside>
+</div>
+</sc-if>
+<!-- ask:end -->
+</main>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { ask: false, askI: 0, q: '', f: 'all', ai: null };
+}
+renderVals() {
+const ALL = [{"n": "Bella", "sp": "Dog", "br": "Labrador retriever", "age": "7 yr", "sex": "Female, spayed", "owner": "Jordan Ramirez", "pid": "PT-20418", "last": "Aug 14", "next": "In Room 2 now", "tags": [{"t": "Visit in progress", "cls": "pv-badge pv-badge--open"}, {"t": "$124 due", "cls": "pv-badge pv-badge--coral"}], "today": true, "ward": false, "vacc": true, "bal": true, "dental": false, "senior": false, "link": true}, {"n": "Cooper", "sp": "Dog", "br": "Beagle", "age": "9 yr", "sex": "Male, neutered", "owner": "Rachel Owens", "pid": "PT-18872", "last": "Nov 30", "next": "Surgery 11:00 AM", "tags": [{"t": "Ward K1", "cls": "pv-badge"}], "today": true, "ward": true, "vacc": false, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Milo", "sp": "Cat", "br": "Domestic shorthair", "age": "12 yr", "sex": "Male, neutered", "owner": "Ava Thompson", "pid": "PT-15530", "last": "Today, 8:30 AM", "next": "Jan 12, weight", "tags": [{"t": "Seen today", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": false, "bal": false, "dental": false, "senior": true, "link": false}, {"n": "Luna", "sp": "Dog", "br": "Border collie", "age": "3 yr", "sex": "Female, spayed", "owner": "Sam Lee", "pid": "PT-22107", "last": "Today, 9:00 AM", "next": "Dec 2027, vaccines", "tags": [{"t": "$86.50 due", "cls": "pv-badge pv-badge--coral"}], "today": true, "ward": false, "vacc": false, "bal": true, "dental": false, "senior": false, "link": false}, {"n": "Daisy", "sp": "Cat", "br": "Maine coon", "age": "11 yr", "sex": "Female, spayed", "owner": "Emma Brooks", "pid": "PT-14261", "last": "Today, 9:20 AM", "next": "Lab results today", "tags": [{"t": "Note to sign", "cls": "pv-badge pv-badge--ai"}], "today": true, "ward": false, "vacc": false, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Mochi", "sp": "Cat", "br": "Ragdoll", "age": "4 yr", "sex": "Female, spayed", "owner": "Hannah Wu", "pid": "PT-21944", "last": "Jun 2", "next": "In Exam 4 now", "tags": [{"t": "Dr. Shah", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": false, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Rex", "sp": "Dog", "br": "German shepherd", "age": "8 yr", "sex": "Male", "owner": "Mark Davis", "pid": "PT-17390", "last": "May 19", "next": "In Exam 3 now", "tags": [{"t": "Dr. Reyes", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": false, "bal": false, "dental": true, "senior": true, "link": false}, {"n": "Hazel", "sp": "Dog", "br": "Dachshund", "age": "12 yr", "sex": "Female, spayed", "owner": "Grace Lewis", "pid": "PT-12086", "last": "Jul 7", "next": "Today, 10:10 AM", "tags": [{"t": "Dental plan open", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": false, "bal": false, "dental": true, "senior": true, "link": false}, {"n": "Pepper", "sp": "Dog", "br": "Cockapoo", "age": "14 wk", "sex": "Female", "owner": "Chris Walker", "pid": "PT-23310", "last": "New client", "next": "Today, 10:20 AM", "tags": [{"t": "Waiting room", "cls": "pv-badge"}, {"t": "Puppy vaccines", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": true, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Oscar", "sp": "Cat", "br": "Domestic shorthair", "age": "6 yr", "sex": "Male, neutered", "owner": "Daniel Kim", "pid": "PT-19825", "last": "Oct 2", "next": "Today, 10:40 AM", "tags": [{"t": "Triage request", "cls": "pv-badge pv-badge--coral"}], "today": true, "ward": false, "vacc": false, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Rosie", "sp": "Dog", "br": "Golden retriever", "age": "5 yr", "sex": "Female, spayed", "owner": "Megan Hall", "pid": "PT-20055", "last": "Nov 24", "next": "Today, 1:00 PM", "tags": [{"t": "Ear drops done", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": false, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Teddy", "sp": "Dog", "br": "Shih tzu", "age": "10 yr", "sex": "Male, neutered", "owner": "Linda Park", "pid": "PT-13702", "last": "Nov 24, dental", "next": "Today, 1:30 PM", "tags": [], "today": true, "ward": false, "vacc": false, "bal": false, "dental": false, "senior": true, "link": false}, {"n": "Ziggy", "sp": "Cat", "br": "Siamese", "age": "13 yr", "sex": "Male, neutered", "owner": "Leo Martinez", "pid": "PT-11458", "last": "Nov 30", "next": "Today, 2:00 PM", "tags": [{"t": "T4 above range", "cls": "pv-badge pv-badge--coral"}, {"t": "Vaccines due", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": true, "bal": false, "dental": false, "senior": true, "link": false}, {"n": "Max", "sp": "Dog", "br": "Boxer", "age": "10 yr", "sex": "Male, neutered", "owner": "Henderson family", "pid": "PT-16034", "last": "Oct 5, surgery", "next": "Today, 2:40 PM", "tags": [{"t": "$1,120 due", "cls": "pv-badge pv-badge--coral"}, {"t": "Dental plan open", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": false, "bal": true, "dental": true, "senior": true, "link": false}, {"n": "Nala", "sp": "Cat", "br": "Bengal", "age": "6 mo", "sex": "Female", "owner": "Zoe Clark", "pid": "PT-23188", "last": "Sep 21", "next": "Today, 3:20 PM", "tags": [{"t": "Vaccines due", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": true, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Coco", "sp": "Dog", "br": "Cavalier King Charles", "age": "6 yr", "sex": "Female, spayed", "owner": "Priya Patel", "pid": "PT-18240", "last": "Oct 8, dental", "next": "Today, 4:20 PM", "tags": [{"t": "$620 due", "cls": "pv-badge pv-badge--coral"}], "today": true, "ward": false, "vacc": false, "bal": true, "dental": false, "senior": false, "link": false}, {"n": "Biscuit", "sp": "Dog", "br": "Corgi", "age": "8 yr", "sex": "Male, neutered", "owner": "Tom Reed", "pid": "PT-15977", "last": "Jun 12", "next": "Today, 4:40 PM", "tags": [{"t": "Dental plan open", "cls": "pv-badge"}], "today": true, "ward": false, "vacc": false, "bal": false, "dental": true, "senior": true, "link": false}, {"n": "Pippa", "sp": "Dog", "br": "Cocker spaniel", "age": "9 yr", "sex": "Female, spayed", "owner": "Olivia Scott", "pid": "PT-14903", "last": "Today", "next": "Home 4:00 PM", "tags": [{"t": "Ward K2", "cls": "pv-badge"}, {"t": "Dental today", "cls": "pv-badge"}], "today": true, "ward": true, "vacc": false, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Bruno", "sp": "Dog", "br": "Bulldog", "age": "6 yr", "sex": "Male, neutered", "owner": "James Carter", "pid": "PT-19671", "last": "Dec 7", "next": "Stays tonight", "tags": [{"t": "Ward K4", "cls": "pv-badge"}, {"t": "IV fluids, day 2", "cls": "pv-badge"}], "today": false, "ward": true, "vacc": false, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Olive", "sp": "Cat", "br": "Domestic longhair", "age": "13 yr", "sex": "Female, spayed", "owner": "Ruth Allen", "pid": "PT-10822", "last": "Today", "next": "Home 4:00 PM", "tags": [{"t": "Ward C2", "cls": "pv-badge"}, {"t": "Vaccines due", "cls": "pv-badge"}], "today": true, "ward": true, "vacc": true, "bal": false, "dental": false, "senior": true, "link": false}, {"n": "Ranger", "sp": "Dog", "br": "Labrador mix", "age": "4 yr", "sex": "Male, neutered", "owner": "Ben Foster", "pid": "PT-21376", "last": "Dec 7", "next": "Stays tonight", "tags": [{"t": "Isolation I1", "cls": "pv-badge pv-badge--coral"}], "today": false, "ward": true, "vacc": false, "bal": false, "dental": false, "senior": false, "link": false}, {"n": "Rocky", "sp": "Dog", "br": "Labrador retriever", "age": "11 yr", "sex": "Male, neutered", "owner": "Steve Young", "pid": "PT-12644", "last": "Sep 30", "next": "Refill to approve", "tags": [{"t": "Refill request", "cls": "pv-badge pv-badge--ai"}, {"t": "Dental plan open", "cls": "pv-badge"}], "today": false, "ward": false, "vacc": false, "bal": false, "dental": true, "senior": true, "link": false}];
+const AI = {"dental": {"label": "Dental plan made, not booked", "flag": "dental", "count": "42 patients", "chips": ["Has a dental plan", "Made in the last 6 months", "No dental booked"], "act": "Review the 42 reminders", "href": "ClinicGrowth.dc.html", "icon": "mail"}, "senior": {"label": "Seniors with no bloodwork this year", "flag": "senior", "count": "31 patients", "chips": ["Dogs 7 years or older", "Cats 10 years or older", "No lab panel in 12 months"], "act": "Draft senior check reminders", "href": "", "icon": "edit_note"}, "balance": {"label": "Owners who owe money", "flag": "bal", "count": "18 patients, $12,340", "chips": ["Unpaid invoice", "Any age of debt"], "act": "See who owes", "href": "ClinicMoney.dc.html", "icon": "receipt_long"}};
+const FILTERS = [["all", "All", null], ["today", "In today", "today"], ["ward", "In the ward", "ward"], ["vacc", "Vaccines due", "vacc"], ["bal", "Balance due", "bal"]];
+const st = this.state;
+const q = (st.q || '').trim().toLowerCase();
+const flag = (fl) => (p) => !fl || p[fl];
+const byQ = (p) => !q || [p.n, p.owner, p.br, p.sp, p.pid].some((v) => v.toLowerCase().includes(q));
+const ai = st.ai ? AI[st.ai] : null;
+let rows = ALL.filter(byQ);
+if (ai) rows = ALL.filter((p) => p[ai.flag]);
+else { const cur = FILTERS.find((x) => x[0] === st.f); rows = rows.filter(flag(cur && cur[2])); }
+const filters = FILTERS.map((x) => ({
+label: x[1],
+n: String(ALL.filter(byQ).filter(flag(x[2])).length),
+cls: 'flt' + (!ai && st.f === x[0] ? ' on' : ''),
+pick: () => this.setState({ f: x[0], ai: null })
+}));
+const sugs = Object.keys(AI).map((k) => ({
+label: AI[k].label,
+cls: 'flt ai' + (st.ai === k ? ' on' : ''),
+pick: () => this.setState({ ai: st.ai === k ? null : k, q: '', f: 'all' })
+}));
+const plain = !q && st.f === 'all' && !ai;
+return {
+/*ask:start*/ask: !!this.state.ask,
+openAsk: () => this.setState({ ask: true }),
+closeAsk: () => this.setState({ ask: false }),
+askA0: (this.state.askI || 0) === 0, askP0: () => this.setState({ askI: 0 }), askC0: 'ask-sug' + ((this.state.askI || 0) === 0 ? ' on' : ''),
+askA1: (this.state.askI || 0) === 1, askP1: () => this.setState({ askI: 1 }), askC1: 'ask-sug' + ((this.state.askI || 0) === 1 ? ' on' : ''),/*ask:end*/
+q: st.q || '',
+setQ: (e) => this.setState({ q: e.target.value, ai: null }),
+filters: filters,
+sugs: sugs,
+aiOn: !!ai,
+aiChips: ai ? ai.chips : [],
+aiCount: ai ? ai.count : '',
+aiShown: ai ? rows.length + ' shown here. The rest are in the full list.' : '',
+aiAct: ai ? ai.act : '',
+aiHref: ai && ai.href ? ai.href : '',
+aiNoHref: !!ai && !ai.href,
+aiIcon: ai ? ai.icon : '',
+clearAi: () => this.setState({ ai: null }),
+countText: plain ? rows.length + ' of 4,210 shown' : rows.length + (rows.length === 1 ? ' patient' : ' patients'),
+any: rows.length > 0,
+none: rows.length === 0,
+rows: rows.map((p) => ({ ...p, i: p.n[0], av: p.sp === 'Cat' ? 'cat' : '', desc: p.sp + ', ' + p.br + ', ' + p.age + ', ' + p.sex.toLowerCase(), nolink: !p.link }))
+};
+}
+}
+dcMount(Component);
+</script>
+</body>
+</html>

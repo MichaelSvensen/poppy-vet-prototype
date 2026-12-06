@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bella · Record · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+.sum{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.6;color:var(--text-secondary)}
+.sum-ask{width:100%;cursor:pointer;font:inherit;font-size:15px;color:var(--text-faint);text-align:left}
+.sum-ask .ms{color:var(--text-primary)}
+.rx-req{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:14px 16px;margin-bottom:14px;border:2px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface-page)}
+.rx-req.done{border-width:1.5px;border-color:var(--border-soft)}
+.rx-req.done > .ms{font-size:24px}
+.rx{border:1.5px solid var(--border-soft);border-radius:var(--radius-md);overflow:hidden}
+.rx-h,.rx-r{display:grid;grid-template-columns:minmax(180px,1.8fr) minmax(130px,1.3fr) minmax(100px,1fr) minmax(90px,.9fr) minmax(90px,.9fr);gap:12px;align-items:center;padding:11px 14px}
+.rx-h{background:var(--surface-sunken);font-size:12.5px;font-weight:600;color:var(--text-muted)}
+.rx-r{border-top:1.5px solid var(--border-soft)}
+.rx-r > span:first-child{display:flex;flex-direction:column}
+.rx-r.past{color:var(--text-muted)}
+.vts{display:flex;flex-direction:column}
+.vt{display:grid;grid-template-columns:104px 14px minmax(0,1fr);gap:0 14px}
+.vt-d{padding-top:2px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);text-align:right}
+.vt-dot{position:relative}
+.vt-dot::before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:1.5px solid var(--border-soft)}
+.vt-dot::after{content:"";position:absolute;left:1px;top:6px;width:9px;height:9px;border:1.5px solid var(--border-strong);border-radius:50%;background:var(--surface-card-alt)}
+.vt:first-child .vt-dot::after{background:var(--yellow-500)}
+.vt-b{display:flex;flex-direction:column;gap:3px;padding-bottom:18px}
+.lab{display:flex;flex-direction:column}
+.lab-r{display:grid;grid-template-columns:minmax(110px,1fr) minmax(110px,1fr) minmax(100px,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1.5px solid var(--border-soft);font-size:14px}
+.lab-r:first-child{border-top:0}
+/* parts:start */
+.nav-ask{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 6px;padding:0 16px 0 7px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:14.5px;font-weight:600;color:var(--text-primary);text-align:left;cursor:pointer}
+.nav-ask .ms{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-card-alt);font-size:18px}
+.nav-ask small{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--text-secondary)}
+.nav-ask:hover{background:var(--yellow-300)}
+.nav-pt{display:flex;align-items:center;gap:10px}
+.nav-pt .pv-avatar{width:26px;height:26px;font-size:11px;border:1.5px solid var(--border-strong)}
+.nav-live{width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--coral-600)}
+.nav-ask:focus-visible,.ask-fab:focus-visible,.ask-sug:focus-visible,.ptb a:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.ask-fab{position:fixed;right:28px;bottom:28px;z-index:15;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 16px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:15px;font-weight:600;color:var(--text-primary);cursor:pointer}
+.ask-fab .ms{font-size:22px}
+.ask-fab:hover{background:var(--yellow-300)}
+.ask-wrap{position:fixed;inset:0;z-index:30;display:flex;justify-content:flex-end}
+.ask-scrim{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(63,63,60,.34);cursor:pointer}
+.ask{position:relative;width:470px;max-width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:22px 24px 24px;background:var(--surface-page);border-left:2px solid var(--border-strong)}
+.ask-h{display:flex;align-items:center;gap:12px}
+.ask-ic{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--yellow-500);border:2px solid var(--border-strong)}
+.ask-h b{display:block;font-size:18px;line-height:1.2}
+.ask-h small{display:block;font-size:12.5px;color:var(--text-muted)}
+.ask-sugs{display:flex;flex-wrap:wrap;gap:8px}
+.ask-sug{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1.5px solid var(--border-soft);border-radius:var(--radius-pill);background:var(--surface-card-alt);font:inherit;font-size:13px;font-weight:500;line-height:1.3;color:var(--text-secondary);text-align:left;cursor:pointer}
+.ask-sug:hover{background:var(--yellow-100)}
+.ask-sug.on{border-color:var(--border-strong);background:var(--yellow-500);color:var(--text-primary);font-weight:600}
+.ask-me{align-self:flex-end;max-width:85%;padding:10px 15px;border-radius:18px 18px 4px 18px;background:var(--cream-300);font-size:14.5px;line-height:1.5}
+.ask-a{padding:16px 18px;border:1.5px solid var(--border-soft);border-radius:var(--radius-lg);background:var(--state-ai-bg)}
+.ask-a p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--text-secondary)}
+.ask-a ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--text-secondary)}
+.ask-a li+li{margin-top:4px}
+.ask-srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ask-srcs .src{margin-left:0}
+.ask-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ask-note{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:12.5px;color:var(--text-muted)}
+.ask-note .ms{font-size:17px}
+.ptb{display:flex;flex-direction:column;gap:16px;padding:18px 22px;border-radius:var(--radius-lg);background:var(--ink-900);color:var(--cream-100)}
+.ptb-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.ptb .pv-avatar{border:2px solid var(--cream-100)}
+.ptb-who{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ptb-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ptb-name b{font-family:var(--font-display);font-weight:800;font-size:32px;letter-spacing:-.8px;line-height:1}
+.ptb-name span{font-size:14px;color:var(--cream-300)}
+.ptb-tags{display:flex;flex-wrap:wrap;gap:8px}
+.ptb-tag{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:var(--radius-pill);background:rgba(253,246,234,.12);font-size:13px;font-weight:500;color:var(--cream-100);white-space:nowrap}
+.ptb-tag .ms{font-size:16px}
+.ptb-tag.alert{background:var(--coral-100);color:var(--coral-700);font-weight:600}
+.ptb-tag.mono{font-family:var(--font-mono);font-size:12px}
+.ptb-act{display:flex;flex-wrap:wrap;gap:8px}
+a.ptb-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid var(--cream-400);border-radius:var(--radius-pill);font-size:13.5px;font-weight:600;color:var(--cream-100);text-decoration:none;white-space:nowrap}
+a.ptb-btn:hover{background:rgba(253,246,234,.14);color:var(--cream-100)}
+a.ptb-btn.pri{background:var(--cream-100);border-color:var(--cream-100);color:var(--ink-900)}
+a.ptb-btn.pri:hover{background:var(--yellow-300);color:var(--ink-900)}
+.ptb-btn .ms{font-size:18px}
+.ptb-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:14px;border-top:1.5px solid rgba(253,246,234,.2)}
+.ptb-lbl{margin-right:8px;font-size:13px;color:var(--cream-400)}
+a.ptb-step{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px 0 7px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
+.ptb-step i{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border:1.5px solid currentColor;border-radius:50%;font-style:normal;font-size:12px;font-weight:600}
+.ptb-step i .ms{font-size:15px}
+a.ptb-step:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
+a.ptb-step.done{color:var(--cream-100)}
+.ptb-step.done i{background:var(--cream-100);border-color:var(--cream-100);color:var(--ink-900)}
+a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
+.ptb-step.now i{border-color:var(--ink-900)}
+.ptb-sep{width:16px;height:1.5px;background:rgba(253,246,234,.3)}
+a.ptb-tab{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
+a.ptb-tab:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
+a.ptb-tab.on,a.ptb-tab.on:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
+.ptb-tab small{font-size:12px;opacity:.75}
+/* parts:end */
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<button class="nav-ask" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
+<div class="pv-sidenav__section">Open patient</div>
+<a class="pv-sidenav__item nav-pt" href="VetVisit.html"><span class="pv-avatar">B</span><span>Bella, Room 2</span><span class="nav-live" title="Visit in progress"></span></a>
+<div class="pv-sidenav__section">Care</div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item is-active" href="Patients.html"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<!-- pt:start -->
+<section class="ptb" aria-label="Open patient: Bella">
+<div class="ptb-top">
+<span class="pv-avatar pv-avatar--lg">B</span>
+<div class="ptb-who">
+<div class="ptb-name"><b>Bella</b><span>Dog, Labrador retriever, 7 years, female spayed, 63.1 lb</span></div>
+<div class="ptb-tags"><span class="ptb-tag alert"><span class="ms">warning</span>Stressed by nail trims</span><span class="ptb-tag alert"><span class="ms">no_food</span>Chicken allergy</span><span class="ptb-tag"><span class="ms">person</span>Jordan Ramirez</span><span class="ptb-tag"><span class="ms">meeting_room</span>Room 2, Dr. Okafor</span><span class="ptb-tag mono">PT-20418</span></div>
+</div>
+<div class="ptb-act">
+<a class="ptb-btn pri" href="VetVisit.html"><span class="ms">arrow_back</span>Back to the visit</a>
+<a class="ptb-btn" href="Main.html"><span class="ms">close</span>Close patient</a>
+</div>
+</div>
+<nav class="ptb-steps" aria-label="Record">
+<a class="ptb-tab on" href="#" aria-current="page">Overview</a>
+<a class="ptb-tab" href="#">Visits <small>14</small></a>
+<a class="ptb-tab" href="#">Prescriptions <small>2</small></a>
+<a class="ptb-tab" href="#">Labs <small>4</small></a>
+<a class="ptb-tab" href="#">Vaccines</a>
+<a class="ptb-tab" href="#">Files <small>6</small></a>
+<a class="ptb-tab" href="#">Messages</a>
+</nav>
+</section>
+<!-- pt:end -->
+<div class="top">
+<h1 class="title">Record</h1>
+<div class="toolbar">
+<span class="chip"><span class="ms">event</span>Client since 2019</span>
+<span class="chip"><span class="ms">health_and_safety</span>Trupanion, active</span>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm"><span class="ms">edit_note</span><span>Add note</span></button>
+<button class="pv-btn pv-btn--sm"><span class="ms">medication</span><span>New prescription</span></button>
+<button class="pv-btn pv-btn--sm"><span class="ms">print</span><span>Print</span></button>
+</div>
+</div>
+
+<div class="cols">
+<section class="c-main">
+<div class="panel hard ai">
+<div class="panel-h"><span class="ms">auto_awesome</span><h2>Bella in short</h2><span class="pv-ai__status">AI draft</span></div>
+<ul class="sum">
+<li><span class="hl">Healthy 7-year-old Lab. The open problem is grade 2 dental disease with gingivitis on the left.</span> Dental booked Thu, Dec 17, 8:30 AM. <span class="src">Note Dec 8</span></li>
+<li><span class="hl">Weight is creeping up: 60.2 lb two years ago, 63.1 lb today.</span> Jordan mentioned extra treats. <span class="src">Weights</span><span class="src">04:38</span></li>
+<li><span class="hl">One anesthesia before, the spay in 2020, with no complications noted.</span> <span class="src">Surgery Jun 16, 2020</span></li>
+<li><span class="hl">Bloodwork on Mar 3 was in range. Your protocol asks for a new panel within 30 days of anesthesia, so it is booked at drop-off.</span> <span class="src">Labs Mar 3</span><span class="src">Protocol v3</span></li>
+</ul>
+<div class="row wrap" style="gap: 10px; margin-top: 16px">
+<button class="pv-input sum-ask" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask about Bella’s history</span></button>
+</div>
+<p class="tiny muted" style="margin: 10px 0 0">Built from 14 visits, 4 lab panels and Jordan’s app. Check before you rely on it.</p>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Prescriptions</h2><span class="meta">Vet-client relationship valid until Dec 8, 2027</span></div>
+<sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+<div class="rx-req">
+<span class="pv-rowitem__icon" style="background: #fde7df; color: #a83c08"><span class="ms">local_pharmacy</span></span>
+<div class="grow">
+<div class="strong">Chewy asks to refill Simparica Trio</div>
+<div class="small sec">6 chews, 44.1 to 88 lb. Requested today, 7:12 AM. No refills left on the current prescription.</div>
+</div>
+<div class="row" style="gap: 8px"><button class="pv-btn pv-btn--primary pv-btn--sm" onClick="{{ approve }}"><span class="ms">check</span><span>Approve</span></button><button class="pv-btn pv-btn--sm" onClick="{{ decline }}">Decline</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ approved }}" hint-placeholder-val="{{ false }}">
+<div class="rx-req done"><span class="ms">check_circle</span><div class="grow"><div class="strong">Approved and sent to Chewy, 10:14 AM</div><div class="small sec">6 refills for 12 months. Jordan gets a text when it ships.</div></div><button class="pv-btn pv-btn--sm pv-btn--ghost" onClick="{{ undo }}">Undo</button></div>
+</sc-if>
+<sc-if value="{{ declined }}" hint-placeholder-val="{{ false }}">
+<div class="rx-req done"><span class="ms">block</span><div class="grow"><div class="strong">Declined</div><div class="small sec">Chewy is told no. Jordan gets a message to call the clinic.</div></div><button class="pv-btn pv-btn--sm pv-btn--ghost" onClick="{{ undo }}">Undo</button></div>
+</sc-if>
+<div class="rx">
+<div class="rx-h"><span>Drug</span><span>How to give</span><span>Prescribed</span><span>Refills</span><span>Pharmacy</span></div>
+<div class="rx-r"><span><b>Simparica Trio</b><span class="tiny muted">Heartworm, flea and tick, 44.1 to 88 lb</span></span><span class="small">1 chew by mouth every month</span><span class="small">Jan 12, 2026<br><span class="muted">Dr. Okafor</span></span><span class="small"><span class="{{ refillCls }}">{{ refillText }}</span></span><span class="small">Chewy, autoship</span></div>
+<div class="rx-r past"><span><b>Ear ointment, left ear</b><span class="tiny muted">Ear infection</span></span><span class="small">Twice a day for 10 days</span><span class="small">Oct 21, 2025<br><span class="muted">Dr. Reyes</span></span><span class="small">Finished</span><span class="small">Clinic</span></div>
+</div>
+<p class="tiny muted" style="margin: 12px 0 0"><span class="ms" style="font-size: 14px; vertical-align: -2px">lock</span> No controlled drugs on file. Prescriptions are signed with your DEA number only when needed.</p>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Visits</h2><a class="small" href="#">All 14</a></div>
+<div class="vts">
+<div class="vt"><span class="vt-d">Dec 8, 2026</span><span class="vt-dot"></span><div class="vt-b"><div class="row wrap" style="gap: 6px 10px"><span class="strong">Wellness exam, dental check, rabies vaccine</span><span class="pv-badge">Signed 10:02 AM</span></div><p class="small sec p0">Grade 2 tartar, upper molars. Gingivitis, left. Dental booked Dec 17.</p><span class="tiny muted">Dr. Okafor · <a href="VetSignOff.html">Open note</a></span></div></div>
+<div class="vt"><span class="vt-d">Aug 14, 2026</span><span class="vt-dot"></span><div class="vt-b"><div class="row wrap" style="gap: 6px 10px"><span class="strong">Wellness exam</span><span class="pv-badge">Signed</span></div><p class="small sec p0">62.4 lb. Early tartar. Dental plan made, not booked.</p><span class="tiny muted">Dr. Okafor</span></div></div>
+<div class="vt"><span class="vt-d">Mar 3, 2026</span><span class="vt-dot"></span><div class="vt-b"><div class="row wrap" style="gap: 6px 10px"><span class="strong">Senior bloodwork</span><span class="pv-badge">Signed</span></div><p class="small sec p0">All values in range.</p><span class="tiny muted">Dr. Shah</span></div></div>
+<div class="vt"><span class="vt-d">Nov 4, 2025</span><span class="vt-dot"></span><div class="vt-b"><div class="row wrap" style="gap: 6px 10px"><span class="strong">Ear recheck</span><span class="pv-badge">Signed</span></div><p class="small sec p0">Left ear clear. Ear infection resolved.</p><span class="tiny muted">Dr. Reyes</span></div></div>
+<div class="vt"><span class="vt-d">Oct 21, 2025</span><span class="vt-dot"></span><div class="vt-b"><div class="row wrap" style="gap: 6px 10px"><span class="strong">Sick visit, left ear</span><span class="pv-badge">Signed</span></div><p class="small sec p0">Ear infection, left. Ear ointment for 10 days.</p><span class="tiny muted">Dr. Reyes</span></div></div>
+<div class="vt"><span class="vt-d">Jun 16, 2020</span><span class="vt-dot"></span><div class="vt-b"><div class="row wrap" style="gap: 6px 10px"><span class="strong">Spay</span><span class="pv-badge">Signed</span></div><p class="small sec p0">General anesthesia. No complications.</p><span class="tiny muted">Dr. Okafor</span></div></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Labs</h2><span class="meta">Senior panel, Mar 3, 2026</span></div>
+<div class="lab">
+<div class="lab-r"><span>ALT</span><span class="mono">48 <span class="muted">U/L</span></span><span class="small muted">10 to 125</span><span class="pv-badge">In range</span></div>
+<div class="lab-r"><span>BUN</span><span class="mono">16 <span class="muted">mg/dL</span></span><span class="small muted">7 to 27</span><span class="pv-badge">In range</span></div>
+<div class="lab-r"><span>Creatinine</span><span class="mono">1.1 <span class="muted">mg/dL</span></span><span class="small muted">0.5 to 1.8</span><span class="pv-badge">In range</span></div>
+<div class="lab-r"><span>Glucose</span><span class="mono">96 <span class="muted">mg/dL</span></span><span class="small muted">70 to 143</span><span class="pv-badge">In range</span></div>
+<div class="lab-r"><span>Hematocrit</span><span class="mono">47 <span class="muted">%</span></span><span class="small muted">37 to 55</span><span class="pv-badge">In range</span></div>
+<div class="lab-r"><span>Platelets</span><span class="mono">290 <span class="muted">K/µL</span></span><span class="small muted">148 to 484</span><span class="pv-badge">In range</span></div>
+</div>
+<div class="row" style="gap: 10px; margin-top: 14px"><span class="ms" style="color: #625d51">event</span><p class="small sec p0">Pre-anesthetic panel booked for drop-off, Thu, Dec 17, 8:00 AM.</p></div>
+</div>
+</section>
+
+<aside class="c-side">
+<div class="panel">
+<div class="panel-h"><h2>Alerts</h2></div>
+<div class="ruled">
+<div class="q"><span class="pv-rowitem__icon" style="background: #fde7df; color: #a83c08"><span class="ms">warning</span></span><span class="grow"><span class="q-title" style="display: block">Stressed by nail trims</span><span class="q-meta" style="display: block">Towel wrap and treats. Today’s trim went fine.</span></span></div>
+<div class="q"><span class="pv-rowitem__icon"><span class="ms">medication</span></span><span class="grow"><span class="q-title" style="display: block">Chicken allergy, food</span><span class="q-meta" style="display: block">Itchy skin. Use chicken-free treats. No known drug allergies.</span></span></div>
+<div class="q"><span class="pv-rowitem__icon"><span class="ms">health_and_safety</span></span><span class="grow"><span class="q-title" style="display: block">Trupanion insurance</span><span class="q-meta" style="display: block">Policy active. Claims go from checkout.</span></span></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Problems</h2></div>
+<div class="ruled">
+<div class="row" style="padding: 10px 0"><span class="grow"><span class="strong" style="display: block">Dental disease, grade 2</span><span class="tiny muted">Since Dec 8, 2026</span></span><span class="pv-badge pv-badge--coral">Active</span></div>
+<div class="row" style="padding: 10px 0"><span class="grow"><span class="strong" style="display: block">Overweight, mild</span><span class="tiny muted">Since Aug 14, 2026</span></span><span class="pv-badge pv-badge--open">Watching</span></div>
+<div class="row" style="padding: 10px 0"><span class="grow"><span class="strong" style="display: block">Ear infection, left</span><span class="tiny muted">Oct to Nov 2025</span></span><span class="pv-badge">Resolved</span></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Vaccines</h2><span class="meta">Next due</span></div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Rabies, 3-year</dt><dd>Dec 2029</dd></div>
+<div class="pv-facts__row"><dt>DHPP</dt><dd>Aug 2028</dd></div>
+<div class="pv-facts__row"><dt>Leptospirosis</dt><dd>Aug 2027</dd></div>
+<div class="pv-facts__row"><dt>Bordetella</dt><dd><span class="pv-badge pv-badge--coral">Due now</span></dd></div>
+</dl>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Weight</h2><span class="meta">63.1 lb today</span></div>
+<svg viewBox="0 0 320 136" width="100%" role="img" aria-label="Weight from 60.2 lb in December 2024 to 63.1 lb today. Ideal 60 lb."><line x1="8" x2="312" y1="85.6" y2="85.6" stroke="#8a8476" stroke-width="1.5" stroke-dasharray="4 4"/><text x="312" y="99.6" text-anchor="end" font-size="11" fill="#8a8476">Ideal 60 lb</text><polyline points="20,81.9 90,67.2 160,52.5 230,41.4 300,28.6" fill="none" stroke="#3f3f3c" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="81.9" r="3.5" fill="#fffdf6" stroke="#3f3f3c" stroke-width="1.5"/><circle cx="90" cy="67.2" r="3.5" fill="#fffdf6" stroke="#3f3f3c" stroke-width="1.5"/><circle cx="160" cy="52.5" r="3.5" fill="#fffdf6" stroke="#3f3f3c" stroke-width="1.5"/><circle cx="230" cy="41.4" r="3.5" fill="#fffdf6" stroke="#3f3f3c" stroke-width="1.5"/><circle cx="300" cy="28.6" r="5" fill="#f4d774" stroke="#3f3f3c" stroke-width="1.5"/><text x="20" y="71.9" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#625d51">60.2</text><text x="90" y="57.2" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#625d51">61.0</text><text x="160" y="42.5" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#625d51">61.8</text><text x="230" y="31.4" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#625d51">62.4</text><text x="300" y="18.6" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#625d51">63.1</text><text x="20" y="128" text-anchor="middle" font-size="11" fill="#8a8476">Dec ’24</text><text x="90" y="128" text-anchor="middle" font-size="11" fill="#8a8476">Aug ’25</text><text x="160" y="128" text-anchor="middle" font-size="11" fill="#8a8476">Mar ’26</text><text x="230" y="128" text-anchor="middle" font-size="11" fill="#8a8476">Aug ’26</text><text x="300" y="128" text-anchor="middle" font-size="11" fill="#8a8476">Today</text></svg>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Owner</h2></div>
+<div class="row" style="gap: 12px"><span class="pv-avatar pv-avatar--cream">JR</span><div class="grow"><div class="strong">Jordan Ramirez</div><div class="small sec mono">(919) 555-0142</div></div></div>
+<dl class="pv-facts" style="margin-top: 12px">
+<div class="pv-facts__row"><dt>Owner app</dt><dd>Yesterday, 8:14 PM</dd></div>
+<div class="pv-facts__row"><dt>Card on file</dt><dd>Visa ending 7710</dd></div>
+<div class="pv-facts__row"><dt>Balance</dt><dd><a href="VetCheckout.html">$124.00, today</a></dd></div>
+</dl>
+</div>
+
+<p class="tiny muted p0" style="padding: 0 6px"><span class="ms" style="font-size: 14px; vertical-align: -2px">history_edu</span> Signed notes are locked. A change is added as an amendment with name and time.</p>
+</aside>
+</div>
+<!-- ask:start -->
+<button class="ask-fab" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
+<sc-if value="{{ ask }}" hint-placeholder-val="{{ false }}">
+<div class="ask-wrap">
+<button class="ask-scrim" onClick="{{ closeAsk }}" aria-label="Close Poppy"></button>
+<aside class="ask" role="dialog" aria-label="Ask Poppy">
+<div class="ask-h"><span class="ask-ic"><span class="ms">auto_awesome</span></span><div class="grow"><b>Poppy</b><small>Looking at: Bella’s record</small></div><button class="pv-btn pv-btn--sm pv-btn--ghost" onClick="{{ closeAsk }}"><span class="ms">close</span><span>Close</span></button></div>
+<div class="ask-sugs">
+<button class="{{ askC0 }}" onClick="{{ askP0 }}">Summarize Bella for the dental</button>
+<button class="{{ askC1 }}" onClick="{{ askP1 }}">What has Jordan said in the app?</button>
+</div>
+<sc-if value="{{ askA0 }}" hint-placeholder-val="{{ true }}">
+<div class="ask-me">Summarize Bella for the dental</div>
+<div class="ask-a">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label">Poppy</span><span class="pv-badge pv-badge--ai">AI draft</span></div>
+<ul><li>7-year-old spayed Lab, 63.1 lb, up 0.7 lb since August.</li><li><span class="hl">Grade 2 tartar on the upper molars, gingivitis on the left.</span></li><li>One anesthesia before, the spay in 2020, no complications noted.</li><li>Bloodwork Mar 3 in range. A new panel is booked at drop-off.</li><li>Stressed by nail trims. Towel wrap and treats work.</li></ul>
+<div class="ask-srcs"><span class="src"><span class="ms">link</span>Note Dec 8</span><span class="src"><span class="ms">link</span>Surgery 2020</span><span class="src"><span class="ms">link</span>Labs Mar 3</span></div>
+<div class="ask-foot"><a class="pv-btn pv-btn--primary pv-btn--sm" href="VetHomeCare.html"><span class="ms">add</span><span>Add to the dental plan</span></a><button class="pv-btn pv-btn--sm" onClick="{{ closeAsk }}">Not now</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ askA1 }}" hint-placeholder-val="{{ false }}">
+<div class="ask-me">What has Jordan said in the app?</div>
+<div class="ask-a">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label">Poppy</span><span class="pv-badge pv-badge--ai">AI draft</span></div>
+<p>Jordan logged “pawing at mouth” 3 times since Nov 28 and sent one photo of the gums. <span class="hl">Jordan also asked whether insurance covers the dental.</span></p>
+<div class="ask-srcs"><span class="src"><span class="ms">link</span>Owner app</span><span class="src"><span class="ms">link</span>Messages</span></div>
+<div class="ask-foot"><button class="pv-btn pv-btn--primary pv-btn--sm" onClick="{{ closeAsk }}"><span class="ms">forum</span><span>Reply to Jordan</span></button><button class="pv-btn pv-btn--sm" onClick="{{ closeAsk }}">Not now</button></div>
+</div>
+</sc-if>
+<p class="ask-note"><span class="ms">verified_user</span>Nothing is sent or changed until you approve it.</p>
+<label class="pv-input"><span class="ms">auto_awesome</span><input id="ask-input" placeholder="Ask about this page, a patient or the clinic" aria-label="Ask Poppy"></label>
+</aside>
+</div>
+</sc-if>
+<!-- ask:end -->
+</main>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { ask: false, askI: 0, rx: 'pending' };
+}
+renderVals() {
+const rx = this.state.rx;
+return {
+/*ask:start*/ask: !!this.state.ask,
+openAsk: () => this.setState({ ask: true }),
+closeAsk: () => this.setState({ ask: false }),
+askA0: (this.state.askI || 0) === 0, askP0: () => this.setState({ askI: 0 }), askC0: 'ask-sug' + ((this.state.askI || 0) === 0 ? ' on' : ''),
+askA1: (this.state.askI || 0) === 1, askP1: () => this.setState({ askI: 1 }), askC1: 'ask-sug' + ((this.state.askI || 0) === 1 ? ' on' : ''),/*ask:end*/
+pending: rx === 'pending',
+approved: rx === 'approved',
+declined: rx === 'declined',
+approve: () => this.setState({ rx: 'approved' }),
+decline: () => this.setState({ rx: 'declined' }),
+undo: () => this.setState({ rx: 'pending' }),
+refillText: rx === 'approved' ? '6 of 6 left' : '0 of 6 left',
+refillCls: rx === 'approved' ? 'pv-badge' : 'pv-badge pv-badge--coral'
+};
+}
+}
+dcMount(Component);
+</script>
+</body>
+</html>

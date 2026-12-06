@@ -63,7 +63,9 @@
       if (name.indexOf('hint-') === 0) continue;
       if (/^on[a-z]+$/i.test(name)) {
         var fn = interp(a.value, scope).v;
-        if (typeof fn === 'function') el.addEventListener(name.slice(2).toLowerCase(), fn);
+        var evName = name.slice(2).toLowerCase();
+        if (evName === 'change' && (tag === 'textarea' || (tag === 'input' && !/^(checkbox|radio)$/i.test(node.getAttribute('type') || '')))) evName = 'input';
+        if (typeof fn === 'function') el.addEventListener(evName, fn);
         continue;
       }
       var r = interp(a.value, scope);
@@ -101,9 +103,20 @@
     var tpl = document.getElementById('dc-tpl');
     var root = document.getElementById('dc-root');
     var vals = comp.renderVals() || {};
+    var ae = document.activeElement;
+    var focusId = ae && ae.id;
+    var pos = null;
+    try { pos = ae && ae.selectionStart; } catch (e) { pos = null; }
     var frag = document.createDocumentFragment();
     for (var i = 0; i < tpl.content.childNodes.length; i++) renderNode(tpl.content.childNodes[i], vals, frag);
     root.replaceChildren(frag);
+    if (focusId) {
+      var n = document.getElementById(focusId);
+      if (n) {
+        n.focus();
+        if (pos != null) { try { n.setSelectionRange(pos, pos); } catch (e) {} }
+      }
+    }
   }
   window.dcMount = function (Component) {
     comp = new Component({});

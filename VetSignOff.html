@@ -10,19 +10,92 @@
 <style>
 body{margin:0}
 a{color:#a83c08}a:hover{color:#3f3f3c}
+/* parts:start */
+.nav-ask{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:0 0 6px;padding:0 16px 0 7px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:14.5px;font-weight:600;color:var(--text-primary);text-align:left;cursor:pointer}
+.nav-ask .ms{display:flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--surface-card-alt);font-size:18px}
+.nav-ask small{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--text-secondary)}
+.nav-ask:hover{background:var(--yellow-300)}
+.nav-pt{display:flex;align-items:center;gap:10px}
+.nav-pt .pv-avatar{width:26px;height:26px;font-size:11px;border:1.5px solid var(--border-strong)}
+.nav-live{width:8px;height:8px;margin-left:auto;border-radius:50%;background:var(--coral-600)}
+.nav-ask:focus-visible,.ask-fab:focus-visible,.ask-sug:focus-visible,.ptb a:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
+.ask-fab{position:fixed;right:28px;bottom:28px;z-index:15;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 16px;border:2px solid var(--border-strong);border-radius:var(--radius-pill);background:var(--yellow-500);font:inherit;font-size:15px;font-weight:600;color:var(--text-primary);cursor:pointer}
+.ask-fab .ms{font-size:22px}
+.ask-fab:hover{background:var(--yellow-300)}
+.ask-wrap{position:fixed;inset:0;z-index:30;display:flex;justify-content:flex-end}
+.ask-scrim{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(63,63,60,.34);cursor:pointer}
+.ask{position:relative;width:470px;max-width:100%;height:100%;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:22px 24px 24px;background:var(--surface-page);border-left:2px solid var(--border-strong)}
+.ask-h{display:flex;align-items:center;gap:12px}
+.ask-ic{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--yellow-500);border:2px solid var(--border-strong)}
+.ask-h b{display:block;font-size:18px;line-height:1.2}
+.ask-h small{display:block;font-size:12.5px;color:var(--text-muted)}
+.ask-sugs{display:flex;flex-wrap:wrap;gap:8px}
+.ask-sug{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1.5px solid var(--border-soft);border-radius:var(--radius-pill);background:var(--surface-card-alt);font:inherit;font-size:13px;font-weight:500;line-height:1.3;color:var(--text-secondary);text-align:left;cursor:pointer}
+.ask-sug:hover{background:var(--yellow-100)}
+.ask-sug.on{border-color:var(--border-strong);background:var(--yellow-500);color:var(--text-primary);font-weight:600}
+.ask-me{align-self:flex-end;max-width:85%;padding:10px 15px;border-radius:18px 18px 4px 18px;background:var(--cream-300);font-size:14.5px;line-height:1.5}
+.ask-a{padding:16px 18px;border:1.5px solid var(--border-soft);border-radius:var(--radius-lg);background:var(--state-ai-bg)}
+.ask-a p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--text-secondary)}
+.ask-a ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--text-secondary)}
+.ask-a li+li{margin-top:4px}
+.ask-srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ask-srcs .src{margin-left:0}
+.ask-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ask-note{display:flex;align-items:center;gap:8px;margin-top:auto;font-size:12.5px;color:var(--text-muted)}
+.ask-note .ms{font-size:17px}
+.ptb{display:flex;flex-direction:column;gap:16px;padding:18px 22px;border-radius:var(--radius-lg);background:var(--ink-900);color:var(--cream-100)}
+.ptb-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.ptb .pv-avatar{border:2px solid var(--cream-100)}
+.ptb-who{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ptb-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.ptb-name b{font-family:var(--font-display);font-weight:800;font-size:32px;letter-spacing:-.8px;line-height:1}
+.ptb-name span{font-size:14px;color:var(--cream-300)}
+.ptb-tags{display:flex;flex-wrap:wrap;gap:8px}
+.ptb-tag{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:var(--radius-pill);background:rgba(253,246,234,.12);font-size:13px;font-weight:500;color:var(--cream-100);white-space:nowrap}
+.ptb-tag .ms{font-size:16px}
+.ptb-tag.alert{background:var(--coral-100);color:var(--coral-700);font-weight:600}
+.ptb-tag.mono{font-family:var(--font-mono);font-size:12px}
+.ptb-act{display:flex;flex-wrap:wrap;gap:8px}
+a.ptb-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid var(--cream-400);border-radius:var(--radius-pill);font-size:13.5px;font-weight:600;color:var(--cream-100);text-decoration:none;white-space:nowrap}
+a.ptb-btn:hover{background:rgba(253,246,234,.14);color:var(--cream-100)}
+a.ptb-btn.pri{background:var(--cream-100);border-color:var(--cream-100);color:var(--ink-900)}
+a.ptb-btn.pri:hover{background:var(--yellow-300);color:var(--ink-900)}
+.ptb-btn .ms{font-size:18px}
+.ptb-steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding-top:14px;border-top:1.5px solid rgba(253,246,234,.2)}
+.ptb-lbl{margin-right:8px;font-size:13px;color:var(--cream-400)}
+a.ptb-step{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px 0 7px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
+.ptb-step i{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border:1.5px solid currentColor;border-radius:50%;font-style:normal;font-size:12px;font-weight:600}
+.ptb-step i .ms{font-size:15px}
+a.ptb-step:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
+a.ptb-step.done{color:var(--cream-100)}
+.ptb-step.done i{background:var(--cream-100);border-color:var(--cream-100);color:var(--ink-900)}
+a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
+.ptb-step.now i{border-color:var(--ink-900)}
+.ptb-sep{width:16px;height:1.5px;background:rgba(253,246,234,.3)}
+a.ptb-tab{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
+a.ptb-tab:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
+a.ptb-tab.on,a.ptb-tab.on:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
+.ptb-tab small{font-size:12px;opacity:.75}
+/* parts:end */
 </style>
 </head>
 <body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
 <div class="app">
 <nav class="pv-sidenav" aria-label="Main">
 <div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<button class="nav-ask" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
+<div class="pv-sidenav__section">Open patient</div>
+<a class="pv-sidenav__item nav-pt is-active" href="VetVisit.html" aria-current="page"><span class="pv-avatar">B</span><span>Bella, Room 2</span><span class="nav-live" title="Visit in progress"></span></a>
+<div class="pv-sidenav__section">Care</div>
 <a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="Patients.html"><span class="ms">pets</span><span>Patients</span></a>
 <a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
 <a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
-<a class="pv-sidenav__item is-active" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
 <a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
 <a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
-<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
 <a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
 <div class="pv-sidenav__section">Clinic</div>
 <a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
@@ -36,10 +109,34 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 </nav>
 
 <main class="main">
+<!-- pt:start -->
+<section class="ptb" aria-label="Open patient: Bella">
+<div class="ptb-top">
+<span class="pv-avatar pv-avatar--lg">B</span>
+<div class="ptb-who">
+<div class="ptb-name"><b>Bella</b><span>Dog, Labrador retriever, 7 years, female spayed, 63.1 lb</span></div>
+<div class="ptb-tags"><span class="ptb-tag alert"><span class="ms">warning</span>Stressed by nail trims</span><span class="ptb-tag alert"><span class="ms">no_food</span>Chicken allergy</span><span class="ptb-tag"><span class="ms">person</span>Jordan Ramirez</span><span class="ptb-tag"><span class="ms">meeting_room</span>Room 2, Dr. Okafor</span><span class="ptb-tag mono">PT-20418</span></div>
+</div>
+<div class="ptb-act">
+<a class="ptb-btn pri" href="PatientBella.html"><span class="ms">folder_shared</span>Full record</a>
+<a class="ptb-btn" href="Main.html"><span class="ms">close</span>Close patient</a>
+</div>
+</div>
+<nav class="ptb-steps" aria-label="Today’s visit">
+<span class="ptb-lbl">Today’s visit</span>
+<a class="ptb-step done" href="VetVisit.html"><i><span class="ms">check</span></i>In the room</a>
+<span class="ptb-sep"></span>
+<a class="ptb-step now" href="VetSignOff.html" aria-current="step"><i>2</i>Note</a>
+<span class="ptb-sep"></span>
+<a class="ptb-step" href="VetHomeCare.html"><i>3</i>Plan</a>
+<span class="ptb-sep"></span>
+<a class="ptb-step" href="VetCheckout.html"><i>4</i>Checkout</a>
+</nav>
+</section>
+<!-- pt:end -->
 <div class="top">
 <h1 class="title">Review and sign</h1>
 <div class="toolbar">
-<a class="chip" href="VetVisit.html"><span class="ms">pets</span>Bella</a>
 <span class="chip"><span class="ms">schedule</span>Visit Dec 8, 9:40 AM</span>
 <span class="chip"><span class="ms">auto_awesome</span>Drafted from 6 min of conversation</span>
 <span class="tb-gap"></span>
@@ -121,7 +218,63 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 <p class="tiny muted p0" style="padding: 0 6px">Nothing goes to Jordan until you sign. The summary is sent with the treatment plan.</p>
 </aside>
 </div>
+<!-- ask:start -->
+<button class="ask-fab" onClick="{{ openAsk }}"><span class="ms">auto_awesome</span><span>Ask Poppy</span></button>
+<sc-if value="{{ ask }}" hint-placeholder-val="{{ false }}">
+<div class="ask-wrap">
+<button class="ask-scrim" onClick="{{ closeAsk }}" aria-label="Close Poppy"></button>
+<aside class="ask" role="dialog" aria-label="Ask Poppy">
+<div class="ask-h"><span class="ask-ic"><span class="ms">auto_awesome</span></span><div class="grow"><b>Poppy</b><small>Looking at: Bella’s note</small></div><button class="pv-btn pv-btn--sm pv-btn--ghost" onClick="{{ closeAsk }}"><span class="ms">close</span><span>Close</span></button></div>
+<div class="ask-sugs">
+<button class="{{ askC0 }}" onClick="{{ askP0 }}">Did I miss anything Jordan said?</button>
+<button class="{{ askC1 }}" onClick="{{ askP1 }}">Is this note ready to bill?</button>
+</div>
+<sc-if value="{{ askA0 }}" hint-placeholder-val="{{ true }}">
+<div class="ask-me">Did I miss anything Jordan said?</div>
+<div class="ask-a">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label">Poppy</span><span class="pv-badge pv-badge--ai">AI draft</span></div>
+<p>Two things are not in the note yet.</p><ul><li><span class="hl">Jordan gives extra treats in the evening</span>, at 04:38.</li><li><span class="hl">Jordan asked whether insurance covers the dental</span>, at 05:20.</li></ul>
+<div class="ask-srcs"><span class="src"><span class="ms">link</span>Transcript 04:38</span><span class="src"><span class="ms">link</span>Transcript 05:20</span></div>
+<div class="ask-foot"><button class="pv-btn pv-btn--primary pv-btn--sm" onClick="{{ closeAsk }}"><span class="ms">add</span><span>Add both to the note</span></button><button class="pv-btn pv-btn--sm" onClick="{{ closeAsk }}">Not now</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ askA1 }}" hint-placeholder-val="{{ false }}">
+<div class="ask-me">Is this note ready to bill?</div>
+<div class="ask-a">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label">Poppy</span><span class="pv-badge pv-badge--ai">AI draft</span></div>
+<p>Yes. <span class="hl">Exam, rabies vaccine and nail trim in the note match the three charges.</span> The dental estimate goes with the plan, not today’s invoice.</p>
+<div class="ask-srcs"><span class="src"><span class="ms">link</span>Note</span><span class="src"><span class="ms">link</span>Charges</span></div>
+<div class="ask-foot"><a class="pv-btn pv-btn--primary pv-btn--sm" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Open checkout</span></a><button class="pv-btn pv-btn--sm" onClick="{{ closeAsk }}">Not now</button></div>
+</div>
+</sc-if>
+<p class="ask-note"><span class="ms">verified_user</span>Nothing is sent or changed until you approve it.</p>
+<label class="pv-input"><span class="ms">auto_awesome</span><input id="ask-input" placeholder="Ask about this page, a patient or the clinic" aria-label="Ask Poppy"></label>
+</aside>
+</div>
+</sc-if>
+<!-- ask:end -->
 </main>
 </div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+/*ask:class*/
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { ask: false, askI: 0 };
+}
+renderVals() {
+return {
+ask: !!this.state.ask,
+openAsk: () => this.setState({ ask: true }),
+closeAsk: () => this.setState({ ask: false }),
+askA0: (this.state.askI || 0) === 0, askP0: () => this.setState({ askI: 0 }), askC0: 'ask-sug' + ((this.state.askI || 0) === 0 ? ' on' : ''),
+askA1: (this.state.askI || 0) === 1, askP1: () => this.setState({ askI: 1 }), askC1: 'ask-sug' + ((this.state.askI || 0) === 1 ? ' on' : ''),
+};
+}
+}
+dcMount(Component);
+</script>
 </body>
 </html>
