@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic pulse · Riverbend · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item is-active" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<h1 class="title">Pulse</h1>
+<div class="toolbar">
+<span class="chip"><span class="ms">storefront</span>Riverbend Animal Clinic</span>
+<div class="pv-seg"><button class="pv-seg__item">Week</button><button class="pv-seg__item is-active">Month</button><button class="pv-seg__item">Year</button></div>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm"><span class="ms">ios_share</span><span>Share with team</span></button>
+</div>
+</div>
+
+<div class="kpis">
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Revenue in November</span><span class="pv-stat__value">$176,400</span><span class="pv-stat__sub"><span class="pv-stat__trend"><span class="ms">arrow_drop_up</span>8.0%</span>on November last year</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Visits</span><span class="pv-stat__value">1,068</span><span class="pv-stat__sub"><span class="pv-stat__trend"><span class="ms">arrow_drop_up</span>3.6%</span>on November last year</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Average invoice</span><span class="pv-stat__value">$165</span><span class="pv-stat__sub"><span class="pv-stat__trend"><span class="ms">arrow_drop_up</span>4.4%</span>was $158</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Treatment plans completed</span><span class="pv-stat__value">64%</span><span class="pv-stat__sub"><span class="pv-stat__trend"><span class="ms">arrow_drop_up</span>17 pts</span>since June</span></div>
+</div>
+
+<div class="cols">
+<section class="c-main">
+<div class="panel">
+<div class="panel-h"><h2>Revenue by month</h2><div class="legend"><span><i></i>This year</span><span><i class="dash"></i>Last year</span></div></div>
+<div class="lc" style="height: 240px">
+<span class="lc-y" style="top: 16.7%">$180K</span>
+<span class="lc-y" style="top: 50%">$160K</span>
+<span class="lc-y" style="top: 83.3%">$140K</span>
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" y1="33.3" x2="1000" y2="33.3" stroke="#d8cdb4" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
+<line x1="0" y1="100" x2="1000" y2="100" stroke="#d8cdb4" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
+<line x1="0" y1="166.7" x2="1000" y2="166.7" stroke="#d8cdb4" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
+<path d="M0.0 106.7 L90.9 136.7 L181.8 130.0 L272.7 73.3 L363.6 63.3 L454.5 43.3 L545.5 30.0 L636.4 36.7 L727.3 46.7 L818.2 70.0 L909.1 40.0 L1000.0 45.3 L1000 200 L0 200 Z" fill="#f9eec0"></path>
+<line x1="545.5" y1="0" x2="545.5" y2="200" stroke="#8f8876" stroke-width="1.5" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"></line>
+<path d="M0.0 133.3 L90.9 163.3 L181.8 166.7 L272.7 116.7 L363.6 100.0 L454.5 86.7 L545.5 73.3 L636.4 80.0 L727.3 90.0 L818.2 106.7 L909.1 83.3 L1000.0 89.0" fill="none" stroke="#767162" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke"></path>
+<path d="M0.0 106.7 L90.9 136.7 L181.8 130.0 L272.7 73.3 L363.6 63.3 L454.5 43.3 L545.5 30.0 L636.4 36.7 L727.3 46.7 L818.2 70.0 L909.1 40.0 L1000.0 45.3" fill="none" stroke="#3f3f3c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<span class="lc-note" style="left: calc(54.55% + 8px); top: 0">Poppy live in June</span>
+<span style="position: absolute; left: 100%; top: 22.65%; width: 14px; height: 14px; border-radius: 50%; background: #f4704f; border: 2px solid #3f3f3c; transform: translate(-50%, -50%)"></span>
+<span class="lc-tag" style="left: calc(100% - 14px); top: calc(22.65% - 24px)">$176.4K</span>
+<span class="lc-note" style="right: 10px; top: calc(44.5% + 8px)">$163.3K last year</span>
+</div>
+<div class="lc-x"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></div>
+<p class="small sec" style="margin: 14px 0 0">Last 12 months: <b class="mono">$2.03M</b>, up 7.4% on the 12 months before.</p>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Where the change came from</h2><span class="meta">November against November last year</span></div>
+<div class="bh"><span>Pharmacy and food</span><div class="bh-track"><span class="bh-axis"></span><span class="bh-bar" style="left: 50%; width: 24.3%"></span></div><span class="bh-val">+14.6%</span></div>
+<div class="bh"><span>Diagnostics and lab</span><div class="bh-track"><span class="bh-axis"></span><span class="bh-bar" style="left: 50%; width: 20%"></span></div><span class="bh-val">+12.0%</span></div>
+<div class="bh"><span>Sick visits</span><div class="bh-track"><span class="bh-axis"></span><span class="bh-bar" style="left: 50%; width: 18.2%"></span></div><span class="bh-val">+10.9%</span></div>
+<div class="bh"><span>Wellness and vaccines</span><div class="bh-track"><span class="bh-axis"></span><span class="bh-bar" style="left: 50%; width: 15.5%"></span></div><span class="bh-val">+9.3%</span></div>
+<div class="bh"><span>Surgery</span><div class="bh-track"><span class="bh-axis"></span><span class="bh-bar" style="left: 50%; width: 10.8%"></span></div><span class="bh-val">+6.5%</span></div>
+<div class="bh"><span class="strong">Dental</span><div class="bh-track"><span class="bh-axis"></span><span class="bh-bar neg" style="right: 50%; width: 23.7%"></span></div><span class="bh-val down">−14.2%</span></div>
+<p class="small sec" style="margin: 12px 0 0">Dental fell from $17,600 to $15,100. Plans are being made at the same rate. Owners are not booking them.</p>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>What Poppy did in November</h2></div>
+<div class="kpis" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))">
+<div class="stack-s"><span class="num" style="font-size: 32px">$4,860</span><span class="small sec">in charges you said but did not enter, found in 61 visits.</span></div>
+<div class="stack-s"><span class="num" style="font-size: 32px">2.6 h</span><span class="small sec">a week of charting after hours, for the whole team. It was 14.5 h.</span></div>
+<div class="stack-s"><span class="num" style="font-size: 32px">81%</span><span class="small sec">of home treatments finished when the owner uses the app. 54% without.</span></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>December team goal: 70% of plans completed</h2><span class="meta">Dec 1 to today</span></div>
+<div class="row" style="gap: 18px; align-items: baseline"><span class="num" style="font-size: 44px">66%</span><span class="small sec">63 of 96 plans done. Five more and the team is there.</span></div>
+<div class="goalbar" style="margin: 16px 0 6px"><span style="width: 66%"></span><i style="left: 70%"></i></div>
+<div class="tiny muted" style="position: relative; height: 18px"><span style="position: absolute; left: 0">0%</span><span style="position: absolute; left: 70%; transform: translateX(-50%); color: #a83c08; font-weight: 600">Goal 70%</span><span style="position: absolute; right: 0">100%</span></div>
+<div class="badges" style="margin-top: 16px">
+<span class="bdg"><i><span class="ms">call</span></i>Jess booked 6 dentals by phone</span>
+<span class="bdg"><i><span class="ms">task_alt</span></i>Dr. Reyes finished 12 plans</span>
+<span class="bdg"><i><span class="ms">event_available</span></i>Front desk: no no-shows this week</span>
+</div>
+<p class="small sec" style="margin: 14px 0 0">Reach it by Dec 31 and Friday lunch is on the clinic.</p>
+</div>
+</section>
+
+<aside class="c-side">
+<div class="panel hard" style="padding: 18px 22px 8px">
+<div class="panel-h" style="margin-bottom: 0"><h2>Decide this week</h2><span class="pv-badge pv-badge--coral">5</span></div>
+<div class="ruled">
+<div class="dec"><span class="dec-ic"><span class="ms">dentistry</span></span><div><div class="row" style="align-items: baseline"><span class="dec-title grow">42 dental plans not booked</span><span class="money">$53.9K</span></div><p class="dec-text">Made in the last 6 months, still open. A reminder from you to each owner is drafted.</p><div class="dec-foot"><a class="pv-btn pv-btn--primary pv-btn--sm" href="ClinicGrowth.html">Review drafts</a><span class="pv-badge pv-badge--ai"><span class="ms">auto_awesome</span>AI draft</span></div></div></div>
+<div class="dec"><span class="dec-ic"><span class="ms">groups</span></span><div><span class="dec-title">Thursday is one tech short</span><p class="dec-text">Jess asked for the day off. Two surgeries are booked. Tasha could swap her Friday.</p><div class="dec-foot"><a class="pv-btn pv-btn--sm" href="ClinicTeam.html">Open the rota</a></div></div></div>
+<div class="dec"><span class="dec-ic"><span class="ms">vaccines</span></span><div><div class="row" style="align-items: baseline"><span class="dec-title grow">Rabies vaccine runs out Dec 17</span><span class="money">$410</span></div><p class="dec-text">9 doses left, 23 pets due before Dec 31. Order for 25 doses is drafted.</p><div class="dec-foot"><button class="pv-btn pv-btn--sm">Review order</button></div></div></div>
+<div class="dec"><span class="dec-ic"><span class="ms">receipt_long</span></span><div><div class="row" style="align-items: baseline"><span class="dec-title grow">18 unpaid invoices</span><span class="money">$12.3K</span></div><p class="dec-text">The oldest is 64 days. Friendly reminders are ready to send.</p><div class="dec-foot"><a class="pv-btn pv-btn--sm" href="ClinicMoney.html">See who owes</a></div></div></div>
+<div class="dec"><span class="dec-ic"><span class="ms">event_busy</span></span><div><span class="dec-title">Fridays are 71% booked</span><p class="dec-text">Tuesday to Thursday are 94%. Open 6 Friday slots to online booking?</p><div class="dec-foot"><button class="pv-btn pv-btn--sm">Open 6 slots</button></div></div></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Cash</h2><a class="small" href="ClinicMoney.html">See forecast</a></div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>In the bank today</dt><dd>$118,600</dd></div>
+<div class="pv-facts__row"><dt>Payroll, Friday Dec 11</dt><dd>$38,900</dd></div>
+<div class="pv-facts__row"><dt>Bills due in 14 days</dt><dd>$21,400</dd></div>
+<div class="pv-facts__row"><dt>Lowest point, Jan 8</dt><dd>$71,200</dd></div>
+</dl>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>

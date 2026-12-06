@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan · Bella · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+.m{display:flex;flex-direction:column;height:100vh;background:var(--surface-page);color:var(--text-primary);font-family:var(--font-sans);font-size:15px;line-height:1.5;overflow:hidden}
+.m-sb{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 30px;font-weight:600;font-size:15px}
+.m-sb .ms{font-size:18px}
+.m-body{flex:1 1 auto;overflow-y:auto;padding:4px 18px 24px;display:flex;flex-direction:column;gap:14px}
+.m-h{font-family:var(--font-display);font-weight:800;font-size:32px;letter-spacing:-.8px;line-height:1.05;margin:0}
+.m-card{background:var(--surface-card-alt);border:1.5px solid var(--border-soft);border-radius:22px;padding:16px 18px}
+.m-card.hard{border:2px solid var(--border-strong);box-shadow:var(--shadow-hard)}
+.m-card.y{background:var(--yellow-300);border-color:var(--yellow-300)}
+.m-row{display:flex;align-items:center;gap:12px}
+.m-lab{font-size:13px;color:var(--text-muted);font-weight:500}
+.m-t{font-size:16px;font-weight:600;line-height:1.3}
+.m-s{font-size:13.5px;color:var(--text-secondary);line-height:1.45}
+.m-task{display:flex;align-items:center;gap:14px;padding:12px 0;border:0;background:none;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.m-task+.m-task{border-top:1.5px solid var(--border-soft)}
+.m-chk{width:32px;height:32px;flex:none;border-radius:50%;border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;background:var(--surface-card-alt)}
+.m-chk .ms{font-size:20px;opacity:0}
+.m-chk.on{background:var(--yellow-500)}
+.m-chk.on .ms{opacity:1}
+.m-done .m-t{color:var(--text-muted);text-decoration:line-through}
+.m .pv-tabbar{flex:none;height:78px;padding-bottom:14px}
+.m a.pv-tabbar__item{text-decoration:none;color:var(--text-faint)}
+.m a.pv-tabbar__item.is-active{color:var(--text-primary)}
+.m a{text-decoration:none}
+.bub{max-width:84%;padding:12px 14px;border-radius:20px;font-size:14.5px;line-height:1.5}
+.bub.me{align-self:flex-end;background:var(--yellow-500);border-bottom-right-radius:6px}
+.bub.them{align-self:flex-start;background:var(--surface-card-alt);border:1.5px solid var(--border-soft);border-bottom-left-radius:6px}
+.m-li{display:flex;align-items:center;gap:12px;padding:12px 0;color:inherit}
+.m-li+.m-li{border-top:1.5px solid var(--border-soft)}
+.m-ic{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface-sunken)}
+.m-ic .ms{font-size:21px}
+
+.all{display:none}
+.m{height:100dvh}
+@media (min-width: 600px){
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--cream-400)}
+#dc-root{display:contents}
+.m{width:390px;height:844px;border:2px solid var(--border-strong);border-radius:44px;box-shadow:var(--shadow-hard-lg)}
+.all{display:inline-flex;position:fixed;top:20px;left:20px}
+}
+</style>
+</head>
+<body>
+<a class="pv-btn pv-btn--sm all" href="index.html"><span class="ms">apps</span><span>All screens</span></a>
+<div class="m">
+<div class="m-sb"><span>7:32</span><span class="m-row" style="gap: 6px"><span class="ms">signal_cellular_alt</span><span class="ms">wifi</span><span class="ms">battery_full</span></span></div>
+<div class="m-body">
+<div class="m-row" style="padding-top: 6px"><span class="pv-avatar pv-avatar--ring">B</span><div style="flex: 1"><div class="m-lab">From Dr. Okafor, today</div><div class="m-t">Bella’s dental plan</div></div></div>
+<h1 class="m-h">Dental plan</h1>
+<div class="m-card" style="padding-top: 14px; padding-bottom: 6px">
+<div class="goalbar" style="height: 10px; margin-bottom: 8px"><span style="width: 17%"></span></div>
+<div class="m-li"><span class="pv-step__num pv-step__num--yellow" style="width: 32px; height: 32px; flex: none"><span class="ms" style="font-size: 18px">check</span></span><span style="flex: 1"><span class="m-t" style="display: block">Book the cleaning</span><span class="m-s">Thu Dec 17, 8:30 AM</span></span></div>
+<div class="m-li"><span class="pv-step__num pv-step__num--cream" style="width: 32px; height: 32px; flex: none; font-size: 14px">2</span><span style="flex: 1"><span class="m-t" style="display: block">Bloodwork at drop-off</span><span class="m-s">Checks she is safe for anesthesia</span></span></div>
+<div class="m-li"><span class="pv-step__num pv-step__num--cream" style="width: 32px; height: 32px; flex: none; font-size: 14px">3</span><span style="flex: 1"><span class="m-t" style="display: block">Cleaning with X-rays</span><span class="m-s">About 3 hours. Home the same day.</span></span></div>
+<a class="m-li" href="CompDay.html"><span class="pv-step__num pv-step__num--yellow" style="width: 32px; height: 32px; flex: none; font-size: 14px">4</span><span style="flex: 1"><span class="m-t" style="display: block">Soft food until then</span><span class="m-s">Today: 1 of 3 done</span></span><span class="ms">chevron_right</span></a>
+<a class="m-li" href="CompLearn.html"><span class="pv-step__num pv-step__num--cream" style="width: 32px; height: 32px; flex: none; font-size: 14px">5</span><span style="flex: 1"><span class="m-t" style="display: block">Brushing at home</span><span class="m-s">From Dec 20. Watch the video first.</span></span><span class="ms">chevron_right</span></a>
+<div class="m-li"><span class="pv-step__num pv-step__num--cream" style="width: 32px; height: 32px; flex: none; font-size: 14px">6</span><span style="flex: 1"><span class="m-t" style="display: block">Recheck</span><span class="m-s">Thu Dec 31, booked with the cleaning</span></span></div>
+</div>
+<div class="m-card hard">
+<div class="m-row" style="justify-content: space-between"><div><div class="m-lab">Estimate</div><div class="m-t">Due Dec 17</div></div><span class="m-h" style="font-size: 30px">$1,084</span></div>
+<div class="m-s" style="margin-top: 6px">$1,284 in all. Your $200 deposit is paid.</div>
+<a class="pv-btn pv-btn--primary pv-btn--full" href="CompPay.html" style="margin-top: 14px">Choose how to pay</a>
+<div class="m-s" style="margin-top: 10px; text-align: center">If a tooth needs to come out, we call you first.</div>
+</div>
+</div>
+<nav class="pv-tabbar"><a class="pv-tabbar__item" href="CompHome.html"><span class="ms">home</span>Home</a><a class="pv-tabbar__item is-active" href="CompPlan.html"><span class="ms">assignment</span>Plan</a><a class="pv-tabbar__item" href="CompLearn.html"><span class="ms">school</span>Learn</a><a class="pv-tabbar__item" href="CompChat.html"><span class="ms">forum</span>Chat</a></nav>
+</div>
+</body>
+</html>

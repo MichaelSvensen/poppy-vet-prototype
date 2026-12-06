@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Bella · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item is-active" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<h1 class="title">Checkout</h1>
+<div class="toolbar">
+<a class="chip" href="VetVisit.html"><span class="ms">pets</span>Bella</a>
+<span class="chip"><span class="ms">person</span>Jordan Ramirez</span>
+<span class="chip"><span class="ms">schedule</span>Visit Dec 8, 9:40 AM</span>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm"><span class="ms">receipt_long</span><span>Itemized receipt</span></button>
+</div>
+</div>
+
+<div class="pv-banner" style="padding: 12px 16px"><span class="ms">event_available</span><div class="pv-banner__main small"><b>Jordan just booked the dental for Thu, Dec 17 at 8:30 AM</b>, from the waiting room.</div>
+<sc-if value="{{ noDeposit }}" hint-placeholder-val="{{ true }}"><button class="pv-btn pv-btn--sm" style="background: #fffdf6" onClick="{{ addDeposit }}">Add the $200 deposit</button></sc-if>
+</div>
+
+<div class="cols">
+<section class="c-main">
+<div class="panel">
+<div class="panel-h"><h2>Invoice</h2><span class="meta mono">INV-30412</span></div>
+<div class="ruled">
+<div class="charge"><div><div class="charge-name">Wellness exam</div><div class="charge-why">Booked visit type</div></div><div class="charge-price">$68.00</div></div>
+<div class="charge"><div><div class="charge-name">Rabies vaccine, 3-year</div><div class="charge-why">Certificate R-55821 sent to Jordan’s app</div></div><div class="charge-price">$38.00</div></div>
+<div class="charge"><div><div class="charge-name">Nail trim</div><div class="charge-why"><span class="hl">Added by Poppy. You said it at 05:51 and approved it at sign-off.</span></div></div><div class="charge-price">$18.00</div></div>
+<div class="charge"><div><label class="pv-switch" style="font-size: 15px"><input type="checkbox" checked="{{ deposit }}" onChange="{{ toggleDeposit }}"><span class="pv-switch__track"></span><span class="charge-name">Dental deposit</span></label><div class="charge-why" style="margin-top: 4px">Holds Thu, Dec 17. Comes off the $1,284 plan.</div></div><div class="charge-price">{{ depositText }}</div></div>
+</div>
+<div class="pv-total" style="margin-top: 6px"><span class="small strong">Total</span><span class="pv-total__value">{{ totalText }}</span></div>
+</div>
+
+<sc-if value="{{ unpaid }}" hint-placeholder-val="{{ true }}">
+<div class="panel hard">
+<div class="panel-h"><h2>Pay with</h2><span class="meta">Card fee {{ feeText }}, paid by the clinic</span></div>
+<div class="pay">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+<button class="{{ o.cls }}" onClick="{{ o.pick }}"><span class="ms">{{ o.icon }}</span><b>{{ o.name }}</b><span>{{ o.sub }}</span></button>
+</sc-for>
+<div class="pay-o is-off"><span class="ms">health_and_safety</span><b>Trupanion Express</b><span>Not for today. Trupanion does not cover exams or vaccines.</span></div>
+</div>
+<div class="row wrap" style="gap: 12px; margin-top: 20px"><button class="pv-btn pv-btn--primary" onClick="{{ pay }}"><span class="ms">{{ payIcon }}</span><span>{{ payLabel }}</span></button><span class="small sec">{{ payNote }}</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ paid }}" hint-placeholder-val="{{ false }}">
+<div class="panel hard" style="background: #fbf3d2">
+<div class="row" style="gap: 18px"><span class="pv-ring pv-ring--ink" style="--v: 100"><span class="pv-ring__in"><span class="ms" style="font-size: 28px">check</span></span></span><div class="grow"><h2 class="p0" style="font-family: var(--font-display); font-size: 30px; letter-spacing: -.6px">{{ doneTitle }}</h2><p class="small sec" style="margin: 6px 0 0">{{ doneNote }}</p></div></div>
+<div class="badges" style="margin-top: 18px"><span class="bdg"><i><span class="ms">bolt</span></i>6 of 6 paid before they left today</span><span class="bdg"><i><span class="ms">savings</span></i>$4,860 found by Poppy in November</span></div>
+<div class="row wrap" style="gap: 10px; margin-top: 18px"><a class="pv-btn pv-btn--sm" href="Main.html"><span class="ms">arrow_forward</span><span>Next: Pepper in Exam 1</span></a><button class="pv-btn pv-btn--sm pv-btn--ghost" onClick="{{ reset }}">Undo</button></div>
+</div>
+</sc-if>
+</section>
+
+<aside class="c-side">
+<div class="panel">
+<div class="panel-h"><h2>Jordan Ramirez</h2><a class="small" href="#">Account</a></div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Balance before today</dt><dd>$0.00</dd></div>
+<div class="pv-facts__row"><dt>Card on file</dt><dd class="is-text">Visa ending 7710</dd></div>
+<div class="pv-facts__row"><dt>Insurance</dt><dd class="is-text">Trupanion</dd></div>
+<div class="pv-facts__row"><dt>Open plan</dt><dd>$1,284</dd></div>
+<div class="pv-facts__row"><dt>Paid this year</dt><dd>$612</dd></div>
+</dl>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Waiting to pay</h2><span class="pv-badge">2</span></div>
+<div class="ruled">
+<div class="q"><span class="pv-avatar pv-avatar--sm">B</span><span class="grow"><span class="q-title" style="display: block">Bella</span><span class="q-meta" style="display: block">Jordan Ramirez, at the desk</span></span><span class="mono small">$124.00</span></div>
+<div class="q"><span class="pv-avatar pv-avatar--sm">L</span><span class="grow"><span class="q-title" style="display: block">Luna</span><span class="q-meta" style="display: block">Sam Lee, pay link sent 9:24 AM</span></span><span class="mono small">$86.50</span></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Payouts</h2><a class="small" href="ClinicMoney.html">Money</a></div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Taken today</dt><dd>$1,046</dd></div>
+<div class="pv-facts__row"><dt>Card fees today</dt><dd>$29.18</dd></div>
+<div class="pv-facts__row"><dt>In your bank Thursday</dt><dd>$3,912</dd></div>
+</dl>
+<p class="tiny muted" style="margin: 10px 0 0">Cards through Stripe. Every payment is matched to its invoice in your books.</p>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { method: 'reader', deposit: false, paid: false };
+}
+renderVals() {
+const s = this.state;
+const total = 124 + (s.deposit ? 200 : 0);
+const money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const rates = { reader: [0.027, 0.05], file: [0.029, 0.30], link: [0.029, 0.30] };
+const r = rates[s.method];
+const fee = r ? money(Math.round((total * r[0] + r[1]) * 100) / 100) : 'set by the lender';
+const opts = [
+{ id: 'reader', icon: 'contactless', name: 'Card reader', sub: 'Tap, insert or swipe at the front desk.' },
+{ id: 'file', icon: 'credit_card', name: 'Visa ending 7710', sub: 'Card on file. Jordan agreed in March.' },
+{ id: 'link', icon: 'sms', name: 'Text a pay link', sub: 'Apple Pay, Google Pay or card, on Jordan’s phone.' },
+{ id: 'finance', icon: 'calendar_month', name: 'Pay over time', sub: 'CareCredit or Scratchpay. Jordan applies on the phone.' }
+];
+const labels = {
+reader: ['contactless', 'Take ' + money(total), 'The reader lights up for Jordan.', 'Paid ' + money(total), 'Tapped Visa ending 0418. Receipt sent to Jordan by text.'],
+file: ['credit_card', 'Charge ' + money(total), 'Charged now. Jordan gets a receipt by text.', 'Paid ' + money(total), 'Charged to Visa ending 7710. Receipt sent to Jordan by text.'],
+link: ['send', 'Send link for ' + money(total), 'Jordan can pay in the waiting room or at home.', 'Link sent for ' + money(total), 'You get a note when Jordan pays. A reminder goes out tomorrow at 9 AM if not.'],
+finance: ['send', 'Send financing link', 'Jordan picks CareCredit or Scratchpay and applies on the phone.', 'Financing link sent', 'The invoice is marked paid when the lender approves Jordan.']
+};
+const l = labels[s.method];
+return {
+options: opts.map((o) => ({ ...o, cls: 'pay-o' + (o.id === s.method ? ' is-active' : ''), pick: () => this.setState({ method: o.id }) })),
+deposit: s.deposit,
+noDeposit: !s.deposit,
+depositText: s.deposit ? '$200.00' : '$0.00',
+totalText: money(total),
+feeText: fee,
+payIcon: l[0], payLabel: l[1], payNote: l[2], doneTitle: l[3], doneNote: l[4],
+paid: s.paid,
+unpaid: !s.paid,
+toggleDeposit: () => this.setState({ deposit: !this.state.deposit }),
+addDeposit: () => this.setState({ deposit: true }),
+pay: () => this.setState({ paid: true }),
+reset: () => this.setState({ paid: false })
+};
+}
+}
+dcMount(Component);
+</script>
+</body>
+</html>

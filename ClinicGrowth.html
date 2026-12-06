@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth · Riverbend · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item is-active" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<h1 class="title">Growth</h1>
+<div class="toolbar">
+<div class="pv-seg"><button class="pv-seg__item is-active">Month</button><button class="pv-seg__item">Quarter</button><button class="pv-seg__item">Year</button></div>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm"><span class="ms">add</span><span>New campaign</span></button>
+</div>
+</div>
+
+<div class="kpis">
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Active patients</span><span class="pv-stat__value">4,210</span><span class="pv-stat__sub"><span class="pv-stat__trend"><span class="ms">arrow_drop_up</span>2.1%</span>seen in the last 18 months</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">New patients</span><span class="pv-stat__value">58</span><span class="pv-stat__sub"><span class="pv-stat__trend"><span class="ms">arrow_drop_up</span>9</span>on November last year</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Pets on the owner app</span><span class="pv-stat__value">58%</span><span class="pv-stat__sub">2,440 of 4,210 active patients</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Home treatment finished</span><span class="pv-stat__value">81%</span><span class="pv-stat__sub">with the app, 54% without</span></div>
+</div>
+
+<div class="cols">
+<section class="c-main">
+<div class="panel">
+<div class="panel-h"><h2>Treatment plans, November</h2><span class="meta">Count and value at your prices</span></div>
+<div class="funnel">
+<div class="fn"><span>Recommended</span><div><div class="fn-bar" style="width: 100%">214</div></div><span class="fn-val">$118,600</span></div>
+<div class="fn"><span>Sent to owner</span><div><div class="fn-bar" style="width: 93.9%">201</div></div><span class="fn-val">$112,300</span></div>
+<div class="fn"><span class="strong">Accepted</span><div><div class="fn-bar" style="width: 71%">152</div></div><span class="fn-val">$79,800</span></div>
+<div class="fn"><span>Booked</span><div><div class="fn-bar" style="width: 65.9%">141</div></div><span class="fn-val">$74,100</span></div>
+<div class="fn"><span>Completed</span><div><div class="fn-bar last" style="width: 64%">137</div></div><span class="fn-val">$71,900</span></div>
+</div>
+<div class="pv-banner" style="margin-top: 16px; padding: 12px 14px"><span class="ms">info</span><div class="pv-banner__main small">The biggest drop is from sent to accepted: 49 plans worth $32,500. Most of them are dental.</div><a class="pv-btn pv-btn--sm" href="#" style="background: #fffdf6">See the 49</a></div>
+</div>
+
+<div class="cols">
+<div class="panel c-half">
+<div class="panel-h"><h2>Where new patients came from</h2><span class="meta">58 in November</span></div>
+<div class="bh" style="grid-template-columns: 130px minmax(0, 1fr) 40px"><span>Online booking</span><div class="bh-track"><span class="bh-bar" style="left: 0; width: 100%"></span></div><span class="bh-val">26</span></div>
+<div class="bh" style="grid-template-columns: 130px minmax(0, 1fr) 40px"><span>Client referral</span><div class="bh-track"><span class="bh-bar" style="left: 0; width: 73%"></span></div><span class="bh-val">19</span></div>
+<div class="bh" style="grid-template-columns: 130px minmax(0, 1fr) 40px"><span>Phone or walk-in</span><div class="bh-track"><span class="bh-bar" style="left: 0; width: 50%"></span></div><span class="bh-val">13</span></div>
+<p class="small sec" style="margin: 12px 0 0">11 of the 19 referrals came from “Invite a friend” in the owner app.</p>
+</div>
+
+<div class="panel c-half">
+<div class="panel-h"><h2>Why 312 went quiet</h2><span class="meta">Not seen in 12 to 18 months</span></div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Due for vaccines</dt><dd>88</dd></div>
+<div class="pv-facts__row"><dt>Moved, new address on file</dt><dd>21</dd></div>
+<div class="pv-facts__row"><dt class="strong">May have passed away</dt><dd>6</dd></div>
+<div class="pv-facts__row"><dt>No reason known</dt><dd>197</dd></div>
+</dl>
+<p class="small sec" style="margin: 10px 0 0">Check the 6 records before any reminder goes out.</p>
+</div>
+</div>
+</section>
+
+<aside class="c-side">
+<div class="panel hard">
+<div class="panel-h"><h2>Campaigns to approve</h2><span class="pv-badge pv-badge--ai"><span class="ms">auto_awesome</span>3 AI drafts</span></div>
+<div class="ruled">
+<div class="dec" style="padding-top: 6px"><span class="dec-ic"><span class="ms">dentistry</span></span><div><div class="row" style="align-items: baseline"><span class="dec-title grow">Dental plans not booked</span><span class="tiny muted nowrap">42 owners</span></div><p class="dec-text">From Dr. Okafor, with each pet’s own plan and three times to pick. If a third of them book, about $18,000.</p><div class="dec-foot"><a class="pv-btn pv-btn--primary pv-btn--sm" href="#">Review drafts</a></div></div></div>
+<div class="dec"><span class="dec-ic"><span class="ms">vaccines</span></span><div><div class="row" style="align-items: baseline"><span class="dec-title grow">Vaccines due, gone quiet</span><span class="tiny muted nowrap">82 owners</span></div><p class="dec-text">88 pets, 6 owners have two. The 6 pets that may have passed away are not in this list.</p><div class="dec-foot"><button class="pv-btn pv-btn--sm">Review</button></div></div></div>
+<div class="dec"><span class="dec-ic"><span class="ms">pets</span></span><div><div class="row" style="align-items: baseline"><span class="dec-title grow">Senior check for cats over 10</span><span class="tiny muted nowrap">64 owners</span></div><p class="dec-text">No bloodwork in the last 12 months. Offers the senior wellness panel.</p><div class="dec-foot"><button class="pv-btn pv-btn--sm">Review</button></div></div></div>
+</div>
+<p class="tiny muted" style="margin: 6px 0 4px">Sent by text and in the app, only after you approve. Owners can opt out.</p>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Owner app</h2><span class="meta">Active patients, by owner use</span></div>
+<div class="row" style="gap: 3px; height: 18px">
+<span style="height: 100%; flex: 1610 1 0; background: #f4704f; border: 1.5px solid #3f3f3c; border-radius: 5px 0 0 5px"></span>
+<span style="height: 100%; flex: 830 1 0; background: #f4d774; border: 1.5px solid #3f3f3c"></span>
+<span style="height: 100%; flex: 1770 1 0; background: #f3ead6; border: 1.5px solid #3f3f3c; border-radius: 0 5px 5px 0"></span>
+</div>
+<dl class="pv-facts" style="margin-top: 8px">
+<div class="pv-facts__row"><dt>Owner opened it this week</dt><dd>1,610</dd></div>
+<div class="pv-facts__row"><dt>On the app, quiet this week</dt><dd>830</dd></div>
+<div class="pv-facts__row"><dt>Not on the app yet</dt><dd>1,770</dd></div>
+</dl>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>

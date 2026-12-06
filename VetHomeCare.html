@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home care plan · Bella · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item is-active" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<h1 class="title">Dental plan</h1>
+<div class="toolbar">
+<a class="chip" href="VetVisit.html"><span class="ms">pets</span>Bella</a>
+<span class="chip"><span class="ms">draw</span>From the note signed 10:02 AM</span>
+<span class="chip"><span class="ms">smartphone</span>Jordan last in the app yesterday, 8:14 PM</span>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm" onClick="{{ openPreview }}"><span class="ms">visibility</span><span>Preview as Jordan</span></button>
+<button class="pv-btn pv-btn--sm">Save as template</button>
+<a class="pv-btn pv-btn--primary pv-btn--sm" href="VetCheckout.html"><span class="ms">send</span><span>Send to Jordan</span></a>
+</div>
+</div>
+
+<div class="cols">
+<section class="c-main">
+<div class="panel" style="padding: 6px 24px 10px">
+<div class="ruled">
+<div class="row top-a" style="padding: 18px 0; gap: 16px"><span class="pv-step__num pv-step__num--yellow" style="flex: none">1</span><div class="grow"><div class="strong">Book the cleaning</div><div class="small sec">Jordan picks a time in the app. Three openings next week.</div><label class="pv-switch" style="margin-top: 10px; font-size: 14px"><input type="checkbox" checked="checked"><span class="pv-switch__track"></span><span>Remind Jordan after 3 days if not booked</span></label></div></div>
+<div class="row top-a" style="padding: 18px 0; gap: 16px"><span class="pv-step__num pv-step__num--yellow" style="flex: none">2</span><div class="grow"><div class="strong">Bloodwork at drop-off</div><div class="small sec">Your protocol for dogs 7 and older. Her last panel was Mar 3.</div></div><span class="pv-badge"><span class="ms">rule</span>Protocol</span></div>
+<div class="row top-a" style="padding: 18px 0; gap: 16px"><span class="pv-step__num pv-step__num--yellow" style="flex: none">3</span><div class="grow"><div class="strong">Cleaning with full-mouth X-rays</div><div class="small sec">Under anesthesia, about three hours, home the same day. If we find a tooth that needs to come out, we call Jordan first.</div></div></div>
+<div class="row top-a" style="padding: 18px 0; gap: 16px"><span class="pv-step__num pv-step__num--yellow" style="flex: none">4</span><div class="grow"><div class="strong">Until the cleaning</div><div class="small sec">Soft food. A treat budget of 90 kcal a day, counted in the app.</div><label class="pv-switch" style="margin-top: 10px; font-size: 14px"><input type="checkbox" checked="checked"><span class="pv-switch__track"></span><span>Show the treat budget to the family</span></label></div></div>
+<div class="row top-a" style="padding: 18px 0; gap: 16px"><span class="pv-step__num pv-step__num--yellow" style="flex: none">5</span><div class="grow"><div class="strong">Brushing at home</div><div class="small sec">Daily, starting three days after the cleaning.</div><div class="row" style="margin-top: 10px"><span class="pv-thumb"><span class="ms">play_circle</span><span class="pv-thumb__label">2:10</span></span><div><div class="small strong">How to brush your dog’s teeth</div><div class="tiny muted">Clinic video library</div></div></div><label class="pv-switch" style="margin-top: 12px; font-size: 14px"><input type="checkbox"><span class="pv-switch__track"></span><span>Ask for a photo of the gums on day 7</span></label></div></div>
+<div class="row top-a" style="padding: 18px 0; gap: 16px"><span class="pv-step__num pv-step__num--yellow" style="flex: none">6</span><div class="grow"><div class="strong">Recheck after 14 days</div><div class="small sec">Booked together with the cleaning, so Jordan books once.</div></div></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Estimate</h2><span class="meta">Clinic price list, updated Oct 1</span></div>
+<div class="pv-estimate"><div><div class="pv-estimate__name">Pre-anesthetic bloodwork</div></div><span class="pv-estimate__price">$142.00</span></div>
+<div class="pv-estimate"><div><div class="pv-estimate__name">Anesthesia and monitoring</div></div><span class="pv-estimate__price">$386.00</span></div>
+<div class="pv-estimate"><div><div class="pv-estimate__name">Cleaning and polish</div></div><span class="pv-estimate__price">$412.00</span></div>
+<div class="pv-estimate"><div><div class="pv-estimate__name">Full-mouth X-rays</div></div><span class="pv-estimate__price">$344.00</span></div>
+<div class="pv-estimate"><div><div class="pv-estimate__name">Extractions, if needed</div><div class="pv-estimate__why">Optional. We call Jordan before we do any.</div></div><span class="pv-estimate__price muted">$95–$310 a tooth</span></div>
+<div class="pv-total"><span class="small strong">Total</span><span class="pv-total__value">$1,284</span></div>
+<p class="tiny muted" style="margin: 12px 0 0">Jordan can pay over time with CareCredit or Scratchpay. A $200 deposit holds the time.</p>
+</div>
+</section>
+
+<aside class="c-side">
+<div class="panel hard ai">
+<div class="panel-h"><h2>Message to Jordan</h2><span class="pv-badge pv-badge--ai"><span class="ms">auto_awesome</span>AI draft</span></div>
+<p class="p0" style="font-size: 16px; line-height: 1.55"><span class="hl">Bella has tartar on her back teeth and red gums on the left side. That is why she paws at her mouth. A cleaning under anesthesia fixes it, and she goes home the same day. Until then, soft food is easier for her.</span></p>
+<p class="tiny muted" style="margin: 10px 0 0">Written from your signed note in plain words. No lab values, no drug doses.</p>
+<div class="row wrap" style="gap: 8px; margin-top: 14px"><button class="pv-btn pv-btn--sm"><span class="ms">check</span><span>Use this</span></button><button class="pv-btn pv-btn--sm pv-btn--ghost"><span class="ms">edit</span><span>Edit</span></button></div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Jordan gets</h2><span class="meta">In the app and by text</span></div>
+<div class="ruled">
+<label class="pv-switch" style="padding: 11px 0; font-size: 14px; display: flex"><input type="checkbox" checked="checked"><span class="pv-switch__track"></span><span class="grow">The message above</span></label>
+<label class="pv-switch" style="padding: 11px 0; font-size: 14px; display: flex"><input type="checkbox" checked="checked"><span class="pv-switch__track"></span><span class="grow">The six steps, with reminders</span></label>
+<label class="pv-switch" style="padding: 11px 0; font-size: 14px; display: flex"><input type="checkbox" checked="checked"><span class="pv-switch__track"></span><span class="grow">Estimate, <span class="mono">$1,284</span></span></label>
+<label class="pv-switch" style="padding: 11px 0; font-size: 14px; display: flex"><input type="checkbox" checked="checked"><span class="pv-switch__track"></span><span class="grow">Three times to pick, next week</span></label>
+<label class="pv-switch" style="padding: 11px 0; font-size: 14px; display: flex"><input type="checkbox" checked="checked"><span class="pv-switch__track"></span><span class="grow">Brushing video</span></label>
+<label class="pv-switch" style="padding: 11px 0; font-size: 14px; display: flex"><input type="checkbox" checked="checked"><span class="pv-switch__track"></span><span class="grow">Ask for a <span class="mono">$200</span> deposit to book</span></label>
+</div>
+<div class="small strong" style="margin: 18px 0 6px">Stays in the clinic</div>
+<div class="ruled small sec">
+<div class="row" style="padding: 8px 0; gap: 10px"><span class="ms" style="font-size: 18px; color: #625d51">lock</span><span class="grow">Bloodwork values, until you release them</span></div>
+<div class="row" style="padding: 8px 0; gap: 10px"><span class="ms" style="font-size: 18px; color: #625d51">lock</span><span class="grow">Your clinical note</span></div>
+<div class="row" style="padding: 8px 0; gap: 10px"><span class="ms" style="font-size: 18px; color: #625d51">lock</span><span class="grow">The visit transcript, deleted at sign-off</span></div>
+</div>
+</div>
+</aside>
+</div>
+
+<sc-if value="{{ preview }}" hint-placeholder-val="{{ false }}">
+<div class="overlay">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div class="row" style="gap: 10px; width: 340px; max-width: 100%"><span class="chip" style="background: #fffdf6"><span class="ms">smartphone</span>Jordan’s phone</span><span class="grow"></span><button class="pv-btn pv-btn--sm" style="background: #fffdf6" onClick="{{ closePreview }}"><span class="ms">close</span><span>Close</span></button></div>
+<div class="phone" style="box-shadow: 6px 6px 0 #3f3f3c">
+<div class="phone-notch"></div>
+<div class="row" style="gap: 10px; padding: 0 4px"><span class="pv-avatar pv-avatar--sm">B</span><div class="grow"><div class="strong" style="font-size: 14px; line-height: 1.2">Bella</div><div class="tiny muted">From Dr. Okafor, today</div></div><span class="ms" style="color: #625d51">notifications</span></div>
+<h2 class="phone-h" style="padding: 0 4px">Bella’s teeth need a cleaning</h2>
+<div class="phone-card"><p class="small p0 sec">Bella has tartar on her back teeth and red gums on the left side. That is why she paws at her mouth. A cleaning under anesthesia fixes it, and she goes home the same day. Until then, soft food is easier for her.</p></div>
+<div class="phone-card">
+<div class="small strong">Pick a time</div>
+<div class="row wrap" style="gap: 8px; margin-top: 10px"><span class="slot"><b>Tue 15</b>9:00 AM</span><span class="slot is-active"><b>Thu 17</b>8:30 AM</span><span class="slot"><b>Fri 18</b>9:00 AM</span></div>
+</div>
+<div class="phone-card row" style="justify-content: space-between"><div><div class="small strong">Estimate</div><div class="tiny muted">$200 deposit to book</div></div><span class="num" style="font-size: 26px">$1,284</span></div>
+<span class="pv-btn pv-btn--primary pv-btn--full">Approve and book</span>
+<p class="tiny muted p0" style="text-align: center; padding: 0 10px">If we find a tooth that needs to come out, we call you first.</p>
+<div class="pv-tabbar" style="height: 64px; margin: 0 -14px -10px; border-radius: 0 0 42px 42px; padding-bottom: 6px"><span class="pv-tabbar__item"><span class="ms">home</span>Home</span><span class="pv-tabbar__item is-active"><span class="ms">assignment</span>Plan</span><span class="pv-tabbar__item"><span class="ms">school</span>Learn</span><span class="pv-tabbar__item"><span class="ms">forum</span>Chat</span></div>
+</div>
+</div>
+</div>
+</sc-if>
+</main>
+</div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { preview: false };
+}
+renderVals() {
+return {
+preview: this.state.preview,
+openPreview: () => this.setState({ preview: true }),
+closePreview: () => this.setState({ preview: false })
+};
+}
+}
+dcMount(Component);
+</script>
+</body>
+</html>

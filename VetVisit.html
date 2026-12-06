@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In the room · Bella · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<a class="pv-sidenav__item is-active" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<div class="row" style="gap: 18px">
+<span class="pv-avatar pv-avatar--lg pv-avatar--ring">B</span>
+<h1 class="title">Bella</h1>
+</div>
+<div class="toolbar">
+<span class="chip live-c"><i></i>Recording <span class="mono">06:12</span></span>
+<span class="chip"><span class="ms">meeting_room</span>Room 2</span>
+<span class="chip"><span class="ms">person</span>Jordan Ramirez</span>
+<span class="chip mono">PT-20418</span>
+<span class="chip" title="The audio is deleted when you sign the note. Only the note is kept."><span class="ms">verified_user</span>Consent 9:41 AM</span>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm"><span class="ms">pause</span><span>Pause</span></button>
+<a class="pv-btn pv-btn--primary pv-btn--sm" href="VetSignOff.html"><span class="ms">stop_circle</span><span>End visit and draft note</span></a>
+</div>
+</div>
+
+<div class="cols">
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="panel">
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Breed</dt><dd class="is-text">Labrador retriever</dd></div>
+<div class="pv-facts__row"><dt>Age</dt><dd class="is-text">7 yr</dd></div>
+<div class="pv-facts__row"><dt>Sex</dt><dd class="is-text">Female, spayed</dd></div>
+<div class="pv-facts__row"><dt>Weight today</dt><dd>63.1 lb</dd></div>
+<div class="pv-facts__row"><dt>In August</dt><dd>62.4 lb</dd></div>
+<div class="pv-facts__row"><dt>Rabies</dt><dd class="is-text">Due Dec 20</dd></div>
+</dl>
+<div class="row wrap" style="gap: 8px; margin-top: 14px">
+<span class="pv-badge pv-badge--urgent"><span class="ms">priority_high</span>Chicken allergy</span>
+<span class="pv-badge"><span class="ms">info</span>Nervous with nail trims</span>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Weight, 12 months</h2><span class="meta">+2.3 lb</span></div>
+<div style="position: relative; height: 70px">
+<svg viewBox="0 0 300 60" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" aria-hidden="true">
+<path d="M0 48 L100 37.5 L200 24 L300 13.5" fill="none" stroke="#3f3f3c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<div class="row tiny muted" style="justify-content: space-between; margin-top: 6px"><span><span class="mono">60.8</span> Dec</span><span><span class="mono">62.4</span> Aug</span><span class="strong" style="color: #3f3f3c"><span class="mono">63.1</span> today</span></div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>From Jordan’s app</h2><span class="meta">3 entries</span></div>
+<div class="pv-timeline">
+<div class="pv-timeline__item"><div class="pv-timeline__rail"><span class="pv-timeline__dot"></span></div><div class="pv-timeline__body" style="padding-bottom: 16px"><div class="pv-timeline__head"><span class="pv-timeline__title">Pawing at her mouth</span><span class="pv-timeline__time">Nov 28</span></div></div></div>
+<div class="pv-timeline__item"><div class="pv-timeline__rail"><span class="pv-timeline__dot"></span></div><div class="pv-timeline__body" style="padding-bottom: 16px"><div class="pv-timeline__head"><span class="pv-timeline__title">Dropped food, ate half</span><span class="pv-timeline__time">Dec 2</span></div></div></div>
+<div class="pv-timeline__item"><div class="pv-timeline__rail"><span class="pv-timeline__dot pv-timeline__dot--urgent"></span></div><div class="pv-timeline__body"><div class="pv-timeline__head"><span class="pv-timeline__title">Photo of the gums</span><span class="pv-timeline__time">Dec 5</span></div><div class="pv-thumb" style="margin-top: 8px"><span class="ms">photo_camera</span><span class="pv-thumb__label">left side</span></div></div></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Open plan</h2><span class="pv-badge pv-badge--urgent"><span class="ms">schedule</span>Not booked</span></div>
+<div class="charge" style="padding: 0"><div><div class="charge-name">Dental cleaning with radiographs</div><div class="charge-why">Sent Aug 14. Opened twice.</div></div><div class="charge-price">$1,284.00</div></div>
+</div>
+</aside>
+
+<section style="flex: 2 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="panel">
+<div class="panel-h"><h2>Conversation</h2><span class="tiny muted"><span class="hl">Highlighted</span> words went into the note</span></div>
+<div class="ruled">
+<div class="tx"><span class="tx-t">00:12</span><div><div class="tx-who">Dr. Okafor</div><div class="tx-say">Hi Jordan. How has Bella been since August?</div></div></div>
+<div class="tx"><span class="tx-t">00:41</span><div><div class="tx-who">Jordan</div><div class="tx-say">Mostly fine, but she’s been <span class="hl">pawing at her mouth again, the last two weeks</span> or so. And she <span class="hl">drops her kibble</span>.</div></div></div>
+<div class="tx"><span class="tx-t">01:05</span><div><div class="tx-who">Dr. Okafor</div><div class="tx-say">Is she eating less?</div></div></div>
+<div class="tx"><span class="tx-t">01:09</span><div><div class="tx-who">Jordan</div><div class="tx-say">A bit, <span class="hl">maybe half her breakfast</span>. She <span class="hl">drinks normally</span>.</div></div></div>
+<div class="tx"><span class="tx-t">03:12</span><div><div class="tx-who">Dr. Okafor</div><div class="tx-say">Let’s have a look. Upper molars have <span class="hl">grade 2 tartar</span>, and the <span class="hl">gums are red on the left side</span>. <span class="hl">No loose teeth</span> that I can feel.</div></div></div>
+<div class="tx"><span class="tx-t">04:30</span><div><div class="tx-who">Dr. Okafor</div><div class="tx-say">She’s <span class="hl">63.1 pounds</span> today, up from 62.4 in August.</div></div></div>
+<div class="tx"><span class="tx-t">04:38</span><div><div class="tx-who">Jordan</div><div class="tx-say">That’s the treats, honestly. My kids love giving them.</div></div></div>
+<div class="tx"><span class="tx-t">05:51</span><div><div class="tx-who">Dr. Okafor</div><div class="tx-say">Her rabies is due on the 20th. <span class="hl">We can give it today</span> while she’s here, and <span class="hl">trim her nails</span> too.</div></div></div>
+<div class="tx"><span class="tx-t">06:02</span><div><div class="tx-who">Jordan</div><div class="tx-say">Yes, let’s do both.</div></div></div>
+<div class="tx"><span class="tx-t">06:12</span><div><div class="tx-who">Listening</div><div class="tx-say muted">…</div></div></div>
+</div>
+</div>
+</section>
+
+<aside style="flex: 1.4 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div class="panel hard ai">
+<div class="panel-h"><span class="ms">auto_awesome</span><h2>Note so far</h2><span class="pv-ai__status">AI draft</span></div>
+<div class="pv-soap">
+<div class="pv-soap__key">S</div><div class="pv-soap__text">Pawing at mouth for about two weeks. Drops kibble, eats about half her breakfast. Drinking normally. <span class="src">00:41</span><span class="src">01:09</span></div>
+<div class="pv-soap__key">O</div><div class="pv-soap__text">Grade 2 tartar, upper molars. Gingivitis, left side. No loose teeth on palpation. Weight 63.1 lb. <span class="src">03:12</span><span class="src">04:30</span></div>
+<div class="pv-soap__key">A</div><div class="pv-soap__text muted">Waiting for your assessment.</div>
+<div class="pv-soap__key">P</div><div class="pv-soap__text">Rabies vaccine today. Nail trim. <span class="src">05:51</span></div>
+</div>
+<div style="margin-top: 16px; padding-top: 12px; border-top: 1.5px dashed #d8cdb4">
+<div class="tiny strong muted">Charges heard so far</div>
+<div class="charge" style="padding: 8px 0 2px"><span class="small">Wellness exam</span><span class="charge-price small">$68.00</span></div>
+<div class="charge" style="padding: 2px 0"><span class="small">Rabies vaccine, 3-year</span><span class="charge-price small">$38.00</span></div>
+<div class="charge" style="padding: 2px 0"><span class="small">Nail trim</span><span class="charge-price small">$18.00</span></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Suggestions</h2><span class="meta">Nothing is added until you click</span></div>
+<div class="ruled">
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon" style="background: #fbf3d2"><span class="ms">dentistry</span></span><span class="grow"><span class="q-title" style="display: block">Book the dental with Jordan now</span><span class="q-meta" style="display: block">3 openings next week: Tue Dec 15, Thu Dec 17, Fri Dec 18.</span></span><button class="pv-btn pv-btn--sm">Add</button></div>
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon" style="background: #fbf3d2"><span class="ms">monitor_weight</span></span><span class="grow"><span class="q-title" style="display: block">Set a treat budget in Jordan’s app</span><span class="q-meta" style="display: block">Up 0.7 lb since August. Jordan mentioned treats at 04:38.</span></span><button class="pv-btn pv-btn--sm">Add</button></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><span class="ms">auto_awesome</span><h2>Ask Poppy</h2></div>
+<p class="small strong p0">Does Bella need new bloodwork before anesthesia?</p>
+<div class="pv-ai" style="margin-top: 10px">
+<p class="pv-ai__text" style="margin: 0">Yes. Your clinic asks for bloodwork within 30 days before anesthesia for dogs 7 and older. Her last panel was on Mar 3, so she needs a new one at drop-off.</p>
+<div class="pv-ai__sources" style="margin-top: 10px"><div class="pv-ai__source">· Clinic protocol, anesthesia, version 3</div><div class="pv-ai__source">· Lab panel, Mar 3, all values in range</div></div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>

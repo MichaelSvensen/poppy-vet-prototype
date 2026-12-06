@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooms and beds · Riverbend · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item is-active" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<h1 class="title">Rooms and beds</h1>
+<div class="toolbar">
+<span class="chip live-c"><i></i>Live, 9:38 AM</span>
+<div class="pv-seg"><a class="pv-seg__item" href="Main.html" style="text-decoration: none">List</a><a class="pv-seg__item" href="VetDay.html" style="text-decoration: none">Hour by hour</a><span class="pv-seg__item is-active">Rooms</span></div>
+<span class="tb-gap"></span>
+<a class="pv-btn pv-btn--sm" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity over time</span></a>
+<button class="pv-btn pv-btn--sm"><span class="ms">add</span><span>Book a room</span></button>
+</div>
+</div>
+
+<div class="cols">
+<section class="c-main">
+<div class="panel">
+<div class="panel-h"><h2>Rooms now</h2><span class="meta">4 of 7 in use or getting ready</span></div>
+<div class="rooms">
+<div class="room clean"><span class="room-n"><span class="ms">cleaning_services</span>Exam 1</span><span class="room-s">Being cleaned</span><span class="room-m">Ready 9:42, Pepper next</span></div>
+<div class="room"><span class="room-n"><span class="ms">check_circle</span>Exam 2</span><span class="room-s">Ready for Bella</span><span class="room-m">Dr. Okafor, 9:40</span></div>
+<div class="room late"><span class="room-n"><span class="ms">timer</span>Exam 3</span><span class="room-s">Rex, 18 min</span><span class="room-m">Dr. Reyes, 10 min behind</span></div>
+<div class="room use"><span class="room-n"><span class="ms">stethoscope</span>Exam 4</span><span class="room-s">Mochi, 8 min</span><span class="room-m">Dr. Shah</span></div>
+<div class="room"><span class="room-n"><span class="ms">surgical</span>Surgery</span><span class="room-s">Free</span><span class="room-m">Prep for Cooper at 10:30</span></div>
+<div class="room use"><span class="room-n"><span class="ms">dentistry</span>Dental</span><span class="room-s">Pippa in prep</span><span class="room-m">Tasha, Dr. Shah at 10:15</span></div>
+<div class="room"><span class="room-n"><span class="ms">radiology</span>X-ray</span><span class="room-s">Free</span><span class="room-m">Next at 3:10</span></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Today by room</h2><div class="legend"><span><span class="sw" style="background: #f4d774"></span>Dr. Okafor</span><span><span class="sw" style="background: #f3ead6"></span>Dr. Reyes</span><span><span class="sw" style="background: #fde7df"></span>Dr. Shah</span><span><span class="sw" style="background: #fffdf6"></span>Techs</span><span><span class="sw" style="background: #f4704f"></span>Surgery</span></div></div>
+<div style="overflow-x: auto">
+<div class="gantt">
+<div class="g-row" style="padding: 0"><span></span><div class="g-ticks">
+<span class="g-tick" style="left: 0.00%">8</span>
+<span class="g-tick" style="left: 10.00%">9</span>
+<span class="g-tick" style="left: 20.00%">10</span>
+<span class="g-tick" style="left: 30.00%">11</span>
+<span class="g-tick" style="left: 40.00%">12</span>
+<span class="g-tick" style="left: 50.00%">1</span>
+<span class="g-tick" style="left: 60.00%">2</span>
+<span class="g-tick" style="left: 70.00%">3</span>
+<span class="g-tick" style="left: 80.00%">4</span>
+<span class="g-tick" style="left: 90.00%">5</span>
+<span class="g-tick" style="left: 100.00%">6</span>
+</div><span class="g-pct tiny muted">Booked</span></div>
+<div class="g-row"><div class="g-name"><b>Exam 1</b><span>Dr. Okafor</span></div><div class="g-track">
+<span class="g-b past" style="left: 5.00%; width: 3.33%" title="Milo"></span>
+<span class="g-b" style="left: 13.33%; width: 3.33%" title="Daisy"></span>
+<span class="g-b" style="left: 23.33%; width: 3.33%" title="Pepper"></span>
+<span class="g-b tech" style="left: 31.67%; width: 3.33%" title="Nails"></span>
+<span class="g-b tech" style="left: 36.67%; width: 3.33%" title="Weigh-in"></span>
+<span class="g-b" style="left: 50.00%; width: 3.33%" title="Rosie"></span>
+<span class="g-b" style="left: 60.00%; width: 5.00%" title="Ziggy">Ziggy</span>
+<span class="g-b" style="left: 73.33%; width: 3.33%" title="Nala"></span>
+<span class="g-b tech" style="left: 78.33%; width: 3.33%" title="Suture out"></span>
+<span class="g-b" style="left: 86.67%; width: 3.33%" title="Biscuit"></span>
+<span class="g-now" style="left: 16.33%"></span>
+</div><span class="g-pct">35%</span></div>
+<div class="g-row"><div class="g-name"><b>Exam 2</b><span>Dr. Okafor</span></div><div class="g-track">
+<span class="g-b past" style="left: 10.00%; width: 3.33%" title="Luna"></span>
+<span class="g-b" style="left: 16.67%; width: 5.00%" title="Bella">Bella</span>
+<span class="g-b" style="left: 26.67%; width: 3.33%" title="Oscar"></span>
+<span class="g-b tech" style="left: 33.33%; width: 3.33%" title="Vaccine"></span>
+<span class="g-b" style="left: 55.00%; width: 3.33%" title="Teddy"></span>
+<span class="g-b" style="left: 66.67%; width: 5.00%" title="Max">Max</span>
+<span class="g-b" style="left: 83.33%; width: 3.33%" title="Coco"></span>
+<span class="g-b" style="left: 90.00%; width: 3.33%" title="Shadow"></span>
+<span class="g-now" style="left: 16.33%"></span>
+</div><span class="g-pct">30%</span></div>
+<div class="g-row"><div class="g-name"><b>Exam 3</b><span>Dr. Reyes</span></div><div class="g-track">
+<span class="g-b lr past" style="left: 0.00%; width: 3.33%" title="Gus"></span>
+<span class="g-b lr past" style="left: 5.00%; width: 3.33%" title="Lola"></span>
+<span class="g-b lr past" style="left: 8.33%; width: 3.33%" title="Kiwi"></span>
+<span class="g-b lr past" style="left: 11.67%; width: 3.33%" title="Rex"></span>
+<span class="g-b lr" style="left: 15.00%; width: 3.33%" title="Bandit"></span>
+<span class="g-b lr" style="left: 20.00%; width: 3.33%" title="Hazel"></span>
+<span class="g-b lr" style="left: 25.00%; width: 3.33%" title="Finn"></span>
+<span class="g-b lr" style="left: 30.00%; width: 3.33%" title="Juno"></span>
+<span class="g-b lr" style="left: 35.00%; width: 3.33%" title="Bear"></span>
+<span class="g-b lr" style="left: 60.00%; width: 3.33%" title="Tilly"></span>
+<span class="g-b lr" style="left: 65.00%; width: 3.33%" title="Moose"></span>
+<span class="g-b lr" style="left: 70.00%; width: 3.33%" title="Pip"></span>
+<span class="g-b lr" style="left: 75.00%; width: 3.33%" title="Ollie"></span>
+<span class="g-b lr" style="left: 80.00%; width: 3.33%" title="Remy"></span>
+<span class="g-b lr" style="left: 85.00%; width: 3.33%" title="Dot"></span>
+<span class="g-b lr" style="left: 90.00%; width: 3.33%" title="Scout"></span>
+<span class="g-b lr" style="left: 95.00%; width: 3.33%" title="Mabel"></span>
+<span class="g-now" style="left: 16.33%"></span>
+</div><span class="g-pct">57%</span></div>
+<div class="g-row"><div class="g-name"><b>Exam 4</b><span>Dr. Shah</span></div><div class="g-track">
+<span class="g-b ps past" style="left: 0.00%; width: 3.33%" title="Lulu"></span>
+<span class="g-b ps past" style="left: 6.67%; width: 3.33%" title="Chip"></span>
+<span class="g-b ps" style="left: 15.00%; width: 3.33%" title="Mochi"></span>
+<span class="g-b ps" style="left: 18.33%; width: 3.33%" title="Sunny"></span>
+<span class="g-b ps" style="left: 46.67%; width: 3.33%" title="Hugo"></span>
+<span class="g-b tech" style="left: 53.33%; width: 3.33%" title="Nails"></span>
+<span class="g-b ps" style="left: 56.67%; width: 3.33%" title="Penny"></span>
+<span class="g-b tech" style="left: 63.33%; width: 3.33%" title="Anal glands"></span>
+<span class="g-b ps" style="left: 70.00%; width: 3.33%" title="Zeus"></span>
+<span class="g-b ps" style="left: 75.00%; width: 3.33%" title="Bean"></span>
+<span class="g-b tech" style="left: 80.00%; width: 3.33%" title="Vaccine"></span>
+<span class="g-b ps" style="left: 85.00%; width: 3.33%" title="Nori"></span>
+<span class="g-now" style="left: 16.33%"></span>
+</div><span class="g-pct">40%</span></div>
+<div class="g-row"><div class="g-name"><b>Surgery</b><span>OR</span></div><div class="g-track">
+<span class="g-b tech" style="left: 25.00%; width: 5.00%" title="Prep">Prep</span>
+<span class="g-b surg" style="left: 30.00%; width: 15.00%" title="Cooper, Dr. Okafor">Cooper, Dr. Okafor</span>
+<span class="g-b tech" style="left: 45.00%; width: 3.33%" title="Clean"></span>
+<span class="g-b lr" style="left: 50.00%; width: 10.00%" title="Archie, neuter">Archie, neuter</span>
+<span class="g-now" style="left: 16.33%"></span>
+</div><span class="g-pct">33%</span></div>
+<div class="g-row"><div class="g-name"><b>Dental</b><span>Suite</span></div><div class="g-track">
+<span class="g-b tech" style="left: 15.00%; width: 7.50%" title="Prep">Prep</span>
+<span class="g-b ps" style="left: 22.50%; width: 15.00%" title="Pippa, Dr. Shah">Pippa, Dr. Shah</span>
+<span class="g-b tech" style="left: 37.50%; width: 2.50%" title=""></span>
+<span class="g-now" style="left: 16.33%"></span>
+</div><span class="g-pct">25%</span></div>
+<div class="g-row"><div class="g-name"><b>X-ray</b><span>Shared</span></div><div class="g-track">
+<span class="g-b lr past" style="left: 6.67%; width: 2.50%" title=""></span>
+<span class="g-b tech" style="left: 27.50%; width: 2.50%" title="Cooper"></span>
+<span class="g-b lr" style="left: 71.67%; width: 3.33%" title=""></span>
+<span class="g-now" style="left: 16.33%"></span>
+</div><span class="g-pct">8%</span></div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Ward</h2><span class="meta">7 of 15 in use, 3 stay tonight</span></div>
+<div class="beds">
+<div class="bed on"><b>K1</b><strong>Cooper</strong>Surgery 11 AM. Nothing to eat since midnight.</div>
+<div class="bed on"><b>K2</b><strong>Pippa</strong>Dental 10:15, home at 4 PM</div>
+<div class="bed"><b>K3</b>Free</div>
+<div class="bed on night"><b>K4</b><strong>Bruno</strong>IV fluids, day 2</div>
+<div class="bed"><b>K5</b>Free</div>
+<div class="bed on"><b>K6</b><strong>Maple</strong>Spay recovery, home 10 AM</div>
+<div class="bed"><b>K7</b>Free</div>
+<div class="bed"><b>K8</b>Free</div>
+<div class="bed"><b>C1</b>Free</div>
+<div class="bed on"><b>C2</b><strong>Olive</strong>Glucose curve, home 4 PM</div>
+<div class="bed"><b>C3</b>Free</div>
+<div class="bed on night"><b>C4</b><strong>Pumpkin</strong>Vomiting, day 1</div>
+<div class="bed"><b>C5</b>Free</div>
+<div class="bed iso night"><b>I1</b><strong>Ranger</strong>Isolation, kennel cough test</div>
+<div class="bed"><b>I2</b>Free</div>
+</div>
+<div class="row" style="gap: 10px; margin-top: 16px"><span class="ms" style="color: #625d51">nightlight</span><p class="small sec p0">Marco checks the three overnight patients at 10 PM. Ranger stays in isolation until the test is back.</p></div>
+</div>
+</section>
+
+<aside class="c-side">
+<div class="panel hard">
+<div class="panel-h"><h2>Waiting room</h2><span class="pv-badge pv-badge--coral">3</span></div>
+<div class="ruled">
+<div class="q"><span class="pv-rowitem__icon" style="background: #fde7df; color: #a83c08"><span class="ms">timer</span></span><span class="grow"><span class="q-title" style="display: block">Bandit, 11 min</span><span class="q-meta" style="display: block">Dr. Reyes, booked 9:30</span></span></div>
+<div class="q"><span class="pv-rowitem__icon"><span class="ms">chair</span></span><span class="grow"><span class="q-title" style="display: block">Pepper, 4 min</span><span class="q-meta" style="display: block">Dr. Okafor, booked 10:20, early</span></span></div>
+<div class="q"><span class="pv-rowitem__icon"><span class="ms">chair</span></span><span class="grow"><span class="q-title" style="display: block">Sunny, 2 min</span><span class="q-meta" style="display: block">Dr. Shah, booked 9:50</span></span></div>
+</div>
+<div class="pv-banner" style="margin-top: 12px; padding: 12px 14px"><span class="ms">lightbulb</span><div class="pv-banner__main small">Hazel is booked with Dr. Reyes at 10:00. A text now saves her owner a 10-minute wait.</div></div>
+<div class="row wrap" style="gap: 8px; margin-top: 12px"><button class="pv-btn pv-btn--primary pv-btn--sm"><span class="ms">sms</span><span>Text Hazel’s owner</span></button><button class="pv-btn pv-btn--sm">Move Pepper to Exam 1 now</button></div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>So far today</h2></div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Average wait</dt><dd>7 min</dd></div>
+<div class="pv-facts__row"><dt>Longest wait</dt><dd>11 min</dd></div>
+<div class="pv-facts__row"><dt>Room turnover</dt><dd>4 min</dd></div>
+<div class="pv-facts__row"><dt>Walk-ins</dt><dd>1</dd></div>
+</dl>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Exam rooms this month</h2><a class="small" href="ClinicCapacity.html">Capacity</a></div>
+<div class="row" style="gap: 16px"><span class="pv-ring pv-ring--ink" style="--v: 54"><span class="pv-ring__in">54%</span></span><p class="small sec p0">Booked on average. The vets are at 88%, so rooms are not what limits you.</p></div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>

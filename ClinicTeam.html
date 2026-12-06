@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team · Riverbend · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item is-active" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<h1 class="title">Team</h1>
+<div class="toolbar">
+<span class="chip"><span class="ms">date_range</span>Week of Dec 7</span>
+<div class="pv-seg"><button class="pv-seg__item">Last week</button><button class="pv-seg__item is-active">This week</button><button class="pv-seg__item">Next week</button></div>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm"><span class="ms">edit_calendar</span><span>Edit rota</span></button>
+</div>
+</div>
+
+<div class="cols">
+<section class="c-main">
+<div class="panel" style="padding: 18px 20px 14px">
+<div class="panel-h"><h2>Rota</h2><div class="legend"><span><span class="sh surg" style="display: inline-block; min-height: 0; padding: 0 8px; vertical-align: 1px">&#160;</span> Surgery</span><span><span class="sh req" style="display: inline-block; min-height: 0; padding: 0 8px; vertical-align: 1px">&#160;</span> Request</span></div></div>
+<div class="scroll">
+<table class="rota">
+<thead><tr><th>Person</th><th style="min-width: 96px">Mon 7</th><th>Tue 8</th><th>Wed 9</th><th style="color: #a83c08">Thu 10</th><th>Fri 11</th><th>Sat 12</th><th style="text-align: right">Hours</th></tr></thead>
+<tbody>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner, DVM</span></div></div></td><td><div class="sh" style="margin-left: 0%; width: 90%">8–5</div></td><td><div class="sh surg" style="margin-left: 0%; width: 95%">8–5:30<em>Surgery</em></div></td><td><div class="sh" style="margin-left: 0%; width: 90%">8–5</div></td><td><div class="sh" style="margin-left: 0%; width: 90%">8–5</div></td><td><div class="sh" style="margin-left: 0%; width: 75%">8–3:30</div></td><td><div class="sh off">Off</div></td><td class="hrs">44</td></tr>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm">LR</span><div><b>Dr. Luis Reyes</b><span>DVM</span></div></div></td><td><div class="sh" style="margin-left: 0%; width: 100%">8–6</div></td><td><div class="sh" style="margin-left: 0%; width: 100%">8–6</div></td><td><div class="sh" style="margin-left: 0%; width: 100%">8–6</div></td><td><div class="sh surg" style="margin-left: 0%; width: 70%">8–3<em>2 surgeries</em></div></td><td><div class="sh" style="margin-left: 0%; width: 100%">8–6</div></td><td><div class="sh" style="margin-left: 0%; width: 40%">8–12</div></td><td class="hrs over">51</td></tr>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm">PS</span><div><b>Dr. Priya Shah</b><span>DVM, part time</span></div></div></td><td><div class="sh off">Off</div></td><td><div class="sh" style="margin-left: 0%; width: 100%">8–6</div></td><td><div class="sh" style="margin-left: 0%; width: 100%">8–6</div></td><td><div class="sh" style="margin-left: 0%; width: 100%">8–6</div></td><td><div class="sh off">Off</div></td><td><div class="sh off">Off</div></td><td class="hrs">30</td></tr>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm pv-avatar--cream">JM</span><div><b>Jess Moreno</b><span>RVT</span></div></div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh surg" style="margin-left: 0%; width: 80%">8–4<em>Surgery</em></div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh req">Day off asked</div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh off">Off</div></td><td class="hrs">40</td></tr>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm pv-avatar--cream">MD</span><div><b>Marco Diaz</b><span>Vet tech</span></div></div></td><td><div class="sh" style="margin-left: 0%; width: 100%">8–6</div></td><td><div class="sh surg" style="margin-left: 0%; width: 100%">8–6<em>Surgery</em></div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh surg" style="margin-left: 0%; width: 100%">8–6<em>Surgery</em></div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh off">Off</div></td><td class="hrs over">46</td></tr>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm pv-avatar--cream">TG</span><div><b>Tasha Green</b><span>RVT</span></div></div></td><td><div class="sh" style="margin-left: 20%; width: 80%">10–6</div></td><td><div class="sh" style="margin-left: 20%; width: 80%">10–6</div></td><td><div class="sh" style="margin-left: 20%; width: 80%">10–6</div></td><td><div class="sh gap">Open: swap?</div></td><td><div class="sh" style="margin-left: 20%; width: 80%">10–6</div></td><td><div class="sh off">Off</div></td><td class="hrs">32</td></tr>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm pv-avatar--cream">BI</span><div><b>Ben Ito</b><span>Assistant</span></div></div></td><td><div class="sh off">Off</div></td><td><div class="sh" style="margin-left: 10%; width: 80%">9–5</div></td><td><div class="sh" style="margin-left: 10%; width: 80%">9–5</div></td><td><div class="sh" style="margin-left: 10%; width: 80%">9–5</div></td><td><div class="sh" style="margin-left: 10%; width: 80%">9–5</div></td><td><div class="sh" style="margin-left: 0%; width: 40%">8–12</div></td><td class="hrs">36</td></tr>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm pv-avatar--coral">KL</span><div><b>Kim Lee</b><span>Front desk</span></div></div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh" style="margin-left: 0%; width: 80%">8–4</div></td><td><div class="sh off">Off</div></td><td class="hrs">40</td></tr>
+<tr><td><div class="who"><span class="pv-avatar pv-avatar--sm pv-avatar--coral">SN</span><div><b>Sara Novak</b><span>Front desk</span></div></div></td><td><div class="sh off">Off</div></td><td><div class="sh" style="margin-left: 60%; width: 40%">2–6</div></td><td><div class="sh" style="margin-left: 60%; width: 40%">2–6</div></td><td><div class="sh" style="margin-left: 60%; width: 40%">2–6</div></td><td><div class="sh" style="margin-left: 20%; width: 80%">10–6</div></td><td><div class="sh" style="margin-left: 0%; width: 40%">8–12</div></td><td class="hrs">24</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="cols">
+<div class="panel c-half">
+<div class="panel-h"><h2>Dr. Reyes, hours a week</h2><span class="meta">Clinic limit 48</span></div>
+<div class="vb" style="position: relative">
+<span style="position: absolute; left: 0; right: 0; bottom: 119px; border-top: 2px dashed #a83c08"></span>
+<div class="vb-c"><span class="vb-v">44</span><span class="vb-b" style="height: 88px"></span><span class="vb-l">Nov 9</span></div>
+<div class="vb-c"><span class="vb-v">45</span><span class="vb-b" style="height: 90px"></span><span class="vb-l">Nov 16</span></div>
+<div class="vb-c"><span class="vb-v">50</span><span class="vb-b" style="height: 100px; background: #f4704f"></span><span class="vb-l">Nov 23</span></div>
+<div class="vb-c"><span class="vb-v">52</span><span class="vb-b" style="height: 104px; background: #f4704f"></span><span class="vb-l">Nov 30</span></div>
+<div class="vb-c"><span class="vb-v strong" style="color: #3f3f3c">51</span><span class="vb-b" style="height: 102px; background: #f4704f"></span><span class="vb-l strong" style="color: #3f3f3c">This week</span></div>
+</div>
+<p class="small sec" style="margin: 14px 0 0">Third week over 48. Dr. Shah has room on Saturday: 30 hours booked.</p>
+<div class="row wrap" style="margin-top: 12px; gap: 10px"><button class="pv-btn pv-btn--sm">Offer Saturday to Dr. Shah</button></div>
+</div>
+
+<div class="panel c-half">
+<div class="panel-h"><h2>Friday check-in</h2><span class="meta">7 of 9 answered, anonymous</span></div>
+<div class="stack">
+<div class="bh" style="grid-template-columns: 110px minmax(0, 1fr) 52px"><span>Workload</span><div class="bh-track" style="background: #f3ead6; border-radius: 4px"><span class="bh-bar" style="left: 0; width: 68%"></span></div><span class="bh-val">3.4 / 5</span></div>
+<div class="bh" style="grid-template-columns: 110px minmax(0, 1fr) 52px"><span>Team support</span><div class="bh-track" style="background: #f3ead6; border-radius: 4px"><span class="bh-bar" style="left: 0; width: 84%"></span></div><span class="bh-val">4.2 / 5</span></div>
+<div class="bh" style="grid-template-columns: 110px minmax(0, 1fr) 52px"><span>Time to chart</span><div class="bh-track" style="background: #f3ead6; border-radius: 4px"><span class="bh-bar" style="left: 0; width: 88%"></span></div><span class="bh-val">4.4 / 5</span></div>
+</div>
+<p class="small sec" style="margin: 14px 0 0">Workload fell from 3.9 three weeks ago. One comment: “Thursdays with two surgeries are too tight.”</p>
+</div>
+</div>
+</section>
+
+<aside class="c-side">
+<div class="panel hard">
+<div class="panel-h"><h2>Requests</h2><span class="pv-badge pv-badge--coral">2</span></div>
+<div class="row top-a" style="gap: 12px"><span class="pv-avatar pv-avatar--sm pv-avatar--cream">JM</span><div class="grow"><div class="strong">Jess Moreno · Thu Dec 10</div><div class="small sec">Day off for a family event. Asked Dec 3.</div></div></div>
+<div class="pv-banner pv-banner--urgent" style="margin-top: 12px; padding: 10px 12px"><span class="ms">priority_high</span><div class="pv-banner__main"><div class="pv-banner__msg" style="margin: 0">Leaves one tech for two surgeries on Thursday.</div></div></div>
+<div class="pv-ai" style="margin-top: 10px; padding: 14px">
+<div class="pv-ai__head"><span class="ms">auto_awesome</span><span class="pv-ai__label" style="font-size: 14px">Suggestion</span></div>
+<p class="pv-ai__text" style="margin-top: 6px; font-size: 14px">Move Tasha from Friday to Thursday. Friday still has two techs and Ben. Tasha’s hours stay at 32.</p>
+</div>
+<div class="row wrap" style="gap: 10px; margin-top: 14px"><button class="pv-btn pv-btn--primary pv-btn--sm">Approve and ask Tasha</button><button class="pv-btn pv-btn--sm pv-btn--ghost">Decline</button></div>
+<div style="border-top: 1.5px solid #ece5d5; margin: 18px 0 14px"></div>
+<div class="row top-a" style="gap: 12px"><span class="pv-avatar pv-avatar--sm pv-avatar--coral">KL</span><div class="grow"><div class="strong">Kim Lee · Dec 24 to 26</div><div class="small sec">No conflict. Sara covers the front desk.</div></div></div>
+<div class="row wrap" style="gap: 10px; margin-top: 12px"><button class="pv-btn pv-btn--sm">Approve</button><button class="pv-btn pv-btn--sm pv-btn--ghost">Decline</button></div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Licenses and training</h2></div>
+<div class="ruled">
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon" style="background: #fde7df; color: #a83c08"><span class="ms">badge</span></span><span class="grow"><span class="q-title" style="display: block">Dr. Shah · state license renews Dec 31</span><span class="q-meta" style="display: block">14 of 20 CE hours logged. 25 days left.</span></span></div>
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon" style="background: #fde7df; color: #a83c08"><span class="ms">school</span></span><span class="grow"><span class="q-title" style="display: block">Tasha Green · CE due Dec 31</span><span class="q-meta" style="display: block">6 of 12 hours. Two webinars on the clinic list.</span></span></div>
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon"><span class="ms">medication</span></span><span class="grow"><span class="q-title" style="display: block">Dr. Reyes · DEA registration</span><span class="q-meta" style="display: block">Renews Feb 28. Controlled drug log reconciled Dec 1.</span></span></div>
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon"><span class="ms">radiology</span></span><span class="grow"><span class="q-title" style="display: block">Clinic · X-ray registration</span><span class="q-meta" style="display: block">Renews Apr 30.</span></span></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Payroll</h2><span class="meta">Friday Dec 11</span></div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Gross pay</dt><dd>$38,900</dd></div>
+<div class="pv-facts__row"><dt>Overtime, Marco 6 h</dt><dd>$279</dd></div>
+</dl>
+<button class="pv-btn pv-btn--sm" style="margin-top: 12px">Approve timesheets</button>
+</div>
+</aside>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>What each vet brings in, November</h2><div class="pv-seg"><span class="pv-seg__item is-active">Month</span><span class="pv-seg__item">Year</span></div></div>
+<div class="row" style="gap: 12px; padding: 14px 16px; margin-bottom: 16px; border-radius: 14px; background: #fbf3d2"><span class="ms" style="color: #3f3f3c">lightbulb</span><p class="p0" style="font-size: 15px"><b>Your 75% clinical time brought in $49,800, about $598,000 a year at this pace.</b> <span class="sec">Your admin share is 11 hours a week. At $350 a clinical hour, that is $3,850 of visits a week.</span></p></div>
+<div style="overflow-x: auto">
+<div class="pv-table-wrap" style="min-width: 940px">
+<table class="pv-table">
+<thead><tr><th>Person</th><th>Clinical time</th><th class="is-right">Produced</th><th class="is-right">Per clinical hour</th><th class="is-right">Per full-time month</th><th class="is-right">Pay and benefits</th><th class="is-right">Pay share</th><th class="is-right">Left after pay</th></tr></thead>
+<tbody>
+<tr style="background: #fbf3d2"><td><span class="row" style="gap: 10px"><span class="pv-avatar pv-avatar--sm">AO</span><span class="is-strong">Dr. Ana Okafor, you</span></span></td><td>75%, 142 h</td><td class="is-mono is-right is-strong">$49,800</td><td class="is-mono is-right">$350</td><td class="is-mono is-right">$66,400</td><td class="is-mono is-right">$9,400</td><td class="is-mono is-right">19%</td><td class="is-mono is-right is-strong">$40,400</td></tr>
+<tr><td><span class="row" style="gap: 10px"><span class="pv-avatar pv-avatar--sm">LR</span><span class="is-strong">Dr. Luis Reyes</span></span></td><td>100%, 206 h</td><td class="is-mono is-right is-strong">$71,200</td><td class="is-mono is-right">$346</td><td class="is-mono is-right">$71,200</td><td class="is-mono is-right">$12,800</td><td class="is-mono is-right">18%</td><td class="is-mono is-right is-strong">$58,400</td></tr>
+<tr><td><span class="row" style="gap: 10px"><span class="pv-avatar pv-avatar--sm">PS</span><span class="is-strong">Dr. Priya Shah</span></span></td><td>0.75 full-time, 129 h</td><td class="is-mono is-right is-strong">$41,600</td><td class="is-mono is-right">$322</td><td class="is-mono is-right">$55,500</td><td class="is-mono is-right">$9,600</td><td class="is-mono is-right">23%</td><td class="is-mono is-right is-strong">$32,000</td></tr>
+<tr><td><span class="row" style="gap: 10px"><span class="pv-avatar pv-avatar--sm"><span class="ms" style="font-size: 16px">groups</span></span><span class="is-strong">Techs and front desk, 6</span></span></td><td>Tech visits, counter sales</td><td class="is-mono is-right is-strong">$13,800</td><td class="is-mono is-right muted">—</td><td class="is-mono is-right muted">—</td><td class="is-mono is-right muted">—</td><td class="is-mono is-right muted">—</td><td class="is-mono is-right muted">—</td></tr>
+<tr style="background: #f3ead6"><td class="is-strong">Clinic</td><td>8.6 full-time</td><td class="is-mono is-right is-strong">$176,400</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="kpis" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-top: 18px">
+<div class="stack-s"><span class="num" style="font-size: 30px">$19,600</span><span class="small sec">revenue per employee a month, 9 people. $235,200 a year.</span></div>
+<div class="stack-s"><span class="num" style="font-size: 30px">$20,500</span><span class="small sec">per full-time employee a month.</span></div>
+<div class="stack-s"><span class="num" style="font-size: 30px">18–25%</span><span class="small sec">vet pay as a share of production, common in US small-animal clinics. All three are inside it.</span></div>
+</div>
+<p class="tiny muted" style="margin: 14px 0 0">Produced is what each vet billed, prescriptions included, at your prices. Your pay is set at 75% of a full-time vet salary for this area. A clinical hour is worth $350 billed, about $260 after drugs and supplies. Where a cost rate is missing, Poppy shows a dash and does not guess.</p>
+</div>
+</main>
+</div>
+</body>
+</html>

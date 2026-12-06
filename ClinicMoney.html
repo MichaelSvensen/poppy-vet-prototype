@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money · Riverbend · Poppy Vet prototype</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Poppins:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&amp;display=block">
+<link rel="stylesheet" href="assets/poppy.css">
+<style>
+body{margin:0}
+a{color:#a83c08}a:hover{color:#3f3f3c}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="pv-sidenav" aria-label="Main">
+<div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
+<a class="pv-sidenav__item" href="Main.html"><span class="ms">today</span><span>Today</span></a>
+<a class="pv-sidenav__item" href="VetDay.html"><span class="ms">calendar_month</span><span>Calendar</span></a>
+<a class="pv-sidenav__item" href="Rooms.html"><span class="ms">meeting_room</span><span>Rooms and beds</span></a>
+<a class="pv-sidenav__item" href="VetSignOff.html"><span class="ms">task_alt</span><span>Sign-off</span><span class="pv-sidenav__count">6</span></a>
+<a class="pv-sidenav__item" href="VetCheckout.html"><span class="ms">point_of_sale</span><span>Checkout</span><span class="pv-sidenav__count">2</span></a>
+<a class="pv-sidenav__item" href="VetHomeCare.html"><span class="ms">assignment</span><span>Treatment plans</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">pets</span><span>Patients</span></a>
+<a class="pv-sidenav__item" href="#"><span class="ms">forum</span><span>Messages</span><span class="pv-sidenav__count">3</span></a>
+<div class="pv-sidenav__section">Clinic</div>
+<a class="pv-sidenav__item" href="ClinicPulse.html"><span class="ms">insights</span><span>Pulse</span></a>
+<a class="pv-sidenav__item is-active" href="ClinicMoney.html"><span class="ms">account_balance</span><span>Money</span></a>
+<a class="pv-sidenav__item" href="ClinicProfit.html"><span class="ms">pie_chart</span><span>Profit</span></a>
+<a class="pv-sidenav__item" href="ClinicCapacity.html"><span class="ms">grid_view</span><span>Capacity</span></a>
+<a class="pv-sidenav__item" href="ClinicTeam.html"><span class="ms">groups</span><span>Team</span></a>
+<a class="pv-sidenav__item" href="ClinicGrowth.html"><span class="ms">trending_up</span><span>Growth</span></a>
+<div class="nav-gap"></div>
+<div class="nav-who"><span class="pv-avatar pv-avatar--sm pv-avatar--ring">AO</span><div><b>Dr. Ana Okafor</b><span>Owner · Riverbend</span></div></div>
+</nav>
+
+<main class="main">
+<div class="top">
+<h1 class="title">Money</h1>
+<div class="toolbar">
+<span class="chip"><span class="ms">sync</span>Bank and accounting synced 6:00 AM</span>
+<div class="pv-seg"><button class="pv-seg__item is-active">Month</button><button class="pv-seg__item">Quarter</button><button class="pv-seg__item">Year</button></div>
+<span class="tb-gap"></span>
+<button class="pv-btn pv-btn--sm"><span class="ms">download</span><span>Export for your accountant</span></button>
+</div>
+</div>
+
+<div class="kpis">
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Operating profit, November</span><span class="pv-stat__value">$23,700</span><span class="pv-stat__sub"><span class="pv-stat__trend"><span class="ms">arrow_drop_up</span>13.4%</span>margin, was 11.0%</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">In the bank</span><span class="pv-stat__value">$118,600</span><span class="pv-stat__sub">today, all accounts</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Owed to you</span><span class="pv-stat__value">$12,340</span><span class="pv-stat__sub">18 invoices, oldest 64 days</span></div>
+<div class="pv-stat pv-stat--white"><span class="pv-stat__label">Staff costs</span><span class="pv-stat__value">45.0%</span><span class="pv-stat__sub"><span class="pv-stat__trend"><span class="ms">arrow_drop_down</span>1.2 pts</span>of revenue</span></div>
+</div>
+
+<div class="cols">
+<section class="c-main">
+<div class="panel">
+<div class="panel-h"><h2>Cash, next 13 weeks</h2><div class="legend"><span><i></i>Balance at the end of each week</span></div></div>
+<div class="lc" style="height: 240px">
+<span class="lc-y" style="top: 14.3%">$120K</span>
+<span class="lc-y" style="top: 42.85%">$100K</span>
+<span class="lc-y" style="top: 71.45%">$80K</span>
+<span class="lc-y" style="top: 100%">$60K</span>
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+<line x1="0" y1="28.6" x2="1000" y2="28.6" stroke="#d8cdb4" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
+<line x1="0" y1="85.7" x2="1000" y2="85.7" stroke="#d8cdb4" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
+<line x1="0" y1="142.9" x2="1000" y2="142.9" stroke="#d8cdb4" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
+<path d="M0.0 32.6 L76.9 96.6 L153.8 31.7 L230.8 107.4 L307.7 72.0 L384.6 168.0 L461.5 99.1 L538.5 136.9 L615.4 68.6 L692.3 118.0 L769.2 50.3 L846.2 104.0 L923.1 34.3 L1000.0 87.1 L1000 200 L0 200 Z" fill="#f9eec0"></path>
+<line x1="0" y1="200" x2="1000" y2="200" stroke="#a83c08" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"></line>
+<path d="M0.0 32.6 L76.9 96.6 L153.8 31.7 L230.8 107.4 L307.7 72.0 L384.6 168.0 L461.5 99.1 L538.5 136.9 L615.4 68.6 L692.3 118.0 L769.2 50.3 L846.2 104.0 L923.1 34.3 L1000.0 87.1" fill="none" stroke="#3f3f3c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<span style="position: absolute; left: 38.46%; top: 84%; width: 14px; height: 14px; border-radius: 50%; background: #f4704f; border: 2px solid #3f3f3c; transform: translate(-50%, -50%)"></span>
+<span class="lc-tag" style="left: calc(38.46% + 12px); top: 84%; transform: translate(0, -50%)">Jan 8 · $71.2K</span>
+<span class="lc-note" style="left: 0; top: calc(100% - 22px); color: #a83c08">Your floor, $60,000</span>
+<span class="lc-note" style="left: calc(7.69% + 8px); top: calc(48.3% + 6px)">Payroll</span>
+</div>
+<div class="lc-x"><span>Today</span><span>Dec 21</span><span>Jan 4</span><span>Jan 18</span><span>Feb 1</span><span>Feb 15</span><span>Mar 1</span></div>
+<p class="small sec" style="margin: 14px 0 0">Payroll every second Friday is the dip you see. The deepest one adds the quarterly tax payment of <span class="mono">$14,800</span>.</p>
+</div>
+
+<div class="panel" style="padding: 20px 22px 8px">
+<div class="panel-h"><h2>Profit and loss, November</h2><span class="meta">Against November last year</span></div>
+<div class="scroll">
+<table class="pv-table" style="min-width: 560px">
+<thead><tr><th>Line</th><th class="is-right">November</th><th>Share of revenue</th><th class="is-right">Last year</th></tr></thead>
+<tbody>
+<tr><td class="is-strong">Revenue</td><td class="is-right is-mono is-strong">$176,400</td><td><span class="minibar" style="width: 100px"></span></td><td class="is-right is-mono">$163,300</td></tr>
+<tr><td>Drugs, supplies and lab</td><td class="is-right is-mono">$41,300</td><td><span class="minibar" style="width: 23px"></span> <span class="pct">23.4%</span></td><td class="is-right is-mono">$37,600</td></tr>
+<tr><td>Staff</td><td class="is-right is-mono">$79,400</td><td><span class="minibar" style="width: 45px"></span> <span class="pct">45.0%</span></td><td class="is-right is-mono">$75,400</td></tr>
+<tr><td>Rent and building</td><td class="is-right is-mono">$14,200</td><td><span class="minibar" style="width: 8px"></span> <span class="pct">8.0%</span></td><td class="is-right is-mono">$13,800</td></tr>
+<tr><td>Software and equipment</td><td class="is-right is-mono">$5,900</td><td><span class="minibar" style="width: 3px"></span> <span class="pct">3.3%</span></td><td class="is-right is-mono">$5,200</td></tr>
+<tr><td>Marketing</td><td class="is-right is-mono">$2,100</td><td><span class="minibar" style="width: 1px"></span> <span class="pct">1.2%</span></td><td class="is-right is-mono">$3,100</td></tr>
+<tr><td>Other</td><td class="is-right is-mono">$9,800</td><td><span class="minibar" style="width: 6px"></span> <span class="pct">5.6%</span></td><td class="is-right is-mono">$10,300</td></tr>
+<tr style="background: #fbf3d2"><td class="is-strong">Operating profit</td><td class="is-right is-mono is-strong">$23,700</td><td><span class="minibar" style="width: 13px; background: #f4704f"></span> <span class="strong">13.4%</span></td><td class="is-right is-mono">$17,900</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<aside class="c-side">
+<div class="panel hard">
+<div class="panel-h"><h2>Owed to you</h2><span class="num" style="font-size: 26px">$12,340</span></div>
+<div class="row" style="gap: 3px; height: 18px; margin-bottom: 10px">
+<span style="height: 100%; flex: 58.2 1 0; background: #f4d774; border: 1.5px solid #3f3f3c; border-radius: 5px 0 0 5px"></span>
+<span style="height: 100%; flex: 27.7 1 0; background: #f78b6d; border: 1.5px solid #3f3f3c"></span>
+<span style="height: 100%; flex: 14.1 1 0; background: #a83c08; border: 1.5px solid #3f3f3c; border-radius: 0 5px 5px 0"></span>
+</div>
+<dl class="pv-facts">
+<div class="pv-facts__row"><dt>Up to 30 days · 11 owners</dt><dd>$7,180</dd></div>
+<div class="pv-facts__row"><dt>31 to 60 days · 5 owners</dt><dd>$3,420</dd></div>
+<div class="pv-facts__row"><dt class="strong" style="color: #a83c08">Over 60 days · 2 owners</dt><dd>$1,740</dd></div>
+</dl>
+<div class="ruled" style="margin-top: 6px">
+<div class="charge"><div><div class="charge-name">Henderson family · Max</div><div class="charge-why">Surgery, 64 days. Two reminders sent.</div></div><span class="charge-price">$1,120.00</span></div>
+<div class="charge"><div><div class="charge-name">Priya Patel · Coco</div><div class="charge-why">Dental, 61 days. One reminder sent.</div></div><span class="charge-price">$620.00</span></div>
+</div>
+<div class="pv-banner pv-banner--ai" style="margin-top: 12px; padding: 12px 14px"><span class="ms">auto_awesome</span><div class="pv-banner__main"><div class="pv-banner__title" style="font-size: 14px">18 reminders drafted</div><div class="pv-banner__msg">Friendly, with a pay link. Nothing is sent until you approve.</div></div></div>
+<a class="pv-btn pv-btn--primary pv-btn--sm" href="#" style="margin-top: 14px">Review and send</a>
+</div>
+
+<div class="panel">
+<div class="panel-h"><h2>Worth a look</h2></div>
+<div class="ruled">
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon" style="background: #fdf6ea"><span class="ms">medication</span></span><span class="grow"><span class="q-title" style="display: block">Drug and supply costs up 9.8%</span><span class="q-meta" style="display: block">Revenue is up 8.0%. Your fees last changed 20 months ago.</span></span></div>
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon" style="background: #fdf6ea"><span class="ms">receipt</span></span><span class="grow"><span class="q-title" style="display: block">$21,900 in missed charges found since June</span><span class="q-meta" style="display: block">$4,860 of it in November, from 61 visits.</span></span></div>
+<div class="q" style="padding: 12px 0"><span class="pv-rowitem__icon" style="background: #fdf6ea"><span class="ms">campaign</span></span><span class="grow"><span class="q-title" style="display: block">Marketing down to $2,100</span><span class="q-meta" style="display: block">New patients still up: 58 in November, 49 a year ago.</span></span></div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body>
+</html>
