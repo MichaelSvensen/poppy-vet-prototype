@@ -13,6 +13,8 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 </style>
 </head>
 <body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
 <div class="app">
 <nav class="pv-sidenav" aria-label="Main">
 <div class="nav-brand"><a class="pv-wordmark pv-wordmark--sm" href="index.html" style="color: inherit; text-decoration: none"><span class="pv-wordmark__mark"><i></i><i></i></span><span>Poppy Vet</span></a></div>
@@ -52,113 +54,54 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 <div class="panel">
 <div class="panel-h"><h2>Rooms now</h2><span class="meta">4 of 7 in use or getting ready</span></div>
 <div class="rooms">
-<div class="room clean"><span class="room-n"><span class="ms">cleaning_services</span>Exam 1</span><span class="room-s">Being cleaned</span><span class="room-m">Ready 9:42, Pepper next</span></div>
-<div class="room"><span class="room-n"><span class="ms">check_circle</span>Exam 2</span><span class="room-s">Ready for Bella</span><span class="room-m">Dr. Okafor, 9:40</span></div>
-<div class="room late"><span class="room-n"><span class="ms">timer</span>Exam 3</span><span class="room-s">Rex, 18 min</span><span class="room-m">Dr. Reyes, 10 min behind</span></div>
-<div class="room use"><span class="room-n"><span class="ms">stethoscope</span>Exam 4</span><span class="room-s">Mochi, 8 min</span><span class="room-m">Dr. Shah</span></div>
-<div class="room"><span class="room-n"><span class="ms">surgical</span>Surgery</span><span class="room-s">Free</span><span class="room-m">Prep for Cooper at 10:30</span></div>
-<div class="room use"><span class="room-n"><span class="ms">dentistry</span>Dental</span><span class="room-s">Pippa in prep</span><span class="room-m">Tasha, Dr. Shah at 10:15</span></div>
-<div class="room"><span class="room-n"><span class="ms">radiology</span>X-ray</span><span class="room-s">Free</span><span class="room-m">Next at 3:10</span></div>
+<sc-for list="{{ live }}" as="r" hint-placeholder-count="7">
+<button class="{{ r.cls }}" style="font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; {{ r.sel }}" onClick="{{ r.pick }}"><span class="room-n"><span class="ms">{{ r.icon }}</span>{{ r.name }}</span><span class="room-s">{{ r.status }}</span><span class="room-m">{{ r.meta }}</span></button>
+</sc-for>
 </div>
 </div>
 
 <div class="panel">
-<div class="panel-h"><h2>Today by room</h2><div class="legend"><span><span class="sw" style="background: #f4d774"></span>Dr. Okafor</span><span><span class="sw" style="background: #f3ead6"></span>Dr. Reyes</span><span><span class="sw" style="background: #fde7df"></span>Dr. Shah</span><span><span class="sw" style="background: #fffdf6"></span>Techs</span><span><span class="sw" style="background: #f4704f"></span>Surgery</span></div></div>
+<div class="panel-h"><h2>{{ panelTitle }}</h2>
+<sc-if value="{{ all }}" hint-placeholder-val="{{ true }}"><div class="legend"><span><span class="sw" style="background: #f4d774"></span>Dr. Okafor</span><span><span class="sw" style="background: #f3ead6"></span>Dr. Reyes</span><span><span class="sw" style="background: #fde7df"></span>Dr. Shah</span><span><span class="sw" style="background: #fffdf6"></span>Techs</span><span><span class="sw" style="background: #f4704f"></span>Surgery</span></div></sc-if>
+<sc-if value="{{ one }}" hint-placeholder-val="{{ false }}"><button class="chip" style="font: inherit; cursor: pointer" onClick="{{ clear }}"><span class="ms">close</span>All rooms</button></sc-if>
+</div>
+<sc-if value="{{ one }}" hint-placeholder-val="{{ false }}">
+<div class="kpis" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px">
+<div class="stack-s"><span class="num" style="font-size: 30px">{{ selPct }}</span><span class="small sec">booked today</span></div>
+<div class="stack-s"><span class="num" style="font-size: 30px">{{ selFree }}</span><span class="small sec">free between 8 and 6</span></div>
+<div class="stack-s"><span class="num" style="font-size: 30px">{{ selNextFree }}</span><span class="small sec">next 20 free minutes</span></div>
+</div>
+</sc-if>
 <div style="overflow-x: auto">
 <div class="gantt">
 <div class="g-row" style="padding: 0"><span></span><div class="g-ticks">
-<span class="g-tick" style="left: 0.00%">8</span>
-<span class="g-tick" style="left: 10.00%">9</span>
-<span class="g-tick" style="left: 20.00%">10</span>
-<span class="g-tick" style="left: 30.00%">11</span>
-<span class="g-tick" style="left: 40.00%">12</span>
-<span class="g-tick" style="left: 50.00%">1</span>
-<span class="g-tick" style="left: 60.00%">2</span>
-<span class="g-tick" style="left: 70.00%">3</span>
-<span class="g-tick" style="left: 80.00%">4</span>
-<span class="g-tick" style="left: 90.00%">5</span>
-<span class="g-tick" style="left: 100.00%">6</span>
+<span class="g-tick" style="left: 0%">8</span>
+<span class="g-tick" style="left: 10%">9</span>
+<span class="g-tick" style="left: 20%">10</span>
+<span class="g-tick" style="left: 30%">11</span>
+<span class="g-tick" style="left: 40%">12</span>
+<span class="g-tick" style="left: 50%">1</span>
+<span class="g-tick" style="left: 60%">2</span>
+<span class="g-tick" style="left: 70%">3</span>
+<span class="g-tick" style="left: 80%">4</span>
+<span class="g-tick" style="left: 90%">5</span>
+<span class="g-tick" style="left: 100%">6</span>
 </div><span class="g-pct tiny muted">Booked</span></div>
-<div class="g-row"><div class="g-name"><b>Exam 1</b><span>Dr. Okafor</span></div><div class="g-track">
-<span class="g-b past" style="left: 5.00%; width: 3.33%" title="Milo"></span>
-<span class="g-b" style="left: 13.33%; width: 3.33%" title="Daisy"></span>
-<span class="g-b" style="left: 23.33%; width: 3.33%" title="Pepper"></span>
-<span class="g-b tech" style="left: 31.67%; width: 3.33%" title="Nails"></span>
-<span class="g-b tech" style="left: 36.67%; width: 3.33%" title="Weigh-in"></span>
-<span class="g-b" style="left: 50.00%; width: 3.33%" title="Rosie"></span>
-<span class="g-b" style="left: 60.00%; width: 5.00%" title="Ziggy">Ziggy</span>
-<span class="g-b" style="left: 73.33%; width: 3.33%" title="Nala"></span>
-<span class="g-b tech" style="left: 78.33%; width: 3.33%" title="Suture out"></span>
-<span class="g-b" style="left: 86.67%; width: 3.33%" title="Biscuit"></span>
+<sc-for list="{{ shownRows }}" as="row" hint-placeholder-count="7">
+<div class="g-row"><button class="g-name" style="all: unset; display: block; cursor: pointer" onClick="{{ row.pick }}"><b>{{ row.name }}</b><span>{{ row.who }}</span></button><div class="g-track" style="height: {{ row.h }}px">
+<sc-for list="{{ row.bars }}" as="b" hint-placeholder-count="6"><span class="{{ b.cls }}" style="left: {{ b.left }}%; width: {{ b.w }}%; line-height: {{ b.lh }}px" title="{{ b.title }}">{{ b.text }}</span></sc-for>
 <span class="g-now" style="left: 16.33%"></span>
-</div><span class="g-pct">35%</span></div>
-<div class="g-row"><div class="g-name"><b>Exam 2</b><span>Dr. Okafor</span></div><div class="g-track">
-<span class="g-b past" style="left: 10.00%; width: 3.33%" title="Luna"></span>
-<span class="g-b" style="left: 16.67%; width: 5.00%" title="Bella">Bella</span>
-<span class="g-b" style="left: 26.67%; width: 3.33%" title="Oscar"></span>
-<span class="g-b tech" style="left: 33.33%; width: 3.33%" title="Vaccine"></span>
-<span class="g-b" style="left: 55.00%; width: 3.33%" title="Teddy"></span>
-<span class="g-b" style="left: 66.67%; width: 5.00%" title="Max">Max</span>
-<span class="g-b" style="left: 83.33%; width: 3.33%" title="Coco"></span>
-<span class="g-b" style="left: 90.00%; width: 3.33%" title="Shadow"></span>
-<span class="g-now" style="left: 16.33%"></span>
-</div><span class="g-pct">30%</span></div>
-<div class="g-row"><div class="g-name"><b>Exam 3</b><span>Dr. Reyes</span></div><div class="g-track">
-<span class="g-b lr past" style="left: 0.00%; width: 3.33%" title="Gus"></span>
-<span class="g-b lr past" style="left: 5.00%; width: 3.33%" title="Lola"></span>
-<span class="g-b lr past" style="left: 8.33%; width: 3.33%" title="Kiwi"></span>
-<span class="g-b lr past" style="left: 11.67%; width: 3.33%" title="Rex"></span>
-<span class="g-b lr" style="left: 15.00%; width: 3.33%" title="Bandit"></span>
-<span class="g-b lr" style="left: 20.00%; width: 3.33%" title="Hazel"></span>
-<span class="g-b lr" style="left: 25.00%; width: 3.33%" title="Finn"></span>
-<span class="g-b lr" style="left: 30.00%; width: 3.33%" title="Juno"></span>
-<span class="g-b lr" style="left: 35.00%; width: 3.33%" title="Bear"></span>
-<span class="g-b lr" style="left: 60.00%; width: 3.33%" title="Tilly"></span>
-<span class="g-b lr" style="left: 65.00%; width: 3.33%" title="Moose"></span>
-<span class="g-b lr" style="left: 70.00%; width: 3.33%" title="Pip"></span>
-<span class="g-b lr" style="left: 75.00%; width: 3.33%" title="Ollie"></span>
-<span class="g-b lr" style="left: 80.00%; width: 3.33%" title="Remy"></span>
-<span class="g-b lr" style="left: 85.00%; width: 3.33%" title="Dot"></span>
-<span class="g-b lr" style="left: 90.00%; width: 3.33%" title="Scout"></span>
-<span class="g-b lr" style="left: 95.00%; width: 3.33%" title="Mabel"></span>
-<span class="g-now" style="left: 16.33%"></span>
-</div><span class="g-pct">57%</span></div>
-<div class="g-row"><div class="g-name"><b>Exam 4</b><span>Dr. Shah</span></div><div class="g-track">
-<span class="g-b ps past" style="left: 0.00%; width: 3.33%" title="Lulu"></span>
-<span class="g-b ps past" style="left: 6.67%; width: 3.33%" title="Chip"></span>
-<span class="g-b ps" style="left: 15.00%; width: 3.33%" title="Mochi"></span>
-<span class="g-b ps" style="left: 18.33%; width: 3.33%" title="Sunny"></span>
-<span class="g-b ps" style="left: 46.67%; width: 3.33%" title="Hugo"></span>
-<span class="g-b tech" style="left: 53.33%; width: 3.33%" title="Nails"></span>
-<span class="g-b ps" style="left: 56.67%; width: 3.33%" title="Penny"></span>
-<span class="g-b tech" style="left: 63.33%; width: 3.33%" title="Anal glands"></span>
-<span class="g-b ps" style="left: 70.00%; width: 3.33%" title="Zeus"></span>
-<span class="g-b ps" style="left: 75.00%; width: 3.33%" title="Bean"></span>
-<span class="g-b tech" style="left: 80.00%; width: 3.33%" title="Vaccine"></span>
-<span class="g-b ps" style="left: 85.00%; width: 3.33%" title="Nori"></span>
-<span class="g-now" style="left: 16.33%"></span>
-</div><span class="g-pct">40%</span></div>
-<div class="g-row"><div class="g-name"><b>Surgery</b><span>OR</span></div><div class="g-track">
-<span class="g-b tech" style="left: 25.00%; width: 5.00%" title="Prep">Prep</span>
-<span class="g-b surg" style="left: 30.00%; width: 15.00%" title="Cooper, Dr. Okafor">Cooper, Dr. Okafor</span>
-<span class="g-b tech" style="left: 45.00%; width: 3.33%" title="Clean"></span>
-<span class="g-b lr" style="left: 50.00%; width: 10.00%" title="Archie, neuter">Archie, neuter</span>
-<span class="g-now" style="left: 16.33%"></span>
-</div><span class="g-pct">33%</span></div>
-<div class="g-row"><div class="g-name"><b>Dental</b><span>Suite</span></div><div class="g-track">
-<span class="g-b tech" style="left: 15.00%; width: 7.50%" title="Prep">Prep</span>
-<span class="g-b ps" style="left: 22.50%; width: 15.00%" title="Pippa, Dr. Shah">Pippa, Dr. Shah</span>
-<span class="g-b tech" style="left: 37.50%; width: 2.50%" title=""></span>
-<span class="g-now" style="left: 16.33%"></span>
-</div><span class="g-pct">25%</span></div>
-<div class="g-row"><div class="g-name"><b>X-ray</b><span>Shared</span></div><div class="g-track">
-<span class="g-b lr past" style="left: 6.67%; width: 2.50%" title=""></span>
-<span class="g-b tech" style="left: 27.50%; width: 2.50%" title="Cooper"></span>
-<span class="g-b lr" style="left: 71.67%; width: 3.33%" title=""></span>
-<span class="g-now" style="left: 16.33%"></span>
-</div><span class="g-pct">8%</span></div>
+</div><span class="g-pct">{{ row.pct }}</span></div>
+</sc-for>
 </div>
 </div>
+<sc-if value="{{ one }}" hint-placeholder-val="{{ false }}">
+<div class="ruled" style="margin-top: 18px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+<div class="row" style="padding: 10px 0; gap: 14px"><span class="mono small" style="width: 92px; flex: none">{{ it.time }}</span><span class="grow"><span class="strong">{{ it.label }}</span> <span class="small sec">{{ it.who }}</span></span><span class="{{ it.stCls }}">{{ it.st }}</span></div>
+</sc-for>
+</div>
+</sc-if>
 </div>
 
 <div class="panel">
@@ -214,5 +157,75 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 </div>
 </main>
 </div>
+</template>
+<script src="assets/dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { sel: null };
+}
+renderVals() {
+const ROOMS = [{"id": "e1", "name": "Exam 1", "who": "Dr. Okafor", "live": {"cls": "clean", "icon": "cleaning_services", "status": "Being cleaned", "meta": "Ready 9:42, Pepper next"}, "blocks": [{"a": 30, "b": 50, "cls": "", "label": "Milo"}, {"a": 80, "b": 96, "cls": "", "label": "Daisy"}, {"a": 140, "b": 160, "cls": "", "label": "Pepper"}, {"a": 300, "b": 320, "cls": "", "label": "Rosie"}, {"a": 360, "b": 390, "cls": "", "label": "Ziggy"}, {"a": 440, "b": 460, "cls": "", "label": "Nala"}, {"a": 520, "b": 540, "cls": "", "label": "Biscuit"}, {"a": 96, "b": 102, "cls": "tech", "label": "Clean"}, {"a": 190, "b": 210, "cls": "tech", "label": "Nails"}, {"a": 220, "b": 240, "cls": "tech", "label": "Weigh-in"}, {"a": 470, "b": 490, "cls": "tech", "label": "Suture out"}]}, {"id": "e2", "name": "Exam 2", "who": "Dr. Okafor", "live": {"cls": "", "icon": "check_circle", "status": "Ready for Bella", "meta": "Dr. Okafor, 9:40"}, "blocks": [{"a": 60, "b": 80, "cls": "", "label": "Luna"}, {"a": 100, "b": 130, "cls": "", "label": "Bella"}, {"a": 160, "b": 180, "cls": "", "label": "Oscar"}, {"a": 330, "b": 350, "cls": "", "label": "Teddy"}, {"a": 400, "b": 430, "cls": "", "label": "Max"}, {"a": 500, "b": 520, "cls": "", "label": "Coco"}, {"a": 540, "b": 560, "cls": "", "label": "Shadow"}, {"a": 200, "b": 220, "cls": "tech", "label": "Vaccine"}]}, {"id": "e3", "name": "Exam 3", "who": "Dr. Reyes", "live": {"cls": "late", "icon": "timer", "status": "Rex, 18 min", "meta": "Dr. Reyes, 10 min behind"}, "blocks": [{"a": 0, "b": 20, "cls": "lr", "label": "Gus"}, {"a": 30, "b": 50, "cls": "lr", "label": "Lola"}, {"a": 50, "b": 80, "cls": "lr", "label": "Kiwi"}, {"a": 80, "b": 108, "cls": "lr", "label": "Rex"}, {"a": 108, "b": 128, "cls": "lr", "label": "Bandit"}, {"a": 130, "b": 150, "cls": "lr", "label": "Hazel"}, {"a": 150, "b": 170, "cls": "lr", "label": "Finn"}, {"a": 180, "b": 200, "cls": "lr", "label": "Juno"}, {"a": 210, "b": 230, "cls": "lr", "label": "Bear"}, {"a": 360, "b": 380, "cls": "lr", "label": "Tilly"}, {"a": 390, "b": 410, "cls": "lr", "label": "Moose"}, {"a": 420, "b": 440, "cls": "lr", "label": "Pip"}, {"a": 450, "b": 470, "cls": "lr", "label": "Ollie"}, {"a": 480, "b": 500, "cls": "lr", "label": "Remy"}, {"a": 510, "b": 530, "cls": "lr", "label": "Dot"}, {"a": 540, "b": 560, "cls": "lr", "label": "Scout"}, {"a": 570, "b": 590, "cls": "lr", "label": "Mabel"}]}, {"id": "e4", "name": "Exam 4", "who": "Dr. Shah", "live": {"cls": "use", "icon": "stethoscope", "status": "Mochi, 8 min", "meta": "Dr. Shah"}, "blocks": [{"a": 0, "b": 20, "cls": "ps", "label": "Lulu"}, {"a": 40, "b": 60, "cls": "ps", "label": "Chip"}, {"a": 90, "b": 110, "cls": "ps", "label": "Mochi"}, {"a": 110, "b": 130, "cls": "ps", "label": "Sunny"}, {"a": 280, "b": 300, "cls": "ps", "label": "Hugo"}, {"a": 340, "b": 360, "cls": "ps", "label": "Penny"}, {"a": 420, "b": 440, "cls": "ps", "label": "Zeus"}, {"a": 450, "b": 470, "cls": "ps", "label": "Bean"}, {"a": 510, "b": 530, "cls": "ps", "label": "Nori"}, {"a": 320, "b": 340, "cls": "tech", "label": "Nails"}, {"a": 380, "b": 400, "cls": "tech", "label": "Anal glands"}, {"a": 480, "b": 500, "cls": "tech", "label": "Vaccine"}]}, {"id": "or", "name": "Surgery", "who": "OR", "live": {"cls": "", "icon": "surgical", "status": "Free", "meta": "Prep for Cooper at 10:30"}, "blocks": [{"a": 150, "b": 180, "cls": "tech", "label": "Prep"}, {"a": 180, "b": 270, "cls": "surg", "label": "Cooper, mass removal"}, {"a": 270, "b": 290, "cls": "tech", "label": "Clean"}, {"a": 300, "b": 360, "cls": "lr", "label": "Archie, neuter"}]}, {"id": "dn", "name": "Dental", "who": "Suite", "live": {"cls": "use", "icon": "dentistry", "status": "Pippa in prep", "meta": "Tasha, Dr. Shah at 10:15"}, "blocks": [{"a": 90, "b": 135, "cls": "tech", "label": "Prep, Pippa"}, {"a": 135, "b": 225, "cls": "ps", "label": "Pippa, cleaning"}, {"a": 225, "b": 240, "cls": "tech", "label": "Clean"}]}, {"id": "xr", "name": "X-ray", "who": "Shared", "live": {"cls": "", "icon": "radiology", "status": "Free", "meta": "Next at 3:10"}, "blocks": [{"a": 50, "b": 65, "cls": "lr", "label": "Lola"}, {"a": 165, "b": 180, "cls": "tech", "label": "Cooper, chest"}, {"a": 430, "b": 450, "cls": "lr", "label": "Moose"}]}];
+const NOW = 98;
+const WHO = { '': 'Dr. Okafor', lr: 'Dr. Reyes', ps: 'Dr. Shah', tech: 'Tech', surg: 'Dr. Okafor, Tasha' };
+const hm = (m) => { let h = 8 + Math.floor(m / 60); const mi = m % 60; if (h > 12) h -= 12; return h + ':' + String(mi).padStart(2, '0'); };
+const sel = this.state.sel;
+const pick = (id) => () => this.setState({ sel: this.state.sel === id ? null : id });
+const used = (r) => r.blocks.reduce((s, b) => s + b.b - b.a, 0);
+const bars = (r, big) => r.blocks.map((b) => ({
+cls: ['g-b', b.cls, b.b <= NOW ? 'past' : ''].filter(Boolean).join(' '),
+left: (b.a / 6).toFixed(2),
+w: ((b.b - b.a) / 6).toFixed(2),
+lh: big ? 50 : 28,
+title: b.label,
+text: (big || b.b - b.a >= 30) ? b.label : ''
+}));
+const rows = ROOMS.map((r) => ({ name: r.name, who: r.who, pick: pick(r.id), pct: Math.round(used(r) / 6) + '%', bars: bars(r, false), h: 34 }));
+const live = ROOMS.map((r) => ({
+...r.live,
+name: r.name,
+pick: pick(r.id),
+cls: 'room' + (r.live.cls ? ' ' + r.live.cls : ''),
+sel: sel === r.id ? 'box-shadow: inset 0 0 0 2px #3f3f3c;' : (sel ? 'opacity: .5;' : '')
+}));
+const cur = ROOMS.find((r) => r.id === sel);
+let items = [];
+let nextFree = 'None today';
+if (cur) {
+const sorted = [...cur.blocks].sort((x, y) => x.a - y.a);
+let nextSeen = false;
+items = sorted.map((b) => {
+let st;
+if (b.b <= NOW) st = 'Done';
+else if (b.a <= NOW) st = 'Now';
+else if (!nextSeen) { st = 'Next'; nextSeen = true; }
+else st = 'Later';
+return { time: hm(b.a) + '–' + hm(b.b), label: b.label, who: WHO[b.cls], st: st, stCls: 'pv-badge' + (st === 'Now' ? ' pv-badge--coral' : st === 'Next' ? ' pv-badge--open' : '') };
+});
+let t = NOW;
+for (const b of sorted) {
+if (b.b <= t) continue;
+if (b.a - t >= 20) break;
+t = Math.max(t, b.b);
+}
+if (t + 20 <= 600) nextFree = hm(t);
+}
+return {
+live: live,
+all: !cur,
+one: !!cur,
+panelTitle: cur ? cur.name + ' today' : 'Today by room',
+shownRows: cur ? [{ name: cur.name, who: cur.who, pick: pick(cur.id), pct: Math.round(used(cur) / 6) + '%', bars: bars(cur, true), h: 56 }] : rows,
+items: items,
+selPct: cur ? Math.round(used(cur) / 6) + '%' : '',
+selFree: cur ? (Math.round((600 - used(cur)) / 6) / 10) + ' h' : '',
+selNextFree: nextFree,
+clear: () => this.setState({ sel: null })
+};
+}
+}
+dcMount(Component);
+</script>
 </body>
 </html>
