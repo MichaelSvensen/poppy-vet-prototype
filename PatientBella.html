@@ -77,7 +77,7 @@ a{color:#a83c08}a:hover{color:#3f3f3c}
 .ptb-tag{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:var(--radius-pill);background:rgba(253,246,234,.12);font-size:13px;font-weight:500;color:var(--cream-100);white-space:nowrap}
 .ptb-tag .ms{font-size:16px}
 .ptb-tag.alert{background:var(--coral-100);color:var(--coral-700);font-weight:600}
-.ptb-tag.mono{font-family:var(--font-mono);font-size:12px}
+.ptb-pt{font-family:var(--font-mono);font-size:12px;color:var(--cream-400)}
 .ptb-act{display:flex;flex-wrap:wrap;gap:8px}
 a.ptb-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1.5px solid var(--cream-400);border-radius:var(--radius-pill);font-size:13.5px;font-weight:600;color:var(--cream-100);text-decoration:none;white-space:nowrap}
 a.ptb-btn:hover{background:rgba(253,246,234,.14);color:var(--cream-100)}
@@ -95,10 +95,6 @@ a.ptb-step.done{color:var(--cream-100)}
 a.ptb-step.now,a.ptb-step.now:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
 .ptb-step.now i{border-color:var(--ink-900)}
 .ptb-sep{width:16px;height:1.5px;background:rgba(253,246,234,.3)}
-a.ptb-tab{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);font-size:14px;font-weight:500;color:var(--cream-300);text-decoration:none;white-space:nowrap}
-a.ptb-tab:hover{background:rgba(253,246,234,.12);color:var(--cream-100)}
-a.ptb-tab.on,a.ptb-tab.on:hover{background:var(--yellow-500);color:var(--ink-900);font-weight:600}
-.ptb-tab small{font-size:12px;opacity:.75}
 /* parts:end */
 </style>
 </head>
@@ -137,22 +133,23 @@ a.ptb-tab.on,a.ptb-tab.on:hover{background:var(--yellow-500);color:var(--ink-900
 <div class="ptb-top">
 <span class="pv-avatar pv-avatar--lg">B</span>
 <div class="ptb-who">
-<div class="ptb-name"><b>Bella</b><span>Dog, Labrador retriever, 7 years, female spayed, 63.1 lb</span></div>
-<div class="ptb-tags"><span class="ptb-tag alert"><span class="ms">warning</span>Stressed by nail trims</span><span class="ptb-tag alert"><span class="ms">no_food</span>Chicken allergy</span><span class="ptb-tag"><span class="ms">person</span>Jordan Ramirez</span><span class="ptb-tag"><span class="ms">meeting_room</span>Room 2, Dr. Okafor</span><span class="ptb-tag mono">PT-20418</span></div>
+<div class="ptb-name"><b>Bella</b><span>Dog, Labrador retriever, 7 years, female spayed, 63.1 lb</span><span class="ptb-pt">PT-20418</span></div>
+<div class="ptb-tags"><span class="ptb-tag alert"><span class="ms">warning</span>Stressed by nail trims</span><span class="ptb-tag alert"><span class="ms">no_food</span>Chicken allergy</span><span class="ptb-tag"><span class="ms">person</span>Jordan Ramirez</span><span class="ptb-tag"><span class="ms">meeting_room</span>Room 2, Dr. Okafor</span></div>
 </div>
 <div class="ptb-act">
-<a class="ptb-btn pri" href="VetVisit.html"><span class="ms">arrow_back</span>Back to the visit</a>
+<a class="ptb-btn pri" href="PatientBella.html" aria-current="page"><span class="ms">folder_shared</span>Full record</a>
 <a class="ptb-btn" href="Main.html"><span class="ms">close</span>Close patient</a>
 </div>
 </div>
-<nav class="ptb-steps" aria-label="Record">
-<a class="ptb-tab on" href="#" aria-current="page">Overview</a>
-<a class="ptb-tab" href="#">Visits <small>14</small></a>
-<a class="ptb-tab" href="#">Prescriptions <small>2</small></a>
-<a class="ptb-tab" href="#">Labs <small>4</small></a>
-<a class="ptb-tab" href="#">Vaccines</a>
-<a class="ptb-tab" href="#">Files <small>6</small></a>
-<a class="ptb-tab" href="#">Messages</a>
+<nav class="ptb-steps" aria-label="Today’s visit">
+<span class="ptb-lbl">Today’s visit</span>
+<a class="ptb-step now" href="VetVisit.html" aria-current="step"><i>1</i>In the room</a>
+<span class="ptb-sep"></span>
+<a class="ptb-step" href="VetSignOff.html"><i>2</i>Note</a>
+<span class="ptb-sep"></span>
+<a class="ptb-step" href="VetHomeCare.html"><i>3</i>Plan</a>
+<span class="ptb-sep"></span>
+<a class="ptb-step" href="VetCheckout.html"><i>4</i>Checkout</a>
 </nav>
 </section>
 <!-- pt:end -->
@@ -167,6 +164,15 @@ a.ptb-tab.on,a.ptb-tab.on:hover{background:var(--yellow-500);color:var(--ink-900
 <button class="pv-btn pv-btn--sm"><span class="ms">print</span><span>Print</span></button>
 </div>
 </div>
+<nav class="pv-tabs pv-tabs--underline" aria-label="Record">
+<a href="#" class="pv-tabs__tab is-active" aria-current="page">Overview</a>
+<a href="#" class="pv-tabs__tab">Visits <span class="muted">14</span></a>
+<a href="#" class="pv-tabs__tab">Prescriptions <span class="muted">2</span></a>
+<a href="#" class="pv-tabs__tab">Labs <span class="muted">4</span></a>
+<a href="#" class="pv-tabs__tab">Vaccines</a>
+<a href="#" class="pv-tabs__tab">Files <span class="muted">6</span></a>
+<a href="#" class="pv-tabs__tab">Messages</a>
+</nav>
 
 <div class="cols">
 <section class="c-main">
